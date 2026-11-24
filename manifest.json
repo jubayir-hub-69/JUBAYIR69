@@ -1,0 +1,21 @@
+{
+  "name": "Jubayir Haider — Web3 & Full-Stack Developer",
+  "short_name": "Jubayir Haider",
+  "description": "Personal portfolio of Jubayir Haider (@JUBAYIR69) — DeFi protocols, dApps, AI agents, and modern web applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#04060f",
+  "theme_color": "#04060f",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

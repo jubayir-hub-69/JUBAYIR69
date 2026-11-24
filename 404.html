@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Page Not Found | Jubayir Haider</title>
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@600&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet" />
+  <script>
+    try {
+      if (localStorage.getItem("jh_theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .error-wrap {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      position: relative;
+      z-index: 1;
+    }
+    .error-card {
+      max-width: 520px;
+      width: 100%;
+      padding: 42px 32px;
+      text-align: center;
+      border-radius: var(--radius-xl);
+      background: var(--surface-strong);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-lg);
+    }
+    .error-code {
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-2-bright);
+      margin-bottom: 10px;
+    }
+    .error-card h1 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 2.7rem);
+      color: var(--text-strong);
+      margin-bottom: 12px;
+    }
+    .error-card p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient" aria-hidden="true">
+    <span class="ambient-glow ambient-glow-1"></span>
+    <span class="ambient-glow ambient-glow-2"></span>
+  </div>
+  <main class="error-wrap">
+    <div class="error-card">
+      <div class="error-code">ERROR 404</div>
+      <h1>Page not found</h1>
+      <p>The link you followed does not exist or has moved. Head back to the portfolio to explore live projects and contact options.</p>
+      <a class="btn btn-primary" href="./">Back to Portfolio</a>
+    </div>
+  </main>
+</body>
+</html>

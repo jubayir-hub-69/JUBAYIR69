@@ -3,2397 +3,850 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Jubayir Haider | Web3 &amp; Full-Stack Developer</title>
-  <meta name="description" content="Jubayir Haider is a Web3 and full-stack developer in Dhaka. He builds dApps, business and portfolio websites, Telegram bots, and automation tools. Open to freelance projects and remote roles." />
-  <meta name="theme-color" content="#05060f" />
-  <meta property="og:title" content="Jubayir Haider | Web3 &amp; Full-Stack Developer" />
-  <meta property="og:description" content="Web3 and full-stack developer in Dhaka. dApps, websites, Telegram bots, and automation tools. Open to freelance projects and remote roles." />
+  <title>Jubayir Haider (@JUBAYIR69) | Web3 &amp; Full-Stack Developer</title>
+  <meta name="description" content="Jubayir Haider (@JUBAYIR69) is a Web3 and full-stack developer in Dhaka building DeFi protocols, dApps, AI agent systems, Telegram bots, and modern web applications." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#04060f" />
+  <link rel="canonical" href="https://jubayir-69.vercel.app/" />
+
+  <!-- Open Graph & Twitter Share Cards -->
   <meta property="og:type" content="website" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <meta property="og:url" content="https://jubayir-69.vercel.app/" />
+  <meta property="og:site_name" content="Jubayir Haider" />
+  <meta property="og:title" content="Jubayir Haider | Web3 &amp; Full-Stack Developer" />
+  <meta property="og:description" content="DeFi protocols, dApps, AI agent safety systems, Telegram bots, and modern React/Next.js web apps. 8 live shipped products." />
+  <meta property="og:image" content="https://jubayir-69.vercel.app/assets/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:creator" content="@alr80171" />
+  <meta name="twitter:title" content="Jubayir Haider | Web3 &amp; Full-Stack Developer" />
+  <meta name="twitter:description" content="DeFi protocols, dApps, AI agent systems, and modern web applications shipped across Ethereum, Arc, NEAR, Aptos, GenLayer, and Solana." />
+  <meta name="twitter:image" content="https://jubayir-69.vercel.app/assets/og-image.png" />
 
-  <style>
-    :root{
-      --bg0:#03040c;
-      --text:#f4f6fb;
-      --text-strong:#ffffff;
-      --muted: rgba(226,232,255,.7);
-      --line: rgba(196, 181, 253, .16);
-      --line-strong: rgba(196, 181, 253, .28);
-      --violet:#8b5cf6;
-      --cyan:#22d3ee;
-      --radius: 28px;
-      --ease: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-out: cubic-bezier(.22, 1, .36, 1);
-      --shadow: 0 24px 60px rgba(0,0,0,.42);
-      --glow-1: rgba(139,92,246,.18);
-      --glow-2: rgba(34,211,238,.1);
-      --glow-3: rgba(236,72,153,.08);
-      --glass: rgba(7, 9, 20, 0.72);
-      --glass-strong: rgba(6, 8, 18, 0.88);
-      --panel: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.03));
-      --panel-fill: rgba(255,255,255,.05);
-      --card-border: rgba(255,255,255,.1);
-      --nav-link: rgba(238,242,255,.82);
-      --heading: #f8f1ff;
-      --kicker: #c4b5fd;
-      --hero-scrim: linear-gradient(rgba(4,8,20,.5), rgba(4,8,20,.8));
-      --section-about: rgba(6, 10, 22, .72);
-      --section-work: rgba(5, 8, 20, .72);
-      --section-ach: rgba(8, 7, 18, .72);
-      --section-svc: rgba(5, 8, 18, .84);
-      --section-contact: rgba(5, 8, 18, .9);
-      --footer-bg: rgba(8,10,20,.94);
-      --wave-line-a: rgba(139,92,246,.22);
-      --wave-line-b: rgba(34,211,238,.14);
-      --btn-border: #c9c9c9;
-      --btn-fill: linear-gradient(90deg, rgba(139,92,246,.34), rgba(34,211,238,.26));
-      --signal: rgba(165,243,252,.55);
-    }
+  <!-- Icons & Manifest -->
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <link rel="manifest" href="manifest.json" />
 
-    html[data-theme="light"]{
-      color-scheme: light;
-      --bg0:#eef2f7;
-      --text:#12141c;
-      --text-strong:#0b1020;
-      --muted: rgba(15, 23, 42, .68);
-      --line: rgba(76, 70, 128, .14);
-      --line-strong: rgba(76, 70, 128, .22);
-      --shadow: 0 18px 44px rgba(15, 23, 42, .12);
-      --glow-1: rgba(139,92,246,.12);
-      --glow-2: rgba(34,211,238,.08);
-      --glow-3: rgba(236,72,153,.06);
-      --glass: rgba(255,255,255,.78);
-      --glass-strong: rgba(255,255,255,.92);
-      --panel: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.78));
-      --panel-fill: rgba(255,255,255,.82);
-      --card-border: rgba(15,23,42,.1);
-      --nav-link: rgba(15,23,42,.78);
-      --heading: #0b1020;
-      --kicker: #6d28d9;
-      --hero-scrim: linear-gradient(rgba(238,242,247,.58), rgba(238,242,247,.86));
-      --section-about: rgba(255,255,255,.72);
-      --section-work: rgba(255,255,255,.74);
-      --section-ach: rgba(255,255,255,.76);
-      --section-svc: rgba(255,255,255,.8);
-      --section-contact: rgba(255,255,255,.84);
-      --footer-bg: rgba(255,255,255,.9);
-      --wave-line-a: rgba(109,40,217,.16);
-      --wave-line-b: rgba(8,145,178,.12);
-      --btn-border: #8b8f9a;
-      --btn-fill: linear-gradient(90deg, rgba(139,92,246,.18), rgba(8,145,178,.14));
-      --signal: rgba(109,40,217,.4);
-    }
+  <!-- Typography: Space Grotesk (Display) + Inter (Body) + JetBrains Mono (Code/Metrics) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-    *{box-sizing:border-box;margin:0;padding:0}
-    html{
-      scroll-behavior:smooth;
-      scroll-padding-top: 108px;
-      -webkit-text-size-adjust:100%;
-      color-scheme: dark;
-    }
-    html[data-theme="light"]{ color-scheme: light; }
-    body{
-      min-height:100vh;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
-      font-weight:400;
-      font-size:16px;
-      color:var(--text);
-      line-height:1.65;
-      letter-spacing:-0.011em;
-      overflow-x:hidden;
-      background:
-        radial-gradient(ellipse 70% 42% at 12% 0%, var(--glow-1), transparent 58%),
-        radial-gradient(ellipse 55% 36% at 90% 6%, var(--glow-2), transparent 52%),
-        radial-gradient(ellipse 50% 30% at 50% 100%, var(--glow-3), transparent 58%),
-        var(--bg0);
-      -webkit-font-smoothing:antialiased;
-      -moz-osx-font-smoothing:grayscale;
-      transition: background .5s var(--ease-out), color .5s var(--ease-out);
-    }
+  <!-- Anti-flicker theme bootstrap & progressive reveal flag -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("jh_theme");
+        var preferLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
+        var theme = saved || (preferLight ? "light" : "dark");
+        if (theme === "light") {
+          document.documentElement.setAttribute("data-theme", "light");
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute("content", "#f3f6fb");
+        }
+      } catch (e) {}
+      document.documentElement.classList.add("js-ready");
+    })();
+  </script>
 
-    img{ max-width:100%; }
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
 
-    .ambient{
-      position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden;
-      contain: strict;
-      transform: translateZ(0);
-    }
-    .ambient-glow{
-      position:absolute; border-radius:50%;
-      transform: translateZ(0);
-    }
-    .ambient-glow-1{
-      width:48vw; height:48vw; top:-18vw; left:-14vw;
-      background:radial-gradient(circle, rgba(139,92,246,.22), transparent 68%);
-    }
-    .ambient-glow-2{
-      width:40vw; height:40vw; right:-16vw; top:8vh;
-      background:radial-gradient(circle, rgba(34,211,238,.12), transparent 68%);
-    }
-    html[data-theme="light"] .ambient-glow-1{
-      background:radial-gradient(circle, rgba(139,92,246,.12), transparent 68%);
-    }
-    html[data-theme="light"] .ambient-glow-2{
-      background:radial-gradient(circle, rgba(34,211,238,.08), transparent 68%);
-    }
-    .ambient-grain{
-      position:absolute; inset:0; opacity:.03;
-      background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-    }
-
-    /* Cube-wave field — transform/opacity only, GPU-composited */
-    .cube-wave{
-      position:absolute; inset:0;
-      perspective: 900px;
-      perspective-origin: 50% 118%;
-      overflow:hidden;
-      opacity:.42;
-      transform: translateZ(0);
-    }
-    .cube-wave-plane{
-      position:absolute;
-      left:-22%; right:-22%;
-      top:16%;
-      height:150%;
-      background-image:
-        linear-gradient(var(--wave-line-a) 1px, transparent 1px),
-        linear-gradient(90deg, var(--wave-line-b) 1px, transparent 1px);
-      background-size: 56px 56px;
-      transform: rotateX(62deg) translate3d(0,0,0);
-      animation: cubeDrift 28s linear infinite;
-      will-change: transform;
-      -webkit-mask-image: radial-gradient(ellipse at 50% 38%, #000 18%, transparent 74%);
-      mask-image: radial-gradient(ellipse at 50% 38%, #000 18%, transparent 74%);
-      backface-visibility: hidden;
-    }
-    .cube-wave-plane-2{
-      top:28%;
-      opacity:.45;
-      background-size: 84px 84px;
-      animation-duration: 42s;
-      animation-direction: reverse;
-    }
-    @keyframes cubeDrift{
-      from{ background-position: 0 0; transform: rotateX(62deg) translate3d(0,0,0); }
-      to{ background-position: 56px 56px; transform: rotateX(62deg) translate3d(0,0,0); }
-    }
-    html[data-theme="light"] .cube-wave{ opacity:.22; }
-
-    ::selection{ background:rgba(139,92,246,.5); color:#fff; }
-    a:focus-visible, button:focus-visible, input:focus-visible{
-      outline:2px solid var(--cyan);
-      outline-offset:3px;
-    }
-    ::-webkit-scrollbar{ width:8px; }
-    ::-webkit-scrollbar-track{ background:var(--bg0); }
-    ::-webkit-scrollbar-thumb{
-      background:rgba(139,92,246,.55);
-      border-radius:99px;
-    }
-
-    .page{
-      position:relative; z-index:1;
-      width:min(1140px, calc(100% - 24px));
-      margin:0 auto; padding:118px 0 56px;
-    }
-
-    .reveal{
-      opacity:0;
-      transform: translate3d(0, 40px, 0) scale(.985);
-      will-change: transform, opacity;
-      transition:
-        opacity .8s var(--ease-out),
-        transform .8s var(--ease-out);
-    }
-    .reveal.active{
-      opacity:1;
-      transform: translate3d(0, 0, 0) scale(1);
-    }
-    .reveal.d1{ transition-delay:.1s; }
-    .reveal.d2{ transition-delay:.2s; }
-    .reveal.d3{ transition-delay:.3s; }
-
-    /* ========== Floating glass capsule nav ========== */
-    .nav-shell{
-      position:fixed; top:16px; left:0; right:0; z-index:100;
-      display:flex; justify-content:center;
-      padding:0 16px;
-      pointer-events:none;
-    }
-    .top-nav {
-      pointer-events:auto;
-      width:min(1080px, 100%);
-      display:flex; align-items:center; justify-content:space-between; gap:12px;
-      padding:6px 8px 6px 10px;
-      border-radius:999px;
-      background: var(--glass);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border:1px solid var(--card-border);
-      box-shadow: 0 12px 32px rgba(0,0,0,.32);
-      transform: translateZ(0);
-      transition: background .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
-    }
-    html[data-theme="light"] .top-nav{
-      box-shadow: 0 10px 28px rgba(15,23,42,.1);
-      border-color: rgba(15,23,42,.1);
-    }
-    .top-nav.scrolled {
-      background: var(--glass-strong);
-      border-color: var(--line-strong);
-    }
-    .brand {
-      display:flex; align-items:center; gap:10px;
-      color:var(--text-strong); text-decoration:none; font-weight:700; letter-spacing:-0.02em;
-      font-size:1rem;
-      transition: opacity .3s var(--ease), transform .3s var(--ease);
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    .brand:hover{ opacity:.88; transform: translate3d(0, -1px, 0); }
-    .brand-avatar{
-      width:38px; height:38px; flex:none;
-      border-radius:50%;
-      object-fit:cover; object-position:center 12%;
-      border:1.5px solid rgba(165,243,252,.45);
-      background:#0b1020;
-    }
-    .nav-links{ display:flex; align-items:center; gap:2px; }
-    .nav-links a{
-      color:var(--nav-link);
-      text-decoration:none;
-      font-size:.875rem; font-weight:500;
-      padding:8px 12px; border-radius:999px;
-      transition: color .25s var(--ease), background .25s var(--ease);
-    }
-    .nav-links a:hover,
-    .nav-links a.is-active{
-      color:var(--text-strong);
-      background:rgba(139,92,246,.14);
-    }
-    .nav-cta{
-      display:none;
-      min-height:38px;
-      padding:7px 14px;
-      margin-right:2px;
-      font-size:.82rem;
-      white-space:nowrap;
-    }
-    .nav-cta:hover{ filter: brightness(1.08); }
-
-    .nav-end{
-      display:flex; align-items:center; gap:2px; flex:none;
-    }
-
-    .menu-btn {
-      background: var(--panel-fill);
-      border:1px solid var(--card-border);
-      color:var(--text-strong); width:44px; height:44px; border-radius:50%; font-size:1.05rem;
-      cursor:pointer; display:none; align-items:center; justify-content:center;
-      transition: transform .35s var(--ease), background .3s var(--ease), border-color .3s var(--ease);
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    .menu-btn:hover {
-      background: rgba(139,92,246,.16);
-      border-color: rgba(165,243,252,.4);
-      transform: translate3d(0, -1px, 0);
-    }
-
-    /* ========== Day / Night clay-press toggle ========== */
-    .btn-day-root{
-      display:grid; place-items:center;
-      width:36px; height:36px; flex:none;
-    }
-    .btn-day-toggle {
-      --day-ease: cubic-bezier(0.23, 1, 0.32, 1);
-      position: relative;
-      display: inline-block;
-      height: 50px;
-      width: 50px;
-      transform: scale(0.6);
-      transform-origin: center center;
-    }
-    .btn-day-hit{
-      appearance:none;
-      -webkit-appearance:none;
-      position:absolute; inset:0;
-      z-index:3; margin:0;
-      cursor:pointer; opacity:0;
-      border-radius:16px;
-    }
-    .btn-day-face{
-      position:absolute; inset:0;
-      border-radius:16px;
-      background: linear-gradient(180deg, #2c3044, #161824);
-      box-shadow:
-        6px 8px 16px rgba(0,0,0,.5),
-        -3px -3px 8px rgba(255,255,255,.08),
-        inset 0 1px 0 rgba(255,255,255,.08);
-      transition:
-        box-shadow 280ms var(--day-ease),
-        background 280ms var(--day-ease),
-        transform 280ms var(--day-ease);
-    }
-    .btn-day-hit:checked + .btn-day-face{
-      background: linear-gradient(180deg, #161824, #0c0e18);
-      box-shadow:
-        inset 6px 8px 14px rgba(0,0,0,.62),
-        inset -2px -2px 8px rgba(255,255,255,.06),
-        0 0 0 1px rgba(255,255,255,.06);
-    }
-    .btn-day-hit:active + .btn-day-face{
-      box-shadow:
-        inset 8px 10px 16px rgba(0,0,0,.66),
-        inset -2px -2px 6px rgba(255,255,255,.05);
-    }
-    .btn-day-hit:not(:checked) + .btn-day-face{
-      background: linear-gradient(180deg, #fff6e8, #e8dcc4);
-      box-shadow:
-        6px 8px 14px rgba(15,23,42,.18),
-        -3px -3px 8px rgba(255,255,255,.85),
-        inset 0 1px 0 rgba(255,255,255,.7);
-    }
-    .btn-day-label{
-      position:absolute; inset:0;
-      z-index:2;
-      display:grid; place-items:center;
-      pointer-events:none;
-      color:#f8fafc;
-    }
-    .btn-day-sun, .btn-day-moon{
-      width:22px; height:22px;
-      grid-area: 1 / 1;
-      transition: opacity 280ms var(--day-ease), transform 280ms var(--day-ease);
-    }
-    .btn-day-sun{ color:#f59e0b; }
-    .btn-day-moon{ color:#e2e8f0; }
-    .btn-day-hit:checked ~ .btn-day-label .btn-day-sun{
-      opacity:0;
-      transform: scale(.5) rotate(48deg);
-    }
-    .btn-day-hit:checked ~ .btn-day-label .btn-day-moon{
-      opacity:1;
-      transform: scale(1) rotate(0deg);
-    }
-    .btn-day-hit:not(:checked) ~ .btn-day-label .btn-day-sun{
-      opacity:1;
-      transform: scale(1) rotate(0deg);
-    }
-    .btn-day-hit:not(:checked) ~ .btn-day-label .btn-day-moon{
-      opacity:0;
-      transform: scale(.5) rotate(-48deg);
-    }
-
-    .menu-overlay {
-      position:fixed; inset:0; background:rgba(0, 0, 0, 0.55);
-      z-index:999; opacity:0; pointer-events:none;
-      transition:opacity 0.4s var(--ease);
-    }
-    html[data-theme="light"] .menu-overlay{ background:rgba(15,23,42,.35); }
-    .menu-overlay.open { opacity:1; pointer-events:auto; }
-
-    .side-menu {
-      position:fixed; top:0; right:0; width:min(360px, 100%); height:100vh;
-      background:rgba(8, 10, 22, 0.96);
-      border-left:1px solid rgba(255, 255, 255, 0.1); z-index:1000;
-      transform: translate3d(100%, 0, 0);
-      transition: transform 0.5s var(--ease), background .45s var(--ease);
-      padding:30px 24px;
-      overflow-y:auto; display:flex; flex-direction:column;
-      will-change: transform;
-    }
-    html[data-theme="light"] .side-menu{
-      background:rgba(255,255,255,.96);
-      border-left-color: rgba(15,23,42,.1);
-    }
-    .side-menu.open { transform: translate3d(0, 0, 0); }
-
-    .side-menu-header {
-      display:flex; justify-content:space-between; align-items:center; margin-bottom:40px;
-    }
-    .side-menu-header h3{
-      font-size:1.35rem; font-weight:700; color:var(--text-strong); letter-spacing:-0.02em;
-    }
-    .close-btn {
-      background:var(--panel-fill); border:1px solid var(--card-border); color:var(--text-strong);
-      width:40px; height:40px; border-radius:50%; cursor:pointer; display:flex;
-      align-items:center; justify-content:center; font-size:1.2rem;
-      transition:transform .4s var(--ease), background .3s ease;
-      will-change: transform;
-      transform: translateZ(0);
-    }
-    .close-btn:hover { background:rgba(139, 92, 246, 0.16); transform: rotate(90deg); }
-
-    .menu-nav-btn {
-      display:flex; align-items:center; gap:16px; padding:18px 22px;
-      background: var(--panel-fill);
-      border:1px solid var(--card-border); border-radius:22px;
-      color:var(--text-strong); font-size:1.05rem; font-weight:700; text-decoration:none;
-      margin-bottom:14px;
-      transition: transform .4s var(--ease), border-color .3s ease, background .3s ease;
-      cursor:pointer; width:100%; text-align:left;
-      will-change: transform;
-      transform: translateZ(0);
-    }
-    .menu-nav-btn:hover {
-      background: rgba(139, 92, 246, 0.16);
-      border-color: rgba(167,139,250,.5);
-      transform: translate3d(4px, 0, 0);
-    }
-    .menu-nav-btn i { font-size:1.15rem; color:#c4b5fd; width:1.2rem; text-align:center; }
-    .menu-cta{
-      margin-top:auto;
-      width:100%;
-      min-height:52px;
-    }
-
-    .panel{
-      background: var(--panel);
-      border:1px solid var(--card-border); border-radius:var(--radius);
-      box-shadow: var(--shadow);
-    }
-
-    .section{
-      position:relative; margin-top: 52px; scroll-margin-top: 108px;
-      padding: 52px 30px 56px; border-radius: 32px;
-    }
-    .section-head{ text-align:center; margin-bottom: 36px; }
-    .kicker{
-      display:inline-flex; align-items:center; gap:12px;
-      color:var(--kicker); font-size:.72rem; font-weight:600; letter-spacing:.18em;
-      text-transform:uppercase; margin-bottom:14px;
-    }
-    .kicker::before, .kicker::after{
-      content:""; width:28px; height:1px;
-      background:linear-gradient(90deg, transparent, currentColor);
-      opacity:.65;
-    }
-    .kicker::after{ background:linear-gradient(90deg, currentColor, transparent); }
-    .section-title{
-      font-size: clamp(1.85rem, 3.2vw, 2.5rem); font-weight: 700; letter-spacing: -0.025em;
-      line-height: 1.15;
-      color:var(--heading);
-      text-wrap: balance;
-    }
-    .section-sub{
-      color: var(--muted); max-width: 38rem; margin: 12px auto 0;
-      font-size: 1.02rem; line-height: 1.7; font-weight: 400;
-      text-wrap: pretty;
-    }
-    .roles-trust{
-      display:block;
-      max-width: 36rem;
-      margin: 14px auto 0;
-      color: var(--text);
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.55;
-      text-wrap: pretty;
-    }
-
-    /* ========== Hero — Lewis Zhang spatial type ========== */
-    .hero{
-      position:relative; overflow:hidden; text-align:center; border-radius:36px;
-      padding:92px 40px 76px; border:1px solid var(--line-strong);
-      background: var(--hero-scrim), url('hero-bg.jpg.jpg') center/cover no-repeat;
-      box-shadow: var(--shadow);
-    }
-    .hero > *:not(.hero-fx){ position:relative; z-index:1; }
-    .hero-fx{ position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
-    .hero-mesh{
-      position:absolute; inset:0;
-      background:
-        radial-gradient(ellipse at 22% 28%, rgba(139,92,246,.32), transparent 42%),
-        radial-gradient(ellipse at 78% 22%, rgba(34,211,238,.2), transparent 40%);
-    }
-    html[data-theme="light"] .hero-mesh{
-      background:
-        radial-gradient(ellipse at 22% 28%, rgba(139,92,246,.14), transparent 42%),
-        radial-gradient(ellipse at 78% 22%, rgba(34,211,238,.1), transparent 40%);
-    }
-
-    .eyebrow{
-      display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:8px 16px;
-      border-radius:999px; margin-bottom:28px; color:var(--muted); font-size:.68rem; font-weight:600;
-      letter-spacing:.2em; text-transform:uppercase;
-      background:transparent;
-      border:1px solid var(--card-border);
-    }
-
-    .hero h1{
-      font-size:clamp(2.15rem, 5.4vw, 3.85rem); line-height:1.06; letter-spacing:-0.042em; margin-bottom:18px;
-      font-weight:700; color:var(--text-strong);
-      text-wrap:balance;
-    }
-    .tagline{
-      font-size:clamp(1rem, 1.6vw, 1.08rem); color:var(--muted);
-      margin-bottom:8px; max-width:38rem; margin-left:auto; margin-right:auto;
-      line-height:1.7; font-weight:400;
-      text-wrap:pretty;
-    }
-    .hero-for{
-      color:var(--text);
-      font-weight:600;
-      font-size:1rem;
-      line-height:1.5;
-      max-width:34rem;
-      margin:0 auto 28px;
-      text-wrap:balance;
-    }
-
-    .cta-row{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:12px 16px; }
-
-    /* ========== Signal Capsule buttons ========== */
-    .button {
-      appearance: none;
-      -webkit-appearance: none;
-      position: relative;
-      display: inline-grid;
-      place-items: center;
-      overflow: hidden;
-      background: transparent;
-      color: inherit;
-      cursor: pointer;
-      transform: scale(1);
-      transition: transform 160ms cubic-bezier(.22, 1, .36, 1),
-                  background 280ms cubic-bezier(.22, 1, .36, 1),
-                  border-color 280ms cubic-bezier(.22, 1, .36, 1),
-                  color 280ms cubic-bezier(.22, 1, .36, 1);
-      border: 1.5px solid var(--btn-border);
-      border-radius: 999px;
-      padding: 13px 24px;
-      min-height: 46px;
-      font-family: inherit;
-      font-size: .92rem;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      text-decoration: none;
-      color: var(--text-strong);
-      isolation: isolate;
-      touch-action: manipulation;
-    }
-    .button:active { transform: scale(.98); }
-    .button .btn-label{
-      position:relative; z-index:1;
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-    }
-    .signal-pulse::before{
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--btn-fill);
-      transform: scale(0);
-      transform-origin: center;
-      opacity: 0;
-      border-radius: inherit;
-      z-index: 0;
-      transition: transform 420ms cubic-bezier(.22, 1, .36, 1),
-                  opacity 420ms cubic-bezier(.22, 1, .36, 1);
-      pointer-events: none;
-    }
-    .signal-pulse:hover::before{
-      transform: scale(1);
-      opacity: 1;
-    }
-    .signal-pulse.is-pulsing::before{
-      animation: signalPulseFill 560ms cubic-bezier(.22, 1, .36, 1);
-    }
-    .signal-pulse.is-pulsing{
-      animation: signalEmit 560ms cubic-bezier(.22, 1, .36, 1);
-    }
-    @keyframes signalPulseFill{
-      0%{ transform: scale(0); opacity:.7; }
-      100%{ transform: scale(2.6); opacity:0; }
-    }
-    @keyframes signalEmit{
-      0%{ box-shadow: 0 0 0 0 var(--signal); }
-      100%{ box-shadow: 0 0 0 18px transparent; }
-    }
-    .button-primary{
-      border-color: rgba(196,181,253,.9);
-      background: linear-gradient(100deg, rgba(124,58,237,.78), rgba(34,211,238,.36));
-      color:#f8fafc;
-    }
-    .button-primary:hover{ filter: brightness(1.08); }
-    html[data-theme="light"] .button-primary{
-      background: linear-gradient(100deg, #7c3aed, #0891b2);
-      border-color: #6d28d9;
-      color:#fff;
-    }
-    .cta-row .button{ min-width: 210px; min-height: 50px; padding: 14px 22px; }
-    .project-links{
-      display:flex; gap:12px;
-    }
-    .project-links .button{
-      flex:1;
-      width:100%;
-      padding:12px 16px;
-    }
-
-    /* ========== Proof strip ========== */
-    .proof-strip{
-      margin-top:22px;
-      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
-      gap:14px 18px; padding:16px 22px;
-      border-radius: 999px;
-    }
-    .proof-items{
-      display:flex; flex-wrap:wrap; align-items:center; gap:10px 6px;
-    }
-    .proof-item{
-      display:inline-flex; align-items:center;
-      padding:8px 14px; border-radius:999px;
-      font-weight:600; font-size:.9rem; color:var(--text-strong);
-      background:var(--panel-fill);
-      border:1px solid var(--card-border);
-      text-decoration:none; cursor:pointer;
-      transition: transform .35s var(--ease-out), border-color .3s var(--ease-out), background .3s var(--ease-out);
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    a.proof-item:hover{
-      transform: translate3d(0, -2px, 0);
-      border-color: rgba(165,243,252,.45);
-    }
-    .proof-dot{
-      width:5px; height:5px; border-radius:50%;
-      background:rgba(196,181,253,.55); margin:0 6px;
-    }
-    .avail{
-      display:inline-flex; align-items:center; gap:10px;
-      padding:10px 16px; border-radius:999px; font-weight:600; font-size:.9rem;
-      color:#ecfdf5; background:rgba(16,185,129,.14);
-      border:1px solid rgba(52,211,153,.35);
-      text-decoration:none;
-    }
-    a.avail:hover{ border-color: rgba(52,211,153,.65); }
-    html[data-theme="light"] .avail{
-      color:#065f46;
-      background:rgba(16,185,129,.12);
-    }
-    .pulse{
-      width:8px; height:8px; border-radius:50%; background:#34d399;
-      transform: translateZ(0);
-      animation: pulse 1.8s var(--ease) infinite;
-    }
-    @keyframes pulse{
-      0%,100%{ transform: scale(1); opacity:1; }
-      50%{ transform: scale(1.35); opacity:.5; }
-    }
-
-    /* ========== About + tech — Restream-style bento ========== */
-    .section-about{
-      background: var(--section-about);
-      border:1px solid rgba(165,243,252,.16);
-    }
-    .section-about .kicker{ color:#67e8f9; }
-    html[data-theme="light"] .section-about .kicker{ color:#0e7490; }
-    .section-about .profile-card,
-    .section-about .bio-card,
-    .section-about .tech-wrap{
-      background: var(--panel-fill);
-      border:1px solid var(--card-border);
-    }
-    .about-grid{
-      display:grid;
-      grid-template-columns: minmax(0, .92fr) minmax(0, 1.48fr);
-      gap:20px;
-      align-items:stretch;
-    }
-    .about-grid > *{ min-width:0; }
-    .profile-card, .bio-card{ padding:32px; }
-    .profile-card{
-      display:flex;
-      align-items:center;
-    }
-    .profile-body{
-      display:grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      gap:14px 18px;
-      align-items:center;
-      width:100%;
-    }
-    .avatar{
-      width:104px; height:104px; flex:none; object-fit:cover; object-position:center 12%;
-      border-radius:24px; border:1px solid rgba(165,243,252,.32);
-    }
-    .profile-card h3{
-      font-size:1.45rem; font-weight:700; color:var(--heading); letter-spacing:-0.02em; line-height:1.2;
-    }
-    .profile-card p{ color:var(--kicker); font-size:1rem; margin-top:4px; font-weight:500; }
-    .profile-loc{ color:var(--muted); font-weight:500; }
-    .bio-card p{ color:var(--text); font-size:1.05rem; line-height:1.8; }
-    .bio-card p + p{ margin-top:14px; }
-    .about-points{
-      list-style:none;
-      margin-top:18px;
-      display:grid;
-      gap:10px;
-    }
-    .about-points li{
-      display:grid;
-      grid-template-columns: 112px minmax(0, 1fr);
-      gap:12px;
-      align-items:baseline;
-      color:var(--text);
-      font-size:.95rem;
-      line-height:1.45;
-    }
-    .about-points span{
-      color:var(--kicker);
-      font-size:.68rem;
-      font-weight:700;
-      letter-spacing:.08em;
-      text-transform:uppercase;
-    }
-    .bio-label{ color:#67e8f9; font-weight:600; font-size:.72rem; letter-spacing:.16em; text-transform:uppercase; margin-bottom:12px; }
-    html[data-theme="light"] .bio-label{ color:#0e7490; }
-
-    .tech-wrap{ margin-top:20px; padding:8px 22px 18px; }
-    .tech-group{
-      display:grid;
-      grid-template-columns: 118px minmax(0, 1fr);
-      gap: 8px 18px;
-      align-items: start;
-      padding: 16px 0;
-    }
-    .tech-group + .tech-group{ border-top: 1px solid var(--card-border); }
-    .tech-label{
-      text-align:left; color:var(--kicker); font-weight:700; font-size:.72rem;
-      letter-spacing:.08em; text-transform:uppercase; margin:0; padding-top:11px;
-      white-space:nowrap;
-    }
-    .tech-row{
-      display:flex;
-      flex-wrap:wrap;
-      gap:8px;
-    }
-    .tech-intro{
-      color:var(--muted);
-      font-size:.92rem;
-      line-height:1.5;
-      padding:16px 2px 0;
-    }
-    .tech-note{
-      grid-column: 2;
-      text-align:left; color:var(--muted); font-size:.9rem; line-height:1.55;
-      margin: 2px 0 0;
-    }
-    .tech{
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      width:auto;
-      padding:10px 14px; border-radius:999px; font-weight:600; font-size:.9rem;
-      color:var(--text-strong); border:1px solid var(--card-border);
-      background:var(--panel-fill);
-      transition: transform .35s var(--ease-out), border-color .3s var(--ease-out), background .3s var(--ease-out);
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    .tech:hover{
-      transform: translate3d(0, -3px, 0);
-      border-color:rgba(165,243,252,.5);
-    }
-    .tech svg{ width:16px; height:16px; display:block; }
-    .tech.html{ background:rgba(251,146,60,.1); }
-    .tech.js{ background:rgba(250,204,21,.12); }
-    .tech.ts{ background:rgba(96,165,250,.12); }
-    .tech.react{ background:rgba(34,211,238,.12); }
-    .tech.next{ background:rgba(255,255,255,.06); }
-    html[data-theme="light"] .tech.next{ background:rgba(15,23,42,.04); }
-    .tech.py{ background:rgba(52,211,153,.12); }
-    .tech.tool{ background:rgba(167,139,250,.1); }
-    .profile-links{
-      display:flex; flex-wrap:wrap; gap:8px 14px;
-      grid-column: 1 / -1;
-    }
-    .profile-links a{
-      color:var(--text-strong); font-size:.84rem; font-weight:600;
-      text-decoration:none; letter-spacing:.01em;
-    }
-    .profile-links a:hover{ color:#a5f3fc; }
-    html[data-theme="light"] .profile-links a:hover{ color:#0e7490; }
-
-    /* ========== Projects ========== */
-    .section-work{
-      background: var(--section-work);
-      border:1px solid rgba(139,92,246,.2);
-      overflow:hidden;
-    }
-    .section-work .kicker{ color:#d8b4fe; }
-    html[data-theme="light"] .section-work .kicker{ color:#7c3aed; }
-    .flagship{
-      display:grid; grid-template-columns: 1.25fr .95fr; overflow:hidden;
-      border-radius: 28px; margin-bottom: 22px; position:relative;
-      transition: transform .5s var(--ease-out), border-color .4s var(--ease-out), box-shadow .4s var(--ease-out);
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    .flagship > *, .projects-grid > *{ min-width:0; }
-    .flagship::before, .project-card::before, .amb-card::before, .service-card::before, .contact-card::before{
-      content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:4;
-      border:1px solid rgba(165,243,252,.0);
-      box-shadow: 0 0 28px rgba(139,92,246,.22);
-      opacity:0;
-      transition: opacity .4s var(--ease-out);
-    }
-    .flagship::after, .project-card::after, .amb-card::after, .service-card::after, .contact-card::after{
-      content:"";
-      position:absolute; inset:0; border-radius:inherit;
-      pointer-events:none; z-index:5;
-      background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.1) 50%, transparent 62%);
-      transform: translate3d(-140%, 0, 0);
-      transition: transform .7s var(--ease-out);
-    }
-    .flagship:hover::before, .project-card:hover::before, .amb-card:hover::before,
-    .service-card:hover::before, .contact-card:hover::before{ opacity:1; }
-    .flagship:hover::after, .project-card:hover::after, .amb-card:hover::after,
-    .service-card:hover::after, .contact-card:hover::after{
-      transform: translate3d(140%, 0, 0);
-    }
-    .flagship:hover, .project-card:hover, .amb-card:hover, .service-card:hover, .contact-card:hover{
-      transform: translate3d(0, -4px, 0);
-      border-color: rgba(167,139,250,.72);
-    }
-    .flagship-media{
-      position:relative; min-height: 320px; background:#050814; overflow:hidden;
-    }
-    html[data-theme="light"] .flagship-media{ background:#e8ecf4; }
-    .flagship-media img{
-      width:100%; height:100%; object-fit:cover; object-position:top center;
-      display:block; transition: transform .7s var(--ease-out);
-      transform: translateZ(0);
-      will-change: transform;
-    }
-    .flagship:hover .flagship-media img{ transform: scale(1.03) translateZ(0); }
-    .flagship-body{ padding:32px 28px; display:flex; flex-direction:column; }
-    .project-title{
-      font-size:1.6rem; font-weight:700; color:var(--heading); letter-spacing:-0.02em; margin-bottom:12px; line-height:1.2;
-    }
-    .project-desc{ color:var(--muted); font-size:1.02rem; line-height:1.75; margin-bottom:16px; flex-grow:1; }
-    .stack-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
-    .stack{
-      padding:6px 11px; border-radius:999px; font-size:.75rem; font-weight:600;
-      color:var(--text); background:var(--panel-fill); border:1px solid var(--card-border);
-    }
-
-    .cat-badge{
-      position:absolute; top:14px; left:14px; z-index:5;
-      display:inline-flex; align-items:center; gap:7px;
-      padding:6px 12px; border-radius:999px;
-      font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
-      background: rgba(10,12,24,.72);
-      border:1px solid rgba(255,255,255,.18);
-    }
-    .cat-badge::before{
-      content:""; width:6px; height:6px; border-radius:50%;
-      background:currentColor;
-    }
-    .cat-build{
-      color:#eef2ff;
-    }
-    .cat-hack{
-      color:#eef2ff;
-    }
-
-    .featured-grid{
-      display:grid; grid-template-columns:1fr 1fr; gap:20px; margin-bottom:8px;
-    }
-    .featured-grid .project-info .project-title{ font-size:1.45rem; }
-    .work-group{ margin-top:8px; }
-    .work-group-label,
-    .work-group-title{
-      font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
-      color:var(--kicker); margin:28px 0 14px;
-    }
-    .work-group-label{ margin-top:0; }
-    .work-group-title{
-      font-size:1.05rem; letter-spacing:-0.02em; text-transform:none;
-      color:var(--heading); margin-bottom:8px;
-    }
-    .work-group-sub{
-      color:var(--muted); font-size:.98rem; line-height:1.65;
-      max-width:640px; margin-bottom:16px;
-    }
-    #hackathons{ scroll-margin-top:108px; }
-    #hackathons .project-card{
-      box-shadow: none;
-      border-color: var(--card-border);
-    }
-    .projects-grid{
-      display:grid; grid-template-columns:repeat(3, 1fr); gap:20px;
-    }
-    .projects-grid-live{ grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .repo-note{
-      color:var(--muted); font-size:.88rem; line-height:1.5; margin-top:auto;
-    }
-    .project-card{
-      position:relative;
-      background: var(--panel);
-      border: 1px solid var(--line-strong); border-radius: 24px; overflow: hidden;
-      box-shadow: 0 15px 35px rgba(0,0,0,.22);
-      transition: transform .5s var(--ease-out), border-color .4s var(--ease-out), box-shadow .4s var(--ease-out);
-      display:flex; flex-direction:column; scroll-margin-top: 108px;
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    html[data-theme="light"] .project-card{
-      box-shadow: 0 12px 28px rgba(15,23,42,.08);
-    }
-    .project-img-wrap{
-      overflow:hidden; background:#050814; position:relative;
-      aspect-ratio:16 / 10;
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.08);
-    }
-    html[data-theme="light"] .project-img-wrap{ background:#e8ecf4; }
-    .project-img{
-      position:absolute; inset:0;
-      width:100%; height:100%; object-fit:cover; object-position:top center;
-      border-bottom:1px solid var(--card-border); display:block;
-      transition: transform .7s var(--ease-out);
-      will-change: transform;
-      transform: translateZ(0);
-    }
-    .project-img.img-logo{
-      object-fit:contain; object-position:center;
-      background:#02040c; padding:10px;
-    }
-    html[data-theme="light"] .project-img.img-logo{ background:#e8ecf4; }
-    .project-card:hover .project-img{ transform: scale(1.03) translateZ(0); }
-    .project-info{ padding:22px; flex-grow:1; display:flex; flex-direction:column; }
-    .project-info .project-title{ font-size:1.25rem; margin-bottom:8px; text-wrap:balance; }
-    .project-info .project-desc{ font-size:.98rem; line-height:1.65; margin-bottom:14px; text-wrap:pretty; }
-    .project-featured{
-      display:grid;
-      grid-template-columns: minmax(0, 1.22fr) minmax(0, .88fr);
-      border-color: rgba(167,139,250,.62);
-      box-shadow: 0 22px 50px rgba(76, 29, 149, .28);
-    }
-    html[data-theme="light"] .project-featured{
-      box-shadow: 0 16px 36px rgba(76, 29, 149, .12);
-    }
-    .project-featured .project-img-wrap{
-      aspect-ratio: auto;
-      min-height: 340px;
-      height: 100%;
-    }
-    .project-featured .project-info{
-      padding: 32px 28px 28px;
-      justify-content: center;
-    }
-    .project-featured .project-title{ font-size: clamp(1.6rem, 2vw, 2rem); }
-    .project-featured .project-desc{ flex-grow: 0; }
-    .project-featured .project-links{ margin-top: auto; }
-    .project-outcome{
-      color: var(--text);
-      font-size: .95rem;
-      font-weight: 600;
-      line-height: 1.5;
-      margin: -2px 0 16px;
-    }
-    .cat-featured{
-      color:#a5f3fc;
-      background: rgba(6, 16, 28, .82);
-      border-color: rgba(34,211,238,.5);
-    }
-
-    /* ========== CSS abstract project thumbs ========== */
-    .css-thumb{
-      position:absolute; inset:0; width:100%; height:100%; overflow:hidden; display:block;
-      border-bottom:1px solid var(--card-border);
-      transform-origin:center center;
-      transition: transform .7s var(--ease-out);
-      will-change: transform;
-      transform: translateZ(0);
-      contain: paint;
-    }
-    .project-card:hover .css-thumb{ transform: scale(1.03) translateZ(0); }
-
-    .css-thumb-leash{
-      background:
-        radial-gradient(ellipse at 50% 48%, rgba(139,92,246,.34), transparent 52%),
-        linear-gradient(165deg, #08061a 0%, #05040f 48%, #070b1c 100%);
-    }
-    .css-thumb-leash .thumb-grid{
-      position:absolute; inset:0;
-      background-image:
-        linear-gradient(rgba(139,92,246,.2) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(139,92,246,.16) 1px, transparent 1px);
-      background-size:20px 20px;
-      opacity:.55;
-    }
-    .leash-beam{
-      position:absolute; width:240%; height:240%; left:50%; top:50%;
-      transform:translate(-50%,-50%) translateZ(0);
-      background:conic-gradient(from 200deg, transparent 0 68%, rgba(139,92,246,.2) 80%, rgba(34,211,238,.32) 92%, transparent 100%);
-      animation:leashSpin 10s linear infinite;
-      will-change: transform;
-    }
-    .thumb-links{
-      position:absolute; inset:0;
-      background:
-        linear-gradient(34deg, transparent 47%, rgba(167,139,250,.55) 49.6%, rgba(34,211,238,.4) 50.4%, transparent 53%),
-        linear-gradient(146deg, transparent 47%, rgba(139,92,246,.45) 49.6%, rgba(165,243,252,.28) 50.4%, transparent 53%);
-      opacity:.7;
-    }
-    .thumb-node{
-      position:absolute; width:8px; height:8px; border-radius:50%;
-      background:#f5f3ff;
-      animation:nodeBlink 2.4s ease-in-out infinite;
-      will-change: transform, opacity;
-    }
-    .thumb-node.n1{ top:22%; left:16%; }
-    .thumb-node.n2{ top:26%; right:18%; background:#a5f3fc; animation-delay:.45s; }
-    .thumb-node.n3{ bottom:22%; left:24%; animation-delay:.9s; }
-    .thumb-node.n4{ bottom:18%; right:16%; background:#c4b5fd; animation-delay:1.3s; }
-    .thumb-core{
-      position:absolute; left:50%; top:52%; width:16px; height:16px;
-      margin:-8px 0 0 -8px; border-radius:50%;
-      background:radial-gradient(circle, #fff 0%, #c4b5fd 32%, #22d3ee 68%, transparent 76%);
-      animation:leashPulse 2.1s ease-in-out infinite;
-      z-index:2;
-      will-change: transform, opacity;
-    }
-    .thumb-ring, .thumb-ring-2{
-      position:absolute; left:50%; top:52%; border-radius:50%;
-      border:1px solid rgba(167,139,250,.5);
-      animation:leashRing 2.8s var(--ease) infinite;
-      will-change: transform, opacity;
-    }
-    .thumb-ring{ width:70px; height:70px; margin:-35px 0 0 -35px; }
-    .thumb-ring-2{
-      width:108px; height:108px; margin:-54px 0 0 -54px;
-      border-color:rgba(34,211,238,.28); animation-delay:.7s; animation-duration:3.4s;
-    }
-    .thumb-chrome{
-      position:absolute; left:12px; right:12px; bottom:12px; z-index:2;
-      display:flex; align-items:center; justify-content:space-between;
-      font-size:.62rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
-      color:rgba(226,232,255,.78);
-    }
-    .thumb-chrome b{ color:#e9d5ff; }
-    .thumb-live{
-      display:inline-flex; align-items:center; gap:6px; color:#a5f3fc;
-    }
-    .thumb-live::before{
-      content:""; width:6px; height:6px; border-radius:50%; background:#c4b5fd;
-      animation:nodeBlink 1.6s ease-in-out infinite;
-    }
-    @keyframes leashPulse{
-      0%,100%{ transform:scale(1); opacity:1; }
-      50%{ transform:scale(1.28); opacity:.82; }
-    }
-    @keyframes leashRing{
-      0%{ transform:scale(.86); opacity:.7; }
-      70%{ transform:scale(1.12); opacity:0; }
-      100%{ transform:scale(1.12); opacity:0; }
-    }
-    @keyframes leashSpin{ to{ transform:translate(-50%,-50%) rotate(360deg); } }
-    @keyframes nodeBlink{
-      0%,100%{ opacity:1; transform:scale(1); }
-      50%{ opacity:.45; transform:scale(.7); }
-    }
-
-    .css-thumb-sentinel{
-      background:
-        radial-gradient(ellipse at 50% 58%, rgba(16,185,129,.22), transparent 48%),
-        linear-gradient(180deg, #03140f 0%, #020907 55%, #03110d 100%);
-    }
-    .sentinel-chrome{
-      position:absolute; top:0; left:0; right:0; height:28px; z-index:2;
-      display:flex; align-items:center; gap:6px; padding:0 12px;
-      background:rgba(4,22,16,.9);
-      border-bottom:1px solid rgba(52,211,153,.2);
-      font-size:.58rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
-      color:rgba(167,243,208,.82);
-    }
-    .sentinel-chrome i{
-      width:7px; height:7px; border-radius:50%; display:block; flex:none;
-    }
-    .sentinel-chrome i:nth-child(1){ background:#f87171; }
-    .sentinel-chrome i:nth-child(2){ background:#fbbf24; }
-    .sentinel-chrome i:nth-child(3){ background:#34d399; margin-right:6px; }
-    .sentinel-scanlines{
-      position:absolute; inset:0;
-      background:repeating-linear-gradient(to bottom, rgba(255,255,255,.04) 0 1px, transparent 1px 3px);
-      opacity:.4; pointer-events:none;
-    }
-    .sentinel-scan{
-      position:absolute; left:0; right:0; height:42px; top:0;
-      background:linear-gradient(180deg, transparent, rgba(52,211,153,.2), transparent);
-      animation:scanMove 3.8s linear infinite;
-      pointer-events:none;
-      will-change: transform;
-      transform: translate3d(0, -100%, 0);
-    }
-    .radar-dial{
-      position:absolute; left:50%; top:56%; width:132px; height:132px;
-      margin:-66px 0 0 -66px; border-radius:50%;
-      border:1px solid rgba(52,211,153,.32);
-    }
-    .radar-dial::before, .radar-dial::after{
-      content:""; position:absolute; border-radius:50%;
-      border:1px solid rgba(165,243,252,.2);
-    }
-    .radar-dial::before{ inset:18px; }
-    .radar-dial::after{ inset:36px; border-color:rgba(52,211,153,.32); }
-    .radar-sweep{
-      position:absolute; left:50%; top:56%; width:132px; height:132px;
-      margin:-66px 0 0 -66px; border-radius:50%;
-      background:conic-gradient(from 0deg, transparent 0 250deg, rgba(34,211,238,.08) 300deg, rgba(52,211,153,.5) 360deg);
-      animation:radarSpin 3.6s linear infinite;
-      will-change: transform;
-    }
-    .radar-cross{
-      position:absolute; inset:0;
-      background:
-        linear-gradient(90deg, transparent calc(50% - .6px), rgba(52,211,153,.38) calc(50% - .6px), rgba(52,211,153,.38) calc(50% + .6px), transparent calc(50% + .6px)),
-        linear-gradient(0deg, transparent calc(56% - .6px), rgba(34,211,238,.28) calc(56% - .6px), rgba(34,211,238,.28) calc(56% + .6px), transparent calc(56% + .6px));
-      opacity:.75;
-    }
-    .sentinel-core{
-      position:absolute; left:50%; top:56%; width:14px; height:14px;
-      margin:-7px 0 0 -7px; z-index:2;
-      background:radial-gradient(circle, #ecfdf5, #34d399 42%, #22d3ee 78%);
-      clip-path:polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
-      animation:sentinelPulse 1.8s ease-in-out infinite;
-      will-change: transform, opacity;
-    }
-    .sentinel-blip{
-      position:absolute; width:6px; height:6px; border-radius:50%;
-      background:#a5f3fc;
-      animation:nodeBlink 1.9s ease-in-out infinite;
-      will-change: transform, opacity;
-    }
-    .sentinel-blip.b1{ top:38%; left:32%; }
-    .sentinel-blip.b2{ top:48%; right:28%; animation-delay:.5s; background:#6ee7b7; }
-    .sentinel-blip.b3{ bottom:22%; left:44%; animation-delay:1s; }
-    .sentinel-label{
-      position:absolute; left:12px; right:12px; bottom:10px; z-index:2;
-      display:flex; justify-content:space-between; align-items:center;
-      font-size:.58rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
-      color:rgba(167,243,208,.78);
-    }
-    .sentinel-label b{ color:#5eead4; }
-    @keyframes radarSpin{ to{ transform:rotate(360deg); } }
-    @keyframes scanMove{
-      0%{ transform: translate3d(0, -100%, 0); }
-      100%{ transform: translate3d(0, 420%, 0); }
-    }
-    @keyframes sentinelPulse{
-      0%,100%{ transform:scale(1); opacity:1; }
-      50%{ transform:scale(1.22); opacity:.8; }
-    }
-
-    /* ========== Achievements ========== */
-    .section-achievements{
-      background: var(--section-ach);
-      border:1px solid rgba(251,146,60,.16);
-    }
-    .section-achievements .kicker{ color:#fdba74; }
-    html[data-theme="light"] .section-achievements .kicker{ color:#c2410c; }
-    .ach-grid{
-      display:grid; grid-template-columns:1fr 1fr; gap:22px;
-    }
-    .amb-card{
-      overflow:hidden; border-radius:32px; position:relative;
-      border:1px solid var(--line-strong);
-      background:linear-gradient(180deg, rgba(18,15,35,.96), rgba(12,14,27,.98));
-      box-shadow:0 20px 48px rgba(0,0,0,.36);
-      transition:transform .5s var(--ease-out), border-color .4s var(--ease-out);
-      display:flex; flex-direction:column;
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    html[data-theme="light"] .amb-card{
-      background: linear-gradient(180deg, rgba(255,255,255,.96), rgba(244,246,251,.98));
-      box-shadow: 0 16px 36px rgba(15,23,42,.1);
-    }
-    .amb-shelby{ border-color: rgba(249,115,22,.5); }
-    .amb-shelby:hover{ border-color: rgba(251,146,60,.9); }
-    .amb-dtelecom{ border-color: rgba(20,241,149,.42); }
-    .amb-dtelecom:hover{ border-color: rgba(20,241,149,.85); }
-    .amb-arch{
-      grid-column: 1 / -1;
-      border-color: rgba(99,102,241,.5);
-    }
-    .amb-arch:hover{ border-color: rgba(129,140,248,.9); }
-    .amb-arch-shot{
-      background:#07070e;
-      padding:18px 18px 8px;
-    }
-    html[data-theme="light"] .amb-arch-shot{ background:#eef2f7; }
-    .amb-arch-shot img{
-      width:100%; height:auto; max-height: 460px;
-      object-fit:contain; object-position:center top;
-      display:block; border-radius:18px;
-      border:1px solid var(--card-border);
-      background:rgba(0,0,0,.35);
-    }
-    html[data-theme="light"] .amb-arch-shot img{ background:rgba(15,23,42,.04); }
-    .amb-arch-title{
-      text-align:center;
-      padding:20px 24px 8px;
-      font-size:clamp(1.15rem, 2.1vw, 1.45rem);
-      font-weight:700;
-      letter-spacing:-0.02em;
-      color:var(--heading);
-      line-height:1.3;
-    }
-    .amb-head{
-      display:flex; align-items:center; gap:14px; text-align:left; padding:20px 18px;
-    }
-    .amb-head h2{
-      margin-bottom:2px; font-size:1.25rem; color:#faf5ff; font-weight:700; letter-spacing:-0.02em; line-height:1.25;
-    }
-    .amb-head p{ color:#f3e8ff; opacity:.96; font-size:.95rem; font-weight:500; }
-    .amb-logo{
-      width:52px; height:52px; flex:none; border-radius:16px;
-      display:grid; place-items:center;
-      overflow:hidden;
-    }
-    .amb-logo svg{ display:block; }
-    .verified{
-      margin-left:auto; display:inline-flex; align-items:center; gap:6px;
-      padding:6px 10px; border-radius:999px; font-size:.72rem; font-weight:700;
-      color:#042f2e; background:#5eead4; white-space:nowrap; flex-shrink:0;
-    }
-    .head-orange { background:linear-gradient(90deg, #f43f5e, #f97316); }
-    .head-purple { background:linear-gradient(90deg, #7c3aed, #c026d3); }
-
-    .amb-meta{
-      display:flex; flex-wrap:wrap; gap:8px; padding:14px 16px 0;
-    }
-    .meta-pill{
-      padding:6px 12px; border-radius:999px; font-size:.75rem; font-weight:600;
-      border:1px solid var(--card-border); background:var(--panel-fill);
-    }
-
-    .amb-images{ display:grid; grid-template-columns:1fr 1fr; gap:12px; padding:16px; }
-    .amb-images img{
-      width:100%; height:240px; object-fit:contain; object-position:center;
-      padding:10px; background:rgba(0, 0, 0, 0.45);
-      border-radius:18px; border:1px solid var(--card-border);
-      transition:transform .45s var(--ease-out);
-      will-change: transform;
-      transform: translateZ(0);
-    }
-    html[data-theme="light"] .amb-images img{ background:rgba(15,23,42,.04); }
-    .amb-images img:hover{ transform: scale(1.03) translateZ(0); }
-
-    .amb-badges{ display:flex; justify-content:center; gap:12px; padding:0 16px 18px; flex-wrap:wrap; }
-    .amb-note{
-      color:var(--muted); font-size:.98rem; line-height:1.65;
-      padding:16px 18px 0;
-    }
-    .amb-note-center{
-      text-align:center; padding:0 24px 26px; margin-top:-8px;
-    }
-    .badge{ text-align:center; padding:10px 20px; border-radius:999px; font-weight:700; border:1px solid rgba(255,255,255,.12); }
-    .proof-btn{
-      display:flex; align-items:center; justify-content:center; gap:8px;
-      margin:0 16px 20px; padding:12px; border-radius:14px;
-      text-decoration:none; font-weight:600; color:var(--text-strong);
-      background:var(--panel-fill); border:1px solid var(--card-border);
-      transition: transform .35s var(--ease-out), border-color .3s var(--ease-out);
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    .proof-btn:hover{
-      transform: translate3d(0, -3px, 0);
-      border-color:rgba(165,243,252,.35);
-    }
-
-    /* ========== What I Do ========== */
-    .section-services{
-      background: var(--section-svc);
-      border: 1px solid var(--card-border);
-    }
-    .section-services::before{
-      content:""; display:block; height:1px; margin: 0 auto 32px;
-      width: min(220px, 46%);
-      background: linear-gradient(90deg, transparent, rgba(196,181,253,.55), rgba(34,211,238,.4), transparent);
-    }
-    .section-services .kicker{ color:var(--kicker); }
-    .services-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
-    .services-grid > *{ min-width:0; }
-    .section-services .service-card{
-      background: var(--panel-fill);
-      border: 1px solid var(--card-border);
-      box-shadow: 0 16px 36px rgba(0,0,0,.28);
-    }
-    html[data-theme="light"] .section-services .service-card{
-      box-shadow: 0 12px 28px rgba(15,23,42,.08);
-    }
-    .service-card{
-      position:relative;
-      padding:26px 24px 22px; display:flex; flex-direction:column;
-      transition:transform .45s var(--ease-out), border-color .3s var(--ease-out);
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    .service-icon{
-      width:48px; height:48px; border-radius:16px; display:grid; place-items:center;
-      font-size:1.15rem; margin-bottom:16px;
-      background:linear-gradient(135deg, rgba(139,92,246,.28), rgba(34,211,238,.14));
-      border:1px solid var(--card-border);
-    }
-    .service-card h3{
-      font-size:1.15rem; font-weight:700; margin-bottom:8px; color:var(--heading);
-      letter-spacing:-0.02em; line-height:1.3; text-wrap:balance;
-    }
-    .service-card p{
-      color:var(--muted); font-size:.98rem; line-height:1.65; margin-bottom:18px; flex-grow:1;
-      text-wrap:pretty;
-    }
-    .service-cta{
-      align-self:flex-start;
-      width:auto;
-      margin-top:auto;
-      min-height:46px;
-      padding:12px 16px;
-    }
-    .service-cta i{ font-size:.78rem; }
-
-    /* ========== Contact ========== */
-    .section-contact{
-      background: var(--section-contact);
-      border: 1px solid rgba(34,211,238,.14);
-    }
-    .section-contact::before{
-      content:""; display:block; height:1px; margin: 0 auto 32px;
-      width: min(180px, 40%);
-      background: linear-gradient(90deg, transparent, rgba(34,211,238,.55), transparent);
-    }
-    .section-contact .kicker{ color:#67e8f9; }
-    html[data-theme="light"] .section-contact .kicker{ color:#0e7490; }
-    .contact-grid{
-      display:grid; gap:16px;
-    }
-    .contact-group-label{
-      text-align:center;
-      font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
-      color:#6ee7b7; margin: 0 0 12px;
-    }
-    html[data-theme="light"] .contact-group-label{ color:#047857; }
-    .contact-group-label-alt{
-      margin-top:26px;
-      color:var(--muted);
-    }
-    .contact-grid-primary{ grid-template-columns:1fr 1fr; }
-    .contact-grid-secondary{
-      grid-template-columns:1fr 1fr; margin-top:0;
-      width:min(100%, 680px); margin-left:auto; margin-right:auto;
-    }
-    .contact-help{
-      text-align:center; color:var(--muted); font-size:.98rem; line-height:1.65;
-      max-width:38rem; margin:22px auto 0;
-      text-wrap:pretty;
-    }
-    .contact-grid > *{ min-width:0; }
-    .section-contact .contact-card{
-      background: var(--panel-fill);
-      border: 1px solid var(--card-border);
-    }
-    .contact-card{
-      position:relative;
-      padding:24px 18px; text-align:center; text-decoration:none; color:inherit;
-      transition:transform .45s var(--ease-out), border-color .3s var(--ease-out);
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    .contact-icon{
-      width:58px; height:58px; margin:0 auto 14px; border-radius:16px;
-      display:grid; place-items:center; font-size:1.4rem;
-      background:var(--panel-fill); border:1px solid var(--card-border);
-    }
-    .contact-card h3{ font-size:.8rem; font-weight:600; color:var(--kicker); margin-bottom:6px; letter-spacing:.12em; text-transform:uppercase; }
-    .contact-card p{ font-weight:600; color:var(--text-strong); word-break:break-word; font-size:.95rem; }
-    .contact-card .contact-hint{
-      margin-top:6px; font-weight:500; color:var(--muted); font-size:.9rem; line-height:1.45;
-    }
-    .contact-grid-primary .contact-card{
-      padding:28px 22px 22px;
-      border-color: rgba(167,139,250,.5);
-      box-shadow: 0 16px 36px rgba(76, 29, 149, .18);
-    }
-    .contact-grid-primary .contact-icon{
-      background:linear-gradient(135deg, rgba(139,92,246,.28), rgba(34,211,238,.14));
-    }
-    .contact-badge{
-      display:inline-flex; align-items:center; justify-content:center;
-      margin-bottom:12px; padding:4px 10px; border-radius:999px;
-      font-size:.68rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
-      color:#d1fae5; background:rgba(16,185,129,.16); border:1px solid rgba(52,211,153,.45);
-    }
-    html[data-theme="light"] .contact-badge{ color:#065f46; }
-    .contact-action{
-      display:inline-flex; align-items:center; justify-content:center; gap:8px;
-      margin-top:16px; min-height:46px; padding:10px 16px; border-radius:999px;
-      font-size:.9rem; font-weight:600; color:#f8fafc;
-      background: linear-gradient(100deg, rgba(124,58,237,.78), rgba(34,211,238,.36));
-      border:1.5px solid rgba(196,181,253,.9);
-    }
-    .contact-action i{ font-size:.75rem; color:#f8fafc; }
-    html[data-theme="light"] .contact-action{
-      background: linear-gradient(100deg, #7c3aed, #0891b2);
-      border-color:#6d28d9;
-      color:#fff;
-    }
-    html[data-theme="light"] .contact-action i{ color:#fff; }
-    .contact-grid-secondary .contact-card{
-      padding:18px 16px;
-      background: transparent;
-      box-shadow: none;
-    }
-    .contact-grid-secondary .contact-icon{ width:46px; height:46px; font-size:1.15rem; }
-    .contact-grid-secondary .contact-hint{ font-size:.84rem; }
-
-    /* ========== Footer ========== */
-    .site-footer{
-      margin-top:40px;
-      padding:0;
-      border-radius:28px;
-      overflow:hidden;
-      background: var(--footer-bg);
-      border:1px solid var(--card-border);
-    }
-    .footer-grid{
-      display:grid;
-      grid-template-columns: minmax(0, 1.55fr) minmax(0, .62fr) minmax(0, .95fr);
-      gap:28px;
-      padding:36px 32px 28px;
-    }
-    .footer-brand{
-      display:grid;
-      grid-template-columns: 44px minmax(0, 1fr);
-      column-gap: 14px;
-      row-gap: 12px;
-      align-items: start;
-    }
-    .footer-brand .brand-avatar{ width:44px; height:44px; }
-    .footer-wordmark{
-      font-size:1.3rem; font-weight:700; letter-spacing:-0.02em; color:var(--heading);
-      line-height:1.15;
-    }
-    .footer-brand p{
-      margin-top:8px; color:var(--muted); font-size:.95rem; line-height:1.65; max-width:36ch;
-    }
-    .footer-brand p.footer-status{
-      grid-column: 1 / -1;
-      display:flex; align-items:center; gap:8px;
-      margin-top:0; max-width:none;
-      color:#d1fae5; font-weight:600; font-size:.9rem; line-height:1.4;
-      text-wrap: balance;
-    }
-    .footer-cta{
-      grid-column: 1 / -1;
-      justify-self: start;
-      margin-top: 4px;
-      color: var(--text-strong);
-      font-weight: 600;
-      font-size: .92rem;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .footer-cta:hover{ color: #a5f3fc; }
-    html[data-theme="light"] .footer-cta:hover{ color: #0e7490; }
-    html[data-theme="light"] .footer-status{ color:#065f46; }
-    .footer-note{
-      margin: 2px 0 8px; color:var(--muted); font-size:.82rem; line-height:1.4;
-    }
-    .footer-col a.footer-main{ color:var(--text-strong); font-weight:600; }
-    .footer-col h4{
-      font-size:.7rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
-      color:var(--kicker); margin-bottom:14px;
-    }
-    .footer-col a{
-      display:block; color:var(--nav-link); text-decoration:none;
-      font-weight:500; font-size:.95rem;
-      padding:5px 0;
-      overflow-wrap:anywhere;
-      transition: color .3s var(--ease), transform .35s var(--ease);
-      will-change: transform, opacity;
-      transform: translateZ(0);
-    }
-    .footer-col a:hover{
-      color:var(--text-strong); transform: translate3d(4px, 0, 0);
-    }
-    .footer-rule{
-      height:1px; margin:0 32px;
-      background:linear-gradient(90deg, transparent, rgba(196,181,253,.35), rgba(34,211,238,.25), transparent);
-    }
-    .footer-bottom{
-      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;
-      padding:16px 32px 18px;
-      color:var(--muted); font-weight:500; font-size:.92rem;
-    }
-
-    @media (min-width: 1600px){
-      .page{ width:min(1240px, calc(100% - 64px)); padding-top:124px; }
-      .hero{ padding:108px 48px 92px; }
-      .hero h1{ font-size:4rem; }
-      .section{ padding:60px 36px 64px; }
-    }
-
-    @media (max-width: 1024px){
-      .projects-grid{ grid-template-columns:1fr 1fr; }
-      .project-featured{
-        display:flex;
-        flex-direction:column;
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Jubayir Haider",
+        "alternateName": "JUBAYIR69",
+        "url": "https://jubayir-69.vercel.app/",
+        "image": "https://jubayir-69.vercel.app/assets/images/avatar.webp",
+        "jobTitle": "Web3 & Full-Stack Developer",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Dhaka",
+          "addressCountry": "BD"
+        },
+        "email": "mailto:jubayirhaider56@gmail.com",
+        "sameAs": [
+          "https://github.com/jubayir-hub-69",
+          "https://www.linkedin.com/in/jubayir-haider-302aab372",
+          "https://x.com/alr80171",
+          "https://t.me/JUBAYIR69"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Jubayir Haider Portfolio",
+        "url": "https://jubayir-69.vercel.app/"
       }
-      .project-featured .project-img-wrap{
-        aspect-ratio: 16 / 10;
-        min-height: 0;
-        height: auto;
-      }
-      .project-featured .project-info{ padding: 22px 22px 24px; }
-      .projects-grid .project-card:last-child:nth-child(odd){ grid-column: 1 / -1; }
-      .ach-grid{ grid-template-columns:1fr; }
-      .flagship{ grid-template-columns:1fr; }
-      .flagship-media{ min-height: 0; height: auto; }
-      .flagship-media img{
-        width:100%; height:auto; max-height:none;
-        object-fit:contain; object-position:top center;
-      }
-      .footer-grid{ grid-template-columns:1fr 1fr; }
-      .amb-arch{ grid-column:auto; }
-    }
-    @media (min-width: 961px){
-      .top-nav{
-        display:grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items:center;
-      }
-      .nav-end{ justify-self:end; }
-      .nav-cta{ display:inline-grid; }
-    }
-    @media (max-width: 960px){
-      .about-grid{ grid-template-columns:1fr; }
-      .nav-links{ display:none; }
-      .nav-cta{ display:none; }
-      .menu-btn{ display:flex; }
-    }
-
-    @media (max-width: 768px){
-      .page{
-        width:min(100% - 32px, 1140px);
-        padding-top:100px;
-        padding-bottom:40px;
-        overflow-x:hidden;
-      }
-      .hero{
-        padding:44px 18px 36px;
-        border-radius:24px;
-      }
-      .eyebrow{ margin-bottom:16px; letter-spacing:.12em; font-size:.64rem; }
-      .hero h1{
-        font-size:clamp(1.85rem, 8.2vw, 2.3rem);
-        line-height:1.1;
-        letter-spacing:-0.03em;
-        margin-bottom:12px;
-      }
-      .tagline{
-        font-size:1rem;
-        line-height:1.65;
-        margin-bottom:8px;
-      }
-      .hero-for{ font-size:.98rem; margin-bottom:20px; }
-      .about-points li{ grid-template-columns:1fr; gap:2px; }
-      .service-cta{ width:100%; }
-      .cta-row{ flex-direction:column; align-items:stretch; gap:10px; }
-      .cta-row .button{ width:100%; min-width:0; min-height:52px; }
-      .proof-strip{ margin-top:16px; padding:14px; }
-      .section{ margin-top: 20px; padding: 28px 16px 32px; border-radius: 22px; }
-      .section-head{ margin-bottom:22px; }
-      .section-title{ font-size:clamp(1.55rem, 6.5vw, 1.9rem); }
-      .section-sub, .work-group-sub, .contact-help{ font-size:1rem; }
-      .roles-trust{ font-size:.98rem; margin-top:12px; }
-      .about-grid,
-      .flagship,
-      .featured-grid,
-      .projects-grid,
-      .ach-grid,
-      .footer-grid{
-        grid-template-columns: 1fr;
-      }
-      .tech-wrap{ padding:4px 14px 12px; }
-      .tech-group{ grid-template-columns: 1fr; gap:8px; padding:14px 0; }
-      .tech-label{ padding-top:0; }
-      .tech-note{ grid-column:1; font-size:.95rem; }
-      .tech{ font-size:.9rem; padding:10px 12px; }
-      .profile-card, .bio-card{ padding:22px 16px; }
-      .bio-card p{ font-size:1rem; line-height:1.7; }
-      .project-info{ padding:16px 16px 18px; }
-      .project-info .project-desc,
-      .service-card p{ font-size:1rem; line-height:1.65; }
-      .service-card{ padding:22px 16px 18px; }
-      .services-grid{ gap:12px; }
-      .contact-grid-primary{ grid-template-columns: 1fr; }
-      .contact-grid-secondary{ grid-template-columns: 1fr; width:100%; }
-      .contact-grid-primary .contact-card{ padding:22px 16px 18px; }
-      .contact-group-label-alt{ margin-top:20px; }
-      .flagship{
-        display:flex;
-        flex-direction:column;
-      }
-      .flagship-media,
-      .project-img-wrap,
-      .project-card,
-      .flagship{
-        width:100%;
-        max-width:100%;
-        min-width:0;
-        overflow:hidden;
-      }
-      .project-img-wrap{ aspect-ratio: 16 / 10; }
-      .project-img,
-      .css-thumb{
-        width:100%;
-        height:100%;
-        object-fit:cover;
-        object-position:top center;
-      }
-      .project-img.img-logo{ object-fit:contain; }
-      .profile-card,
-      .profile-body{ display:flex; flex-direction:column; align-items:flex-start; }
-      .proof-strip{
-        border-radius:22px;
-        flex-direction:column;
-        align-items:stretch;
-      }
-      .proof-items{
-        flex-direction:column;
-        align-items:stretch;
-        width:100%;
-      }
-      .proof-item{ justify-content:center; }
-      .proof-dot{ display:none; }
-      .avail{ justify-content:center; }
-      .amb-images{ grid-template-columns:1fr; }
-      .amb-images img{
-        min-height:0;
-        max-height:520px;
-        height:auto !important;
-        aspect-ratio:auto;
-        object-fit:contain;
-      }
-      .amb-head{ flex-wrap:wrap; }
-      .verified{ margin-left:0; }
-      .project-links{ flex-direction:row; }
-      .footer-grid{ padding:24px 16px 18px; grid-template-columns:1fr; gap:22px; }
-      .footer-brand{ grid-template-columns: 44px minmax(0, 1fr); }
-      .footer-bottom{
-        padding:14px 16px 16px;
-        flex-direction:column;
-        align-items:flex-start;
-        gap:6px;
-      }
-      .footer-rule{ margin:0 16px; }
-      .footer-status{ font-size:.9rem; }
-      .top-nav{ padding:6px 6px 6px 8px; }
-      .btn-day-root{ width:44px; height:44px; }
-      .btn-day-toggle{ transform: scale(0.72); }
-    }
-
-    @media (max-width: 700px){
-      .services-grid{ grid-template-columns:1fr; }
-    }
-
-    @media (max-width: 640px){
-      .page{ width:min(100% - 32px, 1140px); padding-top:92px; padding-bottom:32px; }
-      .hero{ padding:40px 16px 32px; }
-      .section{ padding:26px 14px 28px; }
-    }
-
-    @media (prefers-reduced-motion: reduce){
-      html{ scroll-behavior:auto; }
-      .reveal{ opacity:1; transform:none; transition:none; will-change:auto; }
-      .pulse, .leash-beam, .thumb-core, .thumb-ring, .thumb-ring-2, .thumb-node, .thumb-live::before,
-      .radar-sweep, .sentinel-scan, .sentinel-core, .sentinel-blip,
-      .cube-wave-plane, .signal-pulse.is-pulsing, .signal-pulse.is-pulsing::before{ animation:none !important; }
-      .button, .menu-btn, .proof-item, .tech, .proof-btn, .contact-card,
-      .project-card, .flagship, .amb-card, .service-card{
-        transform:none !important; transition:none !important;
-      }
-      .cube-wave{ display:none; }
-    }
-  </style>
+    ]
+  }
+  </script>
 </head>
 <body>
-  <div class="ambient" aria-hidden="true">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar" id="scrollProgress"></div>
+  </div>
+
+  <div class="ambient" id="ambientBg" aria-hidden="true">
     <span class="ambient-glow ambient-glow-1"></span>
     <span class="ambient-glow ambient-glow-2"></span>
-    <span class="ambient-grain"></span>
-    <div class="cube-wave">
-      <div class="cube-wave-plane"></div>
-      <div class="cube-wave-plane cube-wave-plane-2"></div>
+    <span class="ambient-glow ambient-glow-3"></span>
+    <div class="ambient-grid-wrap">
+      <div class="ambient-grid-plane"></div>
     </div>
   </div>
 
+  <!-- Floating Glass Navigation -->
   <header class="nav-shell">
-    <nav class="top-nav" id="topNav">
+    <nav class="top-nav" id="topNav" aria-label="Primary navigation">
       <a class="brand" href="#hero">
-        <img class="brand-avatar" src="avatar.jpg.png" alt="Jubayir Haider" width="38" height="38" />
-        JUBAYIR69
+        <img class="brand-avatar" src="assets/images/avatar.webp" alt="Jubayir Haider" width="38" height="38" decoding="async" />
+        <span class="brand-meta">
+          <span class="brand-name">Jubayir Haider</span>
+          <span class="brand-handle">@JUBAYIR69</span>
+        </span>
       </a>
+
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#work">Projects</a>
-        <a href="#achievements">Roles</a>
+        <a href="#roles">Roles</a>
         <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
       </div>
+
       <div class="nav-end">
-        <a class="nav-cta button button-primary" href="#contact">Start a project</a>
-        <div class="btn-day-root">
-          <div class="btn-day-toggle">
-            <input class="btn-day-hit" type="checkbox" aria-label="Toggle night mode" id="theme-toggle" checked/>
-            <span class="btn-day-face"></span>
-            <span class="btn-day-label">
-              <svg class="btn-day-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><path d="M12 2.5v2.2M12 19.3v2.2M4.93 4.93l1.56 1.56M17.51 17.51l1.56 1.56M2.5 12h2.2M19.3 12h2.2M4.93 19.07l1.56-1.56M17.51 6.49l1.56-1.56" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-              <svg class="btn-day-moon" viewBox="0 0 30 30" aria-hidden="true"><path fill="currentColor" d="M10.244141,3.9980469A12,12 0 0 0 3,15 12,12 0 0 0 15,27 12,12 0 0 0 25.900391,19.992188 12,12 0 0 1 21.142578,20.990234 12,12 0 0 1 9.1425781,8.9902344 12,12 0 0 1 10.244141,3.9980469Z"/></svg>
-            </span>
-          </div>
-        </div>
-        <button class="menu-btn" id="openMenuBtn" aria-label="Open Menu">
-          <i class="fa-solid fa-bars-staggered"></i>
+        <button class="icon-btn cmd-btn" type="button" id="openCmdBtn" aria-label="Open command menu (Ctrl+K)" title="Quick actions (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button class="icon-btn theme-btn" type="button" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle Light / Dark mode">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <a class="btn btn-primary nav-cta" href="#contact">Start a project</a>
+
+        <button class="icon-btn menu-btn" type="button" id="openMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideMenu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h16"/></svg>
         </button>
       </div>
     </nav>
   </header>
 
-  <div class="menu-overlay" id="menuOverlay"></div>
-
-  <aside class="side-menu" id="sideMenu" aria-label="Site navigation">
+  <!-- Mobile Navigation Drawer -->
+  <div class="menu-overlay" id="menuOverlay" aria-hidden="true"></div>
+  <aside class="side-menu" id="sideMenu" aria-label="Mobile navigation" aria-hidden="true">
     <div class="side-menu-header">
-      <h3>Explore</h3>
-      <button class="close-btn" id="closeMenuBtn" aria-label="Close Menu">
-        <i class="fa-solid fa-xmark"></i>
+      <span class="side-menu-title">Navigation</span>
+      <button class="icon-btn" type="button" id="closeMenuBtn" aria-label="Close navigation menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
       </button>
     </div>
 
     <a class="menu-nav-btn" href="#hero">
-      <i class="fa-solid fa-house"></i> Home
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 10v10h14V10"/></svg>
+      Home
     </a>
     <a class="menu-nav-btn" href="#about">
-      <i class="fa-solid fa-user"></i> About
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+      About &amp; Stack
     </a>
     <a class="menu-nav-btn" href="#work">
-      <i class="fa-solid fa-laptop-code"></i> Projects
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>
+      Projects
     </a>
-    <a class="menu-nav-btn" href="#achievements">
-      <i class="fa-solid fa-medal"></i> Roles
+    <a class="menu-nav-btn" href="#roles">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="6"/><path d="M8.5 13.5 7 22l5-3 5 3-1.5-8.5"/></svg>
+      Ecosystem Roles
     </a>
     <a class="menu-nav-btn" href="#services">
-      <i class="fa-solid fa-layer-group"></i> Services
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+      Services &amp; Process
     </a>
-    <a class="menu-nav-btn" href="#contact">
-      <i class="fa-solid fa-paper-plane"></i> Contact
-    </a>
-    <a class="menu-cta button button-primary" href="#contact">
-      <span class="btn-label"><i class="fa-solid fa-paper-plane"></i> Start a project</span>
-    </a>
+
+    <div class="menu-drawer-actions">
+      <button class="btn btn-ghost" type="button" data-open-resume>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        View / Print Resume
+      </button>
+      <a class="btn btn-primary" href="#contact">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        Start a project
+      </a>
+    </div>
   </aside>
 
-  <main class="page">
-    <section class="hero reveal" id="hero">
-      <div class="hero-fx" aria-hidden="true">
-        <span class="hero-mesh"></span>
-      </div>
-      <div class="eyebrow">Web3 &amp; Full-Stack Developer</div>
-      <h1>I build Web3 products, websites, and tools you can launch.</h1>
-      <p class="tagline">I'm Jubayir Haider, a Web3 and full-stack developer in Dhaka. I build dApps, business and portfolio sites, Telegram bots, and automation tools.</p>
-      <p class="hero-for">For founders and teams who need a working product they can launch.</p>
-      <div class="cta-row">
-        <a class="button signal-pulse button-primary" href="#contact">
-          <span class="btn-label"><i class="fa-solid fa-paper-plane"></i> Start your project</span>
-        </a>
-        <a class="button signal-pulse" href="#work">
-          <span class="btn-label"><i class="fa-solid fa-arrow-down"></i> See the work</span>
-        </a>
+  <main class="page" id="main-content">
+    <!-- Hero Section (Instant LCP — no opacity:0 hide) -->
+    <section class="hero" id="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            Available for freelance builds &amp; remote roles
+          </div>
+          <h1>I build <span class="text-gradient">Web3 products</span>, AI agents, and fast web apps ready to launch.</h1>
+          <p class="hero-lead">
+            From MEV-resistant DeFi exchanges and multi-chain dApps to local-first SaaS tools and automated bots — engineered end-to-end for founders and product teams who need working software, not prototypes.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+              Start a project
+            </a>
+            <a class="btn" href="#work">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+              Explore work
+            </a>
+            <button class="btn btn-ghost" type="button" data-open-resume>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+              Resume
+            </button>
+          </div>
+        </div>
+
+        <!-- Builder Snapshot Bento Card -->
+        <aside class="hero-snapshot" aria-label="Developer snapshot">
+          <div class="snapshot-top">
+            <img class="snapshot-avatar" src="assets/images/avatar.webp" alt="Jubayir Haider portrait" width="64" height="64" fetchpriority="high" />
+            <div>
+              <div class="snapshot-name">Jubayir Haider</div>
+              <div class="snapshot-role">Web3 &amp; Full-Stack Developer</div>
+              <div class="snapshot-loc">
+                <span>Dhaka · UTC+6</span>
+                <span aria-hidden="true">·</span>
+                <span id="dhakaClock">--:--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="snapshot-metrics">
+            <div class="metric-tile">
+              <span class="metric-val">8</span>
+              <span class="metric-lbl">Live Apps</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-val">3</span>
+              <span class="metric-lbl">Hackathons</span>
+            </div>
+            <div class="metric-tile">
+              <span class="metric-val">6+</span>
+              <span class="metric-lbl">Chains</span>
+            </div>
+          </div>
+
+          <ul class="snapshot-list">
+            <li><span>Core Stack</span><strong>Next.js · TS · Solidity · Python</strong></li>
+            <li><span>Recent Launch</span><strong>FairBatch (app.fairbatch.xyz)</strong></li>
+            <li><span>Response</span><strong>Within 24 hours</strong></li>
+          </ul>
+
+          <div class="snapshot-links">
+            <a class="chip-link" href="https://github.com/jubayir-hub-69" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              GitHub
+            </a>
+            <a class="chip-link" href="https://www.linkedin.com/in/jubayir-haider-302aab372" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4V9Z"/></svg>
+              LinkedIn
+            </a>
+            <button class="chip-link" type="button" data-copy="jubayirhaider56@gmail.com" data-copy-label="Email copied to clipboard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copy Email
+            </button>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="panel proof-strip reveal" aria-label="Proof points">
+    <!-- Proof Strip -->
+    <div class="panel proof-strip reveal" aria-label="Track record highlights">
       <div class="proof-items">
-        <a class="proof-item" href="#work">4 live products</a>
-        <span class="proof-dot" aria-hidden="true"></span>
-        <a class="proof-item" href="#hackathons">3 hackathon builds</a>
+        <a class="proof-pill" href="#work"><em>08</em> Live deployments</a>
+        <a class="proof-pill" href="#work" data-filter-jump="hackathon"><em>03</em> Public hackathon builds</a>
+        <a class="proof-pill" href="#roles"><em>03</em> Verified ecosystem roles</a>
       </div>
-      <a class="avail" href="#contact">
-        <span class="pulse" aria-hidden="true"></span>
-        Available for freelance projects and remote roles
-      </a>
-    </section>
+      <div class="proof-chains">Shipped across Ethereum · Arc · NEAR · Aptos · GenLayer · Solana</div>
+    </div>
 
-    <section class="section section-about" id="about">
+    <!-- About & Tech Stack -->
+    <section class="section" id="about">
       <div class="section-head reveal">
         <div class="kicker">About</div>
-        <h2 class="section-title">Web3 and full-stack developer</h2>
+        <h2 class="section-title">Product-minded engineering across Web3, AI &amp; full-stack web</h2>
+        <p class="section-sub">Clear architecture, verified deployments, and direct communication from initial brief to production launch.</p>
       </div>
+
       <div class="about-grid">
-        <div class="panel profile-card reveal">
-          <div class="profile-body">
-            <img class="avatar" src="avatar.jpg.png" alt="Jubayir Haider" />
-            <div>
-              <h3>Jubayir Haider</h3>
-              <p class="profile-role">Web3 &amp; Full-Stack Developer</p>
-              <p class="profile-loc">Dhaka, Bangladesh</p>
-            </div>
-            <div class="profile-links">
-              <a href="mailto:jubayirhaider56@gmail.com">Email</a>
-              <a href="https://www.linkedin.com/in/jubayir-haider-302aab372" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-              <a href="https://discord.com/users/775330417414635530" target="_blank" rel="noopener noreferrer">Discord</a>
-              <a href="https://github.com/jubayir-hub-69" target="_blank" rel="noopener noreferrer">GitHub</a>
-            </div>
-          </div>
-        </div>
-        <div class="panel bio-card reveal d1">
-          <div class="bio-label">Bio</div>
-          <p>I build Web3 applications, along with the websites, bots, and tools around them. That includes dApps, business and portfolio sites, Telegram bots, and automation.</p>
-          <p>I also take part in Web3 communities through early-access programs, ambassador roles, and moderation support. That experience helps me build products people can join, understand, and maintain.</p>
-          <p>I am based in Dhaka and open to freelance projects, collaborations, and remote roles.</p>
-          <ul class="about-points">
-            <li><span>What I build</span> dApps, websites, bots, and automation</li>
-            <li><span>Who it's for</span> Founders, teams, and Web3 projects</li>
-            <li><span>How we start</span> A short brief by email</li>
+        <div class="panel bio-card reveal">
+          <div class="card-label">Background</div>
+          <p>
+            I'm <strong>Jubayir Haider</strong> (known in Web3 communities as <strong>@JUBAYIR69</strong>), a full-stack and Web3 developer based in Dhaka. I design and ship complete products — smart contracts, wallet-native frontends, multi-agent AI tools, and fast business websites.
+          </p>
+          <p>
+            Alongside writing production code, I have worked closely with protocol teams through early-access testnets, ambassador programs, and community operations. That perspective shapes how I build: clean onboarding, resilient edge-case handling, and clear documentation.
+          </p>
+          <ul class="about-facts">
+            <li><span>Focus</span><div>DeFi protocols, dApps, AI agent guardrails, and modern React/Next.js apps</div></li>
+            <li><span>Collaboration</span><div>Async-friendly with EU &amp; US timezone overlap (UTC+6)</div></li>
+            <li><span>Availability</span><div>Open to freelance projects, protocol bounties, and remote engineering roles</div></li>
           </ul>
         </div>
+
+        <div class="panel journey-card reveal d1">
+          <div class="card-label">Recent Milestones</div>
+          <ol class="timeline">
+            <li>
+              <div class="timeline-date">Nov 2026</div>
+              <div class="timeline-title">FairBatch &amp; LEASH Protocol</div>
+              <div class="timeline-desc">Shipped MEV-resistant batch exchange in Fe on Sepolia and deployed LEASH mandate jury on GenLayer Studio Next (33/33 tests).</div>
+            </li>
+            <li>
+              <div class="timeline-date">Oct – Nov 2026</div>
+              <div class="timeline-title">KratonOS, NixSwap &amp; WorkVault Pro</div>
+              <div class="timeline-desc">Built NEAR autonomous treasury, CoFHE + LayerZero omnichain DEX, and local-first React 19 finance tracker.</div>
+            </li>
+            <li>
+              <div class="timeline-date">Sep 2026</div>
+              <div class="timeline-title">dSpaces, SentinelOS &amp; ARC Architect</div>
+              <div class="timeline-desc">Launched dTelecom WebRTC + Gemini AI rooms, Binance Agent OS MCP guard, and earned ARC House Architect Tier 1.</div>
+            </li>
+            <li>
+              <div class="timeline-date">Jun – Aug 2026</div>
+              <div class="timeline-title">Shelby Workshop, GenWork &amp; Nexio</div>
+              <div class="timeline-desc">Shipped Aptos asset studio (8★), GenLayer AI escrow marketplace, and Arc Mainnet stablecoin banking suite.</div>
+            </li>
+          </ol>
+        </div>
       </div>
 
+      <!-- Complete Engineering Tech Stack -->
       <div class="panel tech-wrap reveal d2">
-        <p class="tech-intro">What I use for websites, apps, bots, and automation. The live projects below are the work you can open.</p>
         <div class="tech-group">
-          <div class="tech-label">Frontend</div>
+          <div class="tech-label">Frontend &amp; UI</div>
           <div class="tech-row">
-            <span class="tech html">
-              <i class="fa-brands fa-html5"></i> HTML &amp; CSS
-            </span>
-            <span class="tech js">
-              <i class="fa-brands fa-js"></i> JavaScript
-            </span>
-            <span class="tech ts">TypeScript</span>
-            <span class="tech react">
-              <i class="fa-brands fa-react"></i> React
-            </span>
-            <span class="tech next">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#0f172a" stroke="#e2e8f0" stroke-width="1.2"/><path d="M8 16V8h2.2l5.8 8H8z" fill="#e2e8f0"/><path d="M16 8v8" stroke="#e2e8f0" stroke-width="1.6"/></svg>
-              Next.js
-            </span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#38bdf8"></span>Next.js 16</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#22d3ee"></span>React 19</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#60a5fa"></span>TypeScript</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#facc15"></span>JavaScript (ES2024)</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#38bdf8"></span>Tailwind CSS 4</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#a78bfa"></span>Vite 8</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#fb923c"></span>HTML5 &amp; CSS3</span>
           </div>
         </div>
         <div class="tech-group">
-          <div class="tech-label">Websites</div>
+          <div class="tech-label">Web3 &amp; Contracts</div>
           <div class="tech-row">
-            <span class="tech">Business sites</span>
-            <span class="tech">Portfolios</span>
-            <span class="tech">Web apps</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#c4b5fd"></span>Solidity 0.8.24</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#f472b6"></span>Fe 26.5</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#fbbf24"></span>Hardhat</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#34d399"></span>wagmi &amp; viem</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#38bdf8"></span>Aptos SDK</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#14f195"></span>NEAR · Solana</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#a78bfa"></span>GenLayer · LayerZero V2</span>
           </div>
         </div>
         <div class="tech-group">
-          <div class="tech-label">Automation</div>
+          <div class="tech-label">Backend, AI &amp; Bots</div>
           <div class="tech-row">
-            <span class="tech">Telegram bots</span>
-            <span class="tech">Workflows</span>
-            <span class="tech py">
-              <i class="fa-brands fa-python"></i> Python
-            </span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#34d399"></span>Node.js</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#4ade80"></span>Python</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#22d3ee"></span>MCP / AI Agents</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#818cf8"></span>Gemini &amp; Qwen LLMs</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#38bdf8"></span>Telegram Bots</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#f59e0b"></span>IndexedDB · Vercel KV</span>
           </div>
         </div>
         <div class="tech-group">
-          <div class="tech-label">Tools</div>
+          <div class="tech-label">Testing &amp; DevOps</div>
           <div class="tech-row">
-            <span class="tech tool">
-              <i class="fa-brands fa-github"></i> GitHub
-            </span>
-            <span class="tech tool">Vercel</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#84cc16"></span>Vitest</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#e2e8f0"></span>Git &amp; GitHub Actions</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#ffffff"></span>Vercel</span>
+            <span class="tech-pill"><span class="tech-dot" style="background:#67e8f9"></span>Render &amp; Railway</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section section-work" id="work">
+    <!-- Projects Section -->
+    <section class="section" id="work">
       <div class="section-head reveal">
-        <div class="kicker">Work</div>
-        <h2 class="section-title">Selected projects</h2>
-        <p class="section-sub">Start with dSpaces. Three more live products and three hackathon builds are below.</p>
+        <div class="kicker">Selected Work</div>
+        <h2 class="section-title">Shipped products &amp; hackathon builds</h2>
+        <p class="section-sub">Every project links directly to its public source code or live deployment. Open any Case Study for architecture and engineering highlights.</p>
       </div>
 
-      <p class="work-group-label">Featured project</p>
-      <article class="project-card project-featured reveal" id="dspaces-project">
-        <div class="project-img-wrap">
-          <span class="cat-badge cat-featured">Featured</span>
-          <img src="dspaces.jpg" alt="dSpaces — video meetings people can join with a wallet or email" class="project-img">
-        </div>
-        <div class="project-info">
-          <h3 class="project-title">dSpaces</h3>
-          <p class="project-desc">Video meetings on a decentralized network. People join with a wallet or email, and an assistant in the room can help during the call. I built the product, including sign-in.</p>
-          <p class="project-outcome">Live now. Open it and join a room.</p>
-          <div class="stack-row">
-            <span class="stack">dTelecom</span>
-            <span class="stack">Wallet or email sign-in</span>
-            <span class="stack">In-room assistant</span>
-          </div>
-          <div class="project-links">
-            <a href="https://dspaces.vercel.app/" target="_blank" rel="noopener noreferrer" class="button signal-pulse button-primary"><span class="btn-label"><i class="fa-solid fa-globe"></i> Open app</span></a>
-            <a href="https://github.com/jubayir-hub-69/dspaces" target="_blank" rel="noopener noreferrer" class="button signal-pulse"><span class="btn-label"><i class="fa-brands fa-github"></i> GitHub</span></a>
-          </div>
-        </div>
-      </article>
-
-      <h3 class="work-group-title">More live work</h3>
-      <div class="projects-grid projects-grid-live">
-        <article class="project-card reveal">
-          <div class="project-img-wrap">
-            <span class="cat-badge cat-build">Live</span>
-            <img src="nexio-app.jpg" alt="Nexio-app — stablecoin dashboard on Arc Network" class="project-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Nexio-app</h3>
-            <p class="project-desc">A stablecoin dashboard on Arc Network for balances, batch transfers, and .nex domains. I built the web app for those flows.</p>
-            <div class="stack-row">
-              <span class="stack">Next.js</span>
-              <span class="stack">Arc Network</span>
-            </div>
-            <div class="project-links">
-              <a href="https://nexio-protocol.vercel.app/" target="_blank" rel="noopener noreferrer" class="button signal-pulse button-primary"><span class="btn-label"><i class="fa-solid fa-globe"></i> Open app</span></a>
-              <a href="https://github.com/jubayir-hub-69/arcbank-app" target="_blank" rel="noopener noreferrer" class="button signal-pulse"><span class="btn-label"><i class="fa-brands fa-github"></i> GitHub</span></a>
-            </div>
-          </div>
-        </article>
-        <article class="project-card reveal" id="shelby-project">
-          <div class="project-img-wrap">
-            <span class="cat-badge cat-build">Live</span>
-            <img src="my-shelby-uploader.jpg" alt="Shelby — asset workshop on Shelby testnet" class="project-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">Shelby</h3>
-            <p class="project-desc">An asset workshop on Shelby testnet. It uploads media, embeds an encrypted watermark, and checks asset integrity. This is my app on Shelby. It is separate from my Early Access role in the Shelby community.</p>
-            <div class="stack-row">
-              <span class="stack">React</span>
-              <span class="stack">Aptos SDK</span>
-            </div>
-            <div class="project-links">
-              <a href="https://my-shelby-uploader.vercel.app/" target="_blank" rel="noopener noreferrer" class="button signal-pulse button-primary"><span class="btn-label"><i class="fa-solid fa-globe"></i> Open app</span></a>
-              <a href="https://github.com/jubayir-hub-69/my-shelby-uploader" target="_blank" rel="noopener noreferrer" class="button signal-pulse"><span class="btn-label"><i class="fa-brands fa-github"></i> GitHub</span></a>
-            </div>
-          </div>
-        </article>
-
-        <article class="project-card reveal d1">
-          <div class="project-img-wrap">
-            <span class="cat-badge cat-build">Live</span>
-            <img src="genwork.jpg" alt="GenWork — freelance marketplace on GenLayer" class="project-img">
-          </div>
-          <div class="project-info">
-            <h3 class="project-title">GenWork</h3>
-            <p class="project-desc">A freelance marketplace on GenLayer. Jobs, escrow, and disputes stay on-chain, with GenLayer used for AI-assisted checks. I built the marketplace and the on-chain flow.</p>
-            <div class="stack-row">
-              <span class="stack">GenLayer</span>
-              <span class="stack">Smart contracts</span>
-            </div>
-            <div class="project-links">
-              <a href="https://genwork-seven.vercel.app/" target="_blank" rel="noopener noreferrer" class="button signal-pulse button-primary"><span class="btn-label"><i class="fa-solid fa-globe"></i> Open app</span></a>
-              <a href="https://github.com/jubayir-hub-69/genwork" target="_blank" rel="noopener noreferrer" class="button signal-pulse"><span class="btn-label"><i class="fa-brands fa-github"></i> GitHub</span></a>
-            </div>
-          </div>
-        </article>
+      <div class="filter-bar reveal" role="group" aria-label="Filter projects by category" id="projectFilters">
+        <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">11</span></button>
+        <button class="filter-tab" type="button" data-filter="web3" aria-pressed="false">Web3 &amp; DeFi <span class="filter-count">9</span></button>
+        <button class="filter-tab" type="button" data-filter="ai" aria-pressed="false">AI &amp; Agents <span class="filter-count">6</span></button>
+        <button class="filter-tab" type="button" data-filter="fullstack" aria-pressed="false">Full-Stack <span class="filter-count">1</span></button>
+        <button class="filter-tab" type="button" data-filter="hackathon" aria-pressed="false">Hackathons <span class="filter-count">3</span></button>
       </div>
 
-      <div id="hackathons" class="work-group">
-        <h3 class="work-group-title">Hackathon builds</h3>
-        <p class="work-group-sub">Short hackathon experiments, written in plain language. They show range. They are not client work.</p>
-        <div class="projects-grid">
-          <article class="project-card reveal" id="leash-protocol">
-            <div class="project-img-wrap">
-              <span class="cat-badge cat-hack">Hackathon</span>
-              <div class="css-thumb css-thumb-leash" aria-hidden="true">
-                <span class="thumb-grid"></span>
-                <span class="leash-beam"></span>
-                <span class="thumb-links"></span>
-                <span class="thumb-node n1"></span>
-                <span class="thumb-node n2"></span>
-                <span class="thumb-node n3"></span>
-                <span class="thumb-node n4"></span>
-                <span class="thumb-ring"></span>
-                <span class="thumb-ring-2"></span>
-                <span class="thumb-core"></span>
-                <span class="thumb-chrome"><b>LEASH</b><span>Hackathon</span></span>
-              </div>
-            </div>
-            <div class="project-info">
-              <h3 class="project-title">LEASH Protocol</h3>
-              <p class="project-desc">A safety switch for AI agents. It checks what an agent is allowed to do, and can stop the agent when it goes too far.</p>
-              <div class="stack-row">
-                <span class="stack">JavaScript</span>
-                <span class="stack">Python</span>
-                <span class="stack">Solidity</span>
-              </div>
-              <p class="repo-note">Code not public yet.</p>
-            </div>
-          </article>
+      <div class="featured-slot" id="featuredProjectSlot"></div>
+      <div class="projects-grid" id="projectsGrid"></div>
 
-          <article class="project-card reveal d1" id="sentinelos">
-            <div class="project-img-wrap">
-              <span class="cat-badge cat-hack">Hackathon</span>
-              <div class="css-thumb css-thumb-sentinel" aria-hidden="true">
-                <span class="sentinel-chrome"><i></i><i></i><i></i> SentinelOS</span>
-                <span class="sentinel-scanlines"></span>
-                <span class="sentinel-scan"></span>
-                <span class="radar-dial"></span>
-                <span class="radar-sweep"></span>
-                <span class="radar-cross"></span>
-                <span class="sentinel-blip b1"></span>
-                <span class="sentinel-blip b2"></span>
-                <span class="sentinel-blip b3"></span>
-                <span class="sentinel-core"></span>
-                <span class="sentinel-label"><b>SentinelOS</b><span>Hackathon</span></span>
-              </div>
-            </div>
-            <div class="project-info">
-              <h3 class="project-title">SentinelOS</h3>
-              <p class="project-desc">A guard for automated trading. It watches market data and asks a person to approve any action that cannot be undone.</p>
-              <div class="stack-row">
-                <span class="stack">Python</span>
-                <span class="stack">MCP</span>
-              </div>
-              <p class="repo-note">Code not public yet.</p>
-            </div>
-          </article>
-
-          <article class="project-card reveal d2" id="chronos-nexus">
-            <div class="project-img-wrap">
-              <span class="cat-badge cat-hack">Hackathon</span>
-              <img src="1000054524.png" alt="CHRONOS-NEXUS — hackathon project mark" class="project-img img-logo">
-            </div>
-            <div class="project-info">
-              <h3 class="project-title">CHRONOS-NEXUS</h3>
-              <p class="project-desc">A prototype for events that run across more than one blockchain: who is taking part, and how the payment is settled.</p>
-              <p class="repo-note">Code not public yet.</p>
-            </div>
-          </article>
+      <noscript>
+        <div class="panel" style="padding:24px;margin-top:16px;">
+          <p>JavaScript is disabled. Browse all shipped projects directly on <a href="https://github.com/jubayir-hub-69" target="_blank" rel="noopener noreferrer">github.com/jubayir-hub-69</a>.</p>
         </div>
-      </div>
+      </noscript>
     </section>
 
-    <section class="section section-achievements" id="achievements">
+    <!-- Verified Ecosystem Roles -->
+    <section class="section" id="roles">
       <div class="section-head reveal">
         <div class="kicker">Ecosystem</div>
-        <h2 class="section-title">Selected roles</h2>
-        <p class="section-sub">Community and early-access roles. They show trust and involvement. They are not full-time jobs.</p>
-        <p class="roles-trust">Each role includes a screenshot from the community that granted it.</p>
+        <h2 class="section-title">Verified community &amp; protocol roles</h2>
+        <p class="section-sub">Hands-on participation in early-access testnets, ambassador cohorts, and builder ecosystems. Click any screenshot to inspect full size.</p>
       </div>
 
-      <div class="ach-grid">
-        <article class="amb-card amb-shelby reveal">
-          <div class="amb-head head-orange">
-            <div class="amb-logo" aria-hidden="true">
-              <svg width="52" height="52" viewBox="0 0 52 52" role="img">
-                <defs>
-                  <linearGradient id="shelbyGrad" x1="8" y1="6" x2="46" y2="46" gradientUnits="userSpaceOnUse">
-                    <stop offset="0" stop-color="#fb7185"/>
-                    <stop offset=".55" stop-color="#f97316"/>
-                    <stop offset="1" stop-color="#fdba74"/>
-                  </linearGradient>
-                </defs>
-                <rect width="52" height="52" rx="16" fill="#1a070c"/>
-                <path d="M26 7.2l16.2 9.35v18.9L26 44.8 9.8 35.45v-18.9L26 7.2z" fill="none" stroke="url(#shelbyGrad)" stroke-width="1.6"/>
-                <path d="M18.2 20.4c0-3.6 3.2-6.2 8.4-6.2 5.1 0 8.2 2.3 8.2 6 0 2.6-1.5 4.3-4.7 5.5l-6.6 2.4c-3.8 1.4-5.6 3.2-5.6 6.2 0 3.5 3.1 5.8 8.4 5.8 5.4 0 8.6-2.5 9.4-6.6h-4.6c-.5 1.9-2.6 3.2-4.9 3.2-3.1 0-4.8-1.4-4.8-3.3 0-1.8 1.1-2.9 3.8-3.9l7.1-2.6c4.4-1.6 6.9-4.3 6.9-8.6 0-5.6-4.9-9.2-12.5-9.2-7.6 0-12.1 3.6-12.6 9.1h4.1z" fill="url(#shelbyGrad)"/>
+      <div class="roles-grid">
+        <!-- Shelby Early Access -->
+        <article class="role-card reveal">
+          <div class="role-head role-head-shelby">
+            <div class="role-logo" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 52 52">
+                <path d="M26 7.2l16.2 9.35v18.9L26 44.8 9.8 35.45v-18.9L26 7.2z" fill="none" stroke="#fff" stroke-width="2.4"/>
+                <path d="M18.2 20.4c0-3.6 3.2-6.2 8.4-6.2 5.1 0 8.2 2.3 8.2 6 0 2.6-1.5 4.3-4.7 5.5l-6.6 2.4c-3.8 1.4-5.6 3.2-5.6 6.2 0 3.5 3.1 5.8 8.4 5.8 5.4 0 8.6-2.5 9.4-6.6h-4.6c-.5 1.9-2.6 3.2-4.9 3.2-3.1 0-4.8-1.4-4.8-3.3 0-1.8 1.1-2.9 3.8-3.9l7.1-2.6c4.4-1.6 6.9-4.3 6.9-8.6 0-5.6-4.9-9.2-12.5-9.2-7.6 0-12.1 3.6-12.6 9.1h4.1z" fill="#fff"/>
               </svg>
             </div>
             <div>
-              <h2>Shelby Early Access</h2>
-              <p>Shelby · Early Access</p>
+              <h3>Shelby Early Access</h3>
+              <p>Developer · Creator · Testnet Approved</p>
             </div>
+            <span class="role-verified">Verified</span>
           </div>
-          <p class="amb-note">Accepted into Shelby Early Access, with testnet approval.</p>
-          <div class="amb-images">
-            <img src="shelby-1.jpg" alt="Shelby Discord roles including Early Access, Creator, Developer, and Verified" />
-            <img src="shelby-2.jpg" alt="Shelby Serves approval message for Early Access to Shelby testnet" />
+          <div class="role-body">
+            <p class="role-desc">Approved into the Shelby Early Access &amp; Developer Portal cohort with testnet faucet privileges, alongside shipping the Shelby Asset Workshop dApp.</p>
+            <div class="role-shots">
+              <button class="shot-btn" type="button" data-lightbox-src="assets/images/role-shelby-badges.webp" data-lightbox-caption="Shelby Discord verified roles — Early Access, Creator, Developer Portal &amp; Faucet Enabled">
+                <img src="assets/images/role-shelby-badges.webp" alt="Shelby Discord roles showing Early Access, Creator, Developer Portal, and Verified" width="960" height="508" loading="lazy" decoding="async" />
+                <span class="shot-zoom-tag">Zoom</span>
+              </button>
+              <button class="shot-btn" type="button" data-lightbox-src="assets/images/role-shelby-approval.webp" data-lightbox-caption="Shelby Serves official approval notification for Early Access to Shelby testnet">
+                <img src="assets/images/role-shelby-approval.webp" alt="Shelby Serves official Early Access testnet approval message" width="960" height="482" loading="lazy" decoding="async" />
+                <span class="shot-zoom-tag">Zoom</span>
+              </button>
+            </div>
           </div>
         </article>
 
-        <article class="amb-card amb-dtelecom reveal d1">
-          <div class="amb-head head-purple">
-            <div class="amb-logo" aria-hidden="true">
-              <svg width="52" height="52" viewBox="0 0 52 52" role="img" aria-label="dTelecom">
-                <rect width="52" height="52" rx="16" fill="#062012"/>
-                <text x="26" y="33" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" font-weight="700" fill="#14F195">dT</text>
+        <!-- dTelecom OG Ambassador -->
+        <article class="role-card reveal d1">
+          <div class="role-head role-head-dtelecom">
+            <div class="role-logo" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 36 36">
+                <text x="18" y="24" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="16" font-weight="700" fill="#14F195">dT</text>
               </svg>
             </div>
             <div>
-              <h2>dTelecom OG Ambassador</h2>
-              <p>dTelecom · OG Ambassador</p>
+              <h3>dTelecom OG Ambassador</h3>
+              <p>OG Ambassador · Phase 1 &amp; 2 Legend</p>
             </div>
+            <span class="role-verified">Verified</span>
           </div>
-          <p class="amb-note">OG Ambassador in the dTelecom Discord.</p>
-          <div class="amb-images">
-            <img src="IMG_20260313_142757_843.jpg" alt="dTelecom welcome message tagging @JUBAYIR69 as a new ambassador" />
-            <img src="1000054838.jpg" alt="dTelecom Discord roles including OG Ambassador, Origin ID, and Verified" />
+          <div class="role-body">
+            <p class="role-desc">Selected as an OG Ambassador in the dTelecom ecosystem, helping test decentralized WebRTC tooling and building dSpaces on top of dTelecom's SFU network.</p>
+            <div class="role-shots">
+              <button class="shot-btn" type="button" data-lightbox-src="assets/images/role-dtelecom-welcome.webp" data-lightbox-caption="dTelecom official ambassador welcome announcement tagging @JUBAYIR69">
+                <img src="assets/images/role-dtelecom-welcome.webp" alt="dTelecom welcome message tagging @JUBAYIR69 as ambassador" width="960" height="640" loading="lazy" decoding="async" />
+                <span class="shot-zoom-tag">Zoom</span>
+              </button>
+              <button class="shot-btn" type="button" data-lightbox-src="assets/images/role-dtelecom-badges.webp" data-lightbox-caption="dTelecom Discord dark-mode roles — OG Ambassador, 1st &amp; 2nd Phase Legend, dMeet User">
+                <img src="assets/images/role-dtelecom-badges.webp" alt="dTelecom Discord roles including OG Ambassador and Phase Legend" width="960" height="476" loading="lazy" decoding="async" />
+                <span class="shot-zoom-tag">Zoom</span>
+              </button>
+            </div>
           </div>
         </article>
 
-        <article class="amb-card amb-arch reveal d2">
-          <div class="amb-arch-shot">
-            <img src="1000054729.jpg" alt="Official Architect on ARC House" />
+        <!-- ARC House Architect Tier 1 (Matching consistent header & vector emblem) -->
+        <article class="role-card role-card-wide reveal d2">
+          <div class="role-head role-head-arc">
+            <div class="role-logo" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 36 36" fill="none">
+                <path d="M18 5 29 11.5v13L18 31 7 24.5v-13L18 5Z" stroke="#a5b4fc" stroke-width="2.2"/>
+                <path d="M18 5v26M7 11.5 18 18l11-6.5" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <div>
+              <h3>ARC House — Architect Tier 1</h3>
+              <p>Recognized Builder · Nexio Protocol on Arc L1</p>
+            </div>
+            <span class="role-verified">Architect Tier 1</span>
           </div>
-          <h2 class="amb-arch-title">Official Architect at ARC House</h2>
-          <p class="amb-note amb-note-center">ARC House · Community role. Recognized as Official Architect in ARC House.</p>
+          <div class="role-body">
+            <p class="role-desc">Awarded the Official Architect Tier 1 credential inside ARC House for shipping Nexio Protocol on Arc Network.</p>
+            <button class="shot-btn" type="button" data-lightbox-src="assets/images/role-arc-architect.webp" data-lightbox-caption="ARC House member profile displaying Architect Tier 1 badge for Jubayir Haider">
+              <img src="assets/images/role-arc-architect.webp" alt="ARC House profile showing Architect Tier 1 badge for Jubayir Haider" width="1200" height="573" loading="lazy" decoding="async" />
+              <span class="shot-zoom-tag">Click to zoom</span>
+            </button>
+          </div>
         </article>
       </div>
     </section>
 
-    <section class="section section-services" id="services">
+    <!-- Services & Process -->
+    <section class="section" id="services">
       <div class="section-head reveal">
         <div class="kicker">Services</div>
-        <h2 class="section-title">What I can build for you</h2>
-        <p class="section-sub">Practical work for founders, teams, and communities. Clear scope, working software, and direct communication.</p>
+        <h2 class="section-title">What I can build for your team</h2>
+        <p class="section-sub">Focused engineering for founders, Web3 protocols, and businesses. Clear milestones, clean code, and zero bloat.</p>
       </div>
+
       <div class="services-grid">
-        <article class="panel service-card reveal">
-          <div class="service-icon"><i class="fa-solid fa-code"></i></div>
-          <h3>Web3 development</h3>
-          <p>dApps, wallet sign-in, dashboards, and the screens around a smart contract. Shipped on Arc, Aptos, GenLayer, and dTelecom.</p>
-          <a class="button button-primary service-cta" href="#contact">
-            <span class="btn-label">Start a Web3 project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </a>
+        <article class="panel service-card spotlight-card reveal">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
+          </div>
+          <h3>Web3 dApps &amp; Smart Contracts</h3>
+          <p>Wallet-native dashboards, DeFi interfaces, smart contracts (Solidity, Fe, GenLayer), and multi-chain flows across Ethereum, Arc, NEAR, Aptos, and Solana.</p>
+          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Web3 / dApp">Scope a Web3 build</a>
         </article>
-        <article class="panel service-card reveal d1">
-          <div class="service-icon"><i class="fa-solid fa-window-maximize"></i></div>
-          <h3>Business and portfolio websites</h3>
-          <p>A site that explains the offer and turns a visit into a conversation. For companies, founders, and personal brands.</p>
-          <a class="button button-primary service-cta" href="#contact">
-            <span class="btn-label">Start a website <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </a>
+
+        <article class="panel service-card spotlight-card reveal d1">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>
+          </div>
+          <h3>Full-Stack Web Apps &amp; Sites</h3>
+          <p>High-converting company sites, product landing pages, and fast React/Next.js web apps with strong SEO, clean responsive UI, and sub-second load times.</p>
+          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Business / Portfolio Website">Start a web project</a>
         </article>
-        <article class="panel service-card reveal d2">
-          <div class="service-icon"><i class="fa-brands fa-telegram"></i></div>
-          <h3>Telegram bots and automation</h3>
-          <p>Bots and small tools for updates, workflows, and repetitive tasks. Less manual work for the team.</p>
-          <a class="button button-primary service-cta" href="#contact">
-            <span class="btn-label">Start a bot <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </a>
+
+        <article class="panel service-card spotlight-card reveal d2">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M9 14h.01M15 14h.01"/></svg>
+          </div>
+          <h3>AI Agents, Telegram Bots &amp; Automation</h3>
+          <p>Guardrailed MCP servers, LLM-powered workflows, Telegram command bots, and reliable Python/Node scripts that remove repetitive manual operations.</p>
+          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Telegram Bot / AI Automation">Build an agent or bot</a>
         </article>
-        <article class="panel service-card reveal d3">
-          <div class="service-icon"><i class="fa-solid fa-users"></i></div>
-          <h3>Community and ecosystem support</h3>
-          <p>Moderation and launch support around a product you are already building. This supports the build. It does not replace it.</p>
-          <a class="button button-primary service-cta" href="#contact">
-            <span class="btn-label">Discuss support <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-          </a>
+
+        <article class="panel service-card spotlight-card reveal d3">
+          <div class="service-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3>Protocol Launch &amp; Ecosystem Support</h3>
+          <p>Technical community moderation, testnet onboarding, builder feedback loops, and ambassador coordination alongside product releases.</p>
+          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Remote Role / Ecosystem Support">Discuss collaboration</a>
         </article>
+      </div>
+
+      <!-- How I Work -->
+      <div class="panel process-block reveal">
+        <h3 class="card-label">How I Work</h3>
+        <div class="process-grid">
+          <div class="process-step">
+            <div class="process-num">01 / BRIEF</div>
+            <h4>Align on goals</h4>
+            <p>Send a short brief. Within 24 hours we align on scope, stack, and a realistic delivery timeline.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">02 / ARCHITECTURE</div>
+            <h4>Plan &amp; prototype</h4>
+            <p>Confirm core user flows, contract boundaries, and UI structure before writing heavy code.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">03 / BUILD &amp; TEST</div>
+            <h4>Ship with previews</h4>
+            <p>Iterative commits with live Vercel preview URLs and automated checks so you track progress directly.</p>
+          </div>
+          <div class="process-step">
+            <div class="process-num">04 / LAUNCH</div>
+            <h4>Clean handover</h4>
+            <p>Production deploy, documented README, clean repository ownership, and post-launch support.</p>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section class="section section-contact" id="contact">
+    <!-- Contact Section -->
+    <section class="section" id="contact">
       <div class="section-head reveal">
         <div class="kicker">Contact</div>
         <h2 class="section-title">Tell me what you need built</h2>
-        <p class="section-sub">Open to freelance projects, collaborations, and remote roles. Email is the best way to start. LinkedIn, Discord, and GitHub are here for the profile and the code.</p>
+        <p class="section-sub">Send a project brief right here or reach out directly. Typical response time is under 24 hours (Dhaka, UTC+6).</p>
       </div>
-      <p class="contact-group-label">Best ways to reach me</p>
-      <div class="contact-grid contact-grid-primary">
-        <a class="panel contact-card reveal" href="mailto:jubayirhaider56@gmail.com">
-          <div class="contact-icon"><i class="fa-solid fa-envelope"></i></div>
-          <h3>Email</h3>
-          <p>jubayirhaider56@gmail.com</p>
-          <p class="contact-hint">Project briefs, proposals, and roles</p>
-          <span class="contact-action">Send an email <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="panel contact-card reveal d1" href="https://www.linkedin.com/in/jubayir-haider-302aab372" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon"><i class="fa-brands fa-linkedin"></i></div>
-          <h3>LinkedIn</h3>
-          <p>Jubayir Haider</p>
-          <p class="contact-hint">For recruiters and companies</p>
-          <span class="contact-action">View LinkedIn <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="panel contact-card reveal d2" href="https://discord.com/users/775330417414635530" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon"><i class="fa-brands fa-discord"></i></div>
-          <h3>Discord</h3>
-          <p>JUBAYIR69</p>
-          <p class="contact-hint">Direct messages</p>
-          <span class="contact-action">Open Discord <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-        </a>
-        <a class="panel contact-card reveal d3" href="https://github.com/jubayir-hub-69" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon"><i class="fa-brands fa-github"></i></div>
-          <h3>GitHub</h3>
-          <p>jubayir-hub-69</p>
-          <p class="contact-hint">Public code and live projects</p>
-          <span class="contact-action">View GitHub <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-        </a>
+
+      <div class="contact-layout">
+        <!-- Quick Project Brief Form -->
+        <div class="panel contact-form-card reveal">
+          <div class="card-label">Project Brief</div>
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cfName">Your Name</label>
+                <input id="cfName" name="name" type="text" placeholder="Alex Rivera" required autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="cfEmail">Email Address</label>
+                <input id="cfEmail" name="email" type="email" placeholder="alex@company.com" required autocomplete="email" />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="field">
+                <label for="cfType">What are we building?</label>
+                <select id="cfType" name="projectType">
+                  <option value="Web3 / dApp">Web3 / dApp</option>
+                  <option value="Business / Portfolio Website">Business / Portfolio Website</option>
+                  <option value="Telegram Bot / AI Automation">Telegram Bot / AI Automation</option>
+                  <option value="Remote Role / Ecosystem Support">Remote Role / Ecosystem Support</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="cfTimeline">Target Timeline</label>
+                <select id="cfTimeline" name="timeline">
+                  <option value="ASAP (1-2 weeks)">ASAP (1–2 weeks)</option>
+                  <option value="Within 1 month">Within 1 month</option>
+                  <option value="Ongoing / Full-time role">Ongoing / Remote role</option>
+                  <option value="Flexible">Flexible</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="cfMessage">Short Brief</label>
+              <textarea id="cfMessage" name="message" placeholder="Share what you want to launch, key features, or role details..." required></textarea>
+            </div>
+
+            <div class="form-footer">
+              <span class="form-note" id="formStatus">Copies your brief &amp; opens email composer automatically.</span>
+              <button class="btn btn-primary" type="submit" id="formSubmitBtn">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                Send brief
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Direct Contact Channels -->
+        <div class="channels-stack reveal d1">
+          <div class="channel-card">
+            <div class="channel-left">
+              <div class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+              </div>
+              <div>
+                <div class="channel-label">Email · Best for briefs</div>
+                <div class="channel-value">jubayirhaider56@gmail.com</div>
+              </div>
+            </div>
+            <div class="channel-actions">
+              <button class="icon-btn" type="button" data-copy="jubayirhaider56@gmail.com" data-copy-label="Email copied" aria-label="Copy email address" title="Copy email">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+              <a class="btn btn-sm btn-primary" href="mailto:jubayirhaider56@gmail.com?subject=Project%20Inquiry%20%E2%80%94%20Jubayir%20Haider">Email</a>
+            </div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-left">
+              <div class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4V9Z"/></svg>
+              </div>
+              <div>
+                <div class="channel-label">LinkedIn · Recruiters</div>
+                <div class="channel-value">Jubayir Haider</div>
+              </div>
+            </div>
+            <div class="channel-actions">
+              <a class="btn btn-sm" href="https://www.linkedin.com/in/jubayir-haider-302aab372" target="_blank" rel="noopener noreferrer">Open</a>
+            </div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-left">
+              <div class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </div>
+              <div>
+                <div class="channel-label">GitHub · Public Code</div>
+                <div class="channel-value">jubayir-hub-69</div>
+              </div>
+            </div>
+            <div class="channel-actions">
+              <a class="btn btn-sm" href="https://github.com/jubayir-hub-69" target="_blank" rel="noopener noreferrer">Open</a>
+            </div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-left">
+              <div class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.61 1.26a18.27 18.27 0 0 0-5.48 0 12.6 12.6 0 0 0-.62-1.26.08.08 0 0 0-.08-.04A19.74 19.74 0 0 0 3.67 4.37a.07.07 0 0 0-.03.03C.53 9.04-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .08-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13c.13-.09.25-.19.37-.29a.08.08 0 0 1 .08-.01c3.93 1.79 8.18 1.79 12.06 0a.08.08 0 0 1 .08.01c.12.1.25.2.37.29a.08.08 0 0 1-.01.13 12.3 12.3 0 0 1-1.87.9.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .08.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.68-3.55-13.66a.06.06 0 0 0-.03-.03ZM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42Zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42Z"/></svg>
+              </div>
+              <div>
+                <div class="channel-label">Discord · Direct DM</div>
+                <div class="channel-value">JUBAYIR69</div>
+              </div>
+            </div>
+            <div class="channel-actions">
+              <button class="icon-btn" type="button" data-copy="JUBAYIR69" data-copy-label="Discord handle copied" aria-label="Copy Discord handle" title="Copy handle">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              </button>
+              <a class="btn btn-sm" href="https://discord.com/users/775330417414635530" target="_blank" rel="noopener noreferrer">Open</a>
+            </div>
+          </div>
+
+          <div class="channel-card">
+            <div class="channel-left">
+              <div class="channel-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.2 18.6 19.8c-.25 1.1-.9 1.37-1.82.85l-5.04-3.71-2.43 2.34c-.27.27-.5.5-1.02.5l.36-5.13 9.34-8.44c.41-.36-.09-.56-.63-.2L5.82 13.3.85 11.75c-1.08-.34-1.1-1.08.23-1.6L20.5 2.67c.9-.33 1.68.22 1.4 1.53Z"/></svg>
+              </div>
+              <div>
+                <div class="channel-label">Telegram &amp; X</div>
+                <div class="channel-value">@JUBAYIR69 · @alr80171</div>
+              </div>
+            </div>
+            <div class="channel-actions">
+              <a class="btn btn-sm" href="https://t.me/JUBAYIR69" target="_blank" rel="noopener noreferrer">Telegram</a>
+              <a class="btn btn-sm btn-ghost" href="https://x.com/alr80171" target="_blank" rel="noopener noreferrer">X</a>
+            </div>
+          </div>
+        </div>
       </div>
-      <p class="contact-group-label contact-group-label-alt">Also available</p>
-      <div class="contact-grid contact-grid-secondary">
-        <a class="panel contact-card reveal" href="https://t.me/JUBAYIR69" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon"><i class="fa-brands fa-telegram"></i></div>
-          <h3>Telegram</h3>
-          <p>@JUBAYIR69</p>
-          <p class="contact-hint">Short messages</p>
-        </a>
-        <a class="panel contact-card reveal d1" href="https://x.com/alr80171" target="_blank" rel="noopener noreferrer">
-          <div class="contact-icon"><i class="fa-brands fa-x-twitter"></i></div>
-          <h3>X</h3>
-          <p>@alr80171</p>
-          <p class="contact-hint">Public profile</p>
-        </a>
-      </div>
-      <p class="contact-help">An email is enough to start. Say what you want built, your timeline, and whether this is freelance work or a role.</p>
     </section>
 
-    <footer class="site-footer reveal">
-      <div class="footer-grid">
-        <div class="footer-brand">
-          <img class="brand-avatar" src="avatar.jpg.png" alt="" width="44" height="44" />
-          <div>
-            <div class="footer-wordmark">JUBAYIR69</div>
-            <p>Jubayir Haider, Web3 and full-stack developer in Dhaka. dApps, websites, Telegram bots, and automation.</p>
-          </div>
-          <p class="footer-status"><span class="pulse" aria-hidden="true"></span> Available for freelance projects and remote roles</p>
-          <a class="footer-cta" href="#contact">Start a project <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        </div>
-        <div class="footer-col">
-          <h4>Explore</h4>
-          <a href="#about">About</a>
-          <a href="#work">Projects</a>
-          <a href="#achievements">Roles</a>
-          <a href="#services">Services</a>
-          <a href="#contact">Contact</a>
-        </div>
-        <div class="footer-col">
-          <h4>Reach me</h4>
-          <a class="footer-main" href="mailto:jubayirhaider56@gmail.com">Email · jubayirhaider56@gmail.com</a>
-          <a class="footer-main" href="https://www.linkedin.com/in/jubayir-haider-302aab372" target="_blank" rel="noopener noreferrer">LinkedIn · Jubayir Haider</a>
-          <a class="footer-main" href="https://discord.com/users/775330417414635530" target="_blank" rel="noopener noreferrer">Discord · JUBAYIR69</a>
-          <a class="footer-main" href="https://github.com/jubayir-hub-69" target="_blank" rel="noopener noreferrer">GitHub · jubayir-hub-69</a>
-          <p class="footer-note">Email for project inquiries. LinkedIn for companies. GitHub for the code.</p>
-          <a href="https://t.me/JUBAYIR69" target="_blank" rel="noopener noreferrer">Telegram · @JUBAYIR69</a>
-          <a href="https://x.com/alr80171" target="_blank" rel="noopener noreferrer">X · @alr80171</a>
+    <!-- Clean Non-Redundant Footer -->
+    <footer class="site-footer">
+      <div class="footer-left">
+        <img class="brand-avatar" src="assets/images/avatar.webp" alt="" width="38" height="38" loading="lazy" decoding="async" />
+        <div class="footer-copy">
+          <strong>Jubayir Haider</strong> · @JUBAYIR69<br />
+          © <span id="copyYear">2026</span> · Built in Dhaka, Bangladesh
         </div>
       </div>
-      <div class="footer-rule"></div>
-      <div class="footer-bottom">
-        <span>© 2026 Jubayir Haider</span>
-        <span>Dhaka, Bangladesh</span>
-      </div>
+      <nav class="footer-nav" aria-label="Footer navigation">
+        <a href="#about">About</a>
+        <a href="#work">Projects</a>
+        <a href="#roles">Roles</a>
+        <a href="#services">Services</a>
+        <a href="#contact">Contact</a>
+        <a href="https://github.com/jubayir-hub-69/JUBAYIR69" target="_blank" rel="noopener noreferrer">Source</a>
+      </nav>
     </footer>
   </main>
 
-  <script>
-    const revealItems = document.querySelectorAll('.reveal');
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          requestAnimationFrame(() => {
-            entry.target.classList.add('active');
-          });
-          observer.unobserve(entry.target);
-          entry.target.addEventListener('transitionend', () => {
-            entry.target.style.willChange = 'auto';
-          }, { once: true });
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
-    revealItems.forEach((item) => observer.observe(item));
+  <button class="back-top" id="backTopBtn" type="button" aria-label="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
 
-    const openMenuBtn = document.getElementById('openMenuBtn');
-    const closeMenuBtn = document.getElementById('closeMenuBtn');
-    const sideMenu = document.getElementById('sideMenu');
-    const menuOverlay = document.getElementById('menuOverlay');
-    const topNav = document.getElementById('topNav');
+  <!-- Case Study Modal -->
+  <div class="modal-backdrop" id="caseModal" role="dialog" aria-modal="true" aria-labelledby="caseModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker" id="caseModalKicker">Case Study</div>
+          <h2 class="modal-title" id="caseModalTitle">Project Title</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="modal-body-grid" id="caseModalBody"></div>
+      <div class="modal-footer" id="caseModalFooter"></div>
+    </div>
+  </div>
 
-    function toggleMenu() {
-      const open = !sideMenu.classList.contains('open');
-      sideMenu.classList.toggle('open', open);
-      menuOverlay.classList.toggle('open', open);
-      document.body.style.overflow = open ? 'hidden' : '';
-    }
+  <!-- Interactive Resume Preview & Print/PDF Modal -->
+  <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" aria-hidden="true">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <div class="modal-kicker">Curriculum Vitae · Dhaka, Bangladesh</div>
+          <h2 class="modal-title" id="resumeModalTitle">Jubayir Haider — Web3 &amp; Full-Stack Developer</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Close resume">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
 
-    function closeMenu() {
-      sideMenu.classList.remove('open');
-      menuOverlay.classList.remove('open');
-      document.body.style.overflow = '';
-    }
+      <div class="resume-sheet">
+        <div class="resume-section">
+          <h3>Summary</h3>
+          <p>Web3 &amp; full-stack engineer shipping DeFi protocols, wallet-native dApps, guardrailed AI agent systems, and modern React/Next.js web applications. 8 live deployments across Ethereum Sepolia, Arc Mainnet, NEAR, Aptos, GenLayer, and Solana.</p>
+        </div>
+        <div class="resume-section">
+          <h3>Core Technical Skills</h3>
+          <ul class="resume-list">
+            <li><strong>Frontend:</strong> Next.js 16, React 19, TypeScript, JavaScript, Tailwind CSS 4, Vite 8, HTML5/CSS3</li>
+            <li><strong>Web3 &amp; Contracts:</strong> Solidity 0.8.24, Fe 26.5, Hardhat, wagmi, viem, Aptos SDK, NEAR, LayerZero V2, CoFHE, GenLayer</li>
+            <li><strong>Backend &amp; AI:</strong> Node.js, Python, MCP Servers, Gemini &amp; Qwen LLMs, Telegram Bots, IndexedDB, Vercel KV, Vitest</li>
+          </ul>
+        </div>
+        <div class="resume-section">
+          <h3>Selected Shipped Products</h3>
+          <ul class="resume-list">
+            <li><strong>FairBatch (app.fairbatch.xyz):</strong> MEV-resistant uniform-clearing batch exchange in Fe 26.5 on Ethereum Sepolia with React/viem UI &amp; keeper.</li>
+            <li><strong>dSpaces (dspaces.vercel.app):</strong> Decentralized WebRTC conferencing on dTelecom with Solana wallets, Email OTP, and Gemini AI transcription.</li>
+            <li><strong>Nexio Protocol (nexio-protocol.vercel.app):</strong> Arc Mainnet stablecoin banking, dual-decimal USDC/EURC accounting, yield vaults, and .nex identity.</li>
+            <li><strong>WorkVault Pro (work-vault-pro.vercel.app):</strong> Local-first React 19 + IndexedDB freelance ledger with integer-cent FX accounting &amp; Vitest suite.</li>
+            <li><strong>KratonOS &amp; NixSwap:</strong> NEAR autonomous treasury policy vault and CoFHE + LayerZero V2 omnichain testnet DEX.</li>
+          </ul>
+        </div>
+        <div class="resume-section">
+          <h3>Hackathons &amp; Ecosystem Credentials</h3>
+          <ul class="resume-list">
+            <li><strong>LEASH Protocol:</strong> GenLayer Agent Tank Hackathon — Studio Next mandate jury &amp; AI kill switch (33/33 Hardhat tests).</li>
+            <li><strong>SentinelOS:</strong> Binance Agent OS Mini Hackathon (Track A) — Fail-closed local MCP trading server with HITL approval.</li>
+            <li><strong>CHRONOS-NEXUS:</strong> Autonomous Qwen LLM crypto trading agent with Bitget paper execution &amp; Arbitrum Sepolia attestations.</li>
+            <li><strong>Credentials:</strong> ARC House Architect Tier 1 · dTelecom OG Ambassador · Shelby Early Access Developer.</li>
+          </ul>
+        </div>
+        <div class="resume-section">
+          <h3>Contact</h3>
+          <p>jubayirhaider56@gmail.com · github.com/jubayir-hub-69 · linkedin.com/in/jubayir-haider-302aab372 · jubayir-69.vercel.app</p>
+        </div>
+      </div>
 
-    openMenuBtn.addEventListener('click', toggleMenu);
-    closeMenuBtn.addEventListener('click', toggleMenu);
-    menuOverlay.addEventListener('click', closeMenu);
+      <div class="modal-footer">
+        <button class="btn btn-primary" type="button" id="printResumeBtn">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></svg>
+          Download / Print PDF
+        </button>
+        <button class="btn btn-ghost" type="button" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
 
-    document.querySelectorAll('.menu-nav-btn, .menu-cta').forEach((link) => {
-      link.addEventListener('click', () => closeMenu());
-    });
+  <!-- Image Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Screenshot preview" aria-hidden="true">
+    <div class="modal-dialog lightbox-dialog">
+      <div class="modal-header" style="margin-bottom:12px;padding-bottom:12px;">
+        <div class="modal-kicker" style="margin:0;">Verified Proof Screenshot</div>
+        <button class="icon-btn" type="button" data-close-modal aria-label="Close preview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <p class="lightbox-caption" id="lightboxCaption"></p>
+    </div>
+  </div>
 
-    const navSectionIds = ['about', 'work', 'achievements', 'services'];
-    function setActiveNav() {
-      const line = 220;
-      let current = '';
-      navSectionIds.forEach((id) => {
-        const section = document.getElementById(id);
-        if (!section) return;
-        const rect = section.getBoundingClientRect();
-        if (rect.top <= line && rect.bottom > line) current = id;
-      });
-      if (!current) {
-        navSectionIds.forEach((id) => {
-          const section = document.getElementById(id);
-          if (section && section.getBoundingClientRect().top <= line) current = id;
-        });
-      }
-      document.querySelectorAll('.nav-links a').forEach((link) => {
-        const active = link.getAttribute('href') === '#' + current;
-        link.classList.toggle('is-active', active);
-        if (active) link.setAttribute('aria-current', 'true');
-        else link.removeAttribute('aria-current');
-      });
-    }
-    setActiveNav();
+  <!-- Command Palette (Ctrl+K / Cmd+K) -->
+  <div class="modal-backdrop" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick command menu" aria-hidden="true">
+    <div class="modal-dialog cmd-dialog">
+      <input class="cmd-input" id="cmdInput" type="search" placeholder="Jump to section, copy email, toggle theme, open project..." autocomplete="off" />
+      <ul class="cmd-list" id="cmdList"></ul>
+    </div>
+  </div>
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeMenu();
-    });
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        topNav.classList.toggle('scrolled', window.scrollY > 18);
-        setActiveNav();
-        ticking = false;
-      });
-    }, { passive: true });
-
-    document.querySelectorAll('.button').forEach((btn) => {
-      btn.addEventListener('click', function () {
-        this.classList.remove('is-pulsing');
-        void this.offsetWidth;
-        this.classList.add('is-pulsing');
-      });
-      btn.addEventListener('animationend', function (e) {
-        if (e.animationName === 'signalEmit') this.classList.remove('is-pulsing');
-      });
-    });
-
-    const themeToggle = document.getElementById('theme-toggle');
-    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-
-    function applyTheme(isNight) {
-      if (isNight) {
-        document.documentElement.removeAttribute('data-theme');
-        if (themeColorMeta) themeColorMeta.setAttribute('content', '#05060f');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        if (themeColorMeta) themeColorMeta.setAttribute('content', '#eef2f7');
-      }
-    }
-
-    themeToggle.addEventListener('change', () => {
-      applyTheme(themeToggle.checked);
-    });
-  </script>
+  <script src="data/projects.js" defer></script>
+  <script src="js/main.js" defer></script>
 </body>
 </html>
