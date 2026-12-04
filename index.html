@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Jubayir Haider (@JUBAYIR69) | Web3 &amp; Full-Stack Developer</title>
-  <meta name="description" content="Jubayir Haider (@JUBAYIR69) is a Web3 and full-stack developer in Dhaka building DeFi protocols, dApps, AI agent systems, Telegram bots, and modern web applications." />
+  <meta name="description" content="Jubayir Haider (@JUBAYIR69) is a Web3 and full-stack developer in Dhaka. He builds dApps, smart contract frontends, websites, and Python or Telegram tools." />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#04060f" />
   <link rel="canonical" href="https://jubayir-69.vercel.app/" />
@@ -14,14 +14,14 @@
   <meta property="og:url" content="https://jubayir-69.vercel.app/" />
   <meta property="og:site_name" content="Jubayir Haider" />
   <meta property="og:title" content="Jubayir Haider | Web3 &amp; Full-Stack Developer" />
-  <meta property="og:description" content="DeFi protocols, dApps, AI agent safety systems, Telegram bots, and modern React/Next.js web apps. 8 live shipped products." />
+  <meta property="og:description" content="Web3 and full-stack developer in Dhaka. Live dApps, smart contract interfaces, websites, and automation tools." />
   <meta property="og:image" content="https://jubayir-69.vercel.app/assets/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:creator" content="@alr80171" />
   <meta name="twitter:title" content="Jubayir Haider | Web3 &amp; Full-Stack Developer" />
-  <meta name="twitter:description" content="DeFi protocols, dApps, AI agent systems, and modern web applications shipped across Ethereum, Arc, NEAR, Aptos, GenLayer, and Solana." />
+  <meta name="twitter:description" content="Web3 and full-stack developer in Dhaka. Live dApps, smart contract interfaces, websites, and automation tools." />
   <meta name="twitter:image" content="https://jubayir-69.vercel.app/assets/og-image.png" />
 
   <!-- Icons & Manifest -->
@@ -34,20 +34,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
-  <!-- Anti-flicker theme bootstrap & progressive reveal flag -->
+  <!-- Anti-flicker theme bootstrap + Intro gate with 3.5s safety fallback -->
   <script>
     (function () {
+      var root = document.documentElement;
       try {
         var saved = localStorage.getItem("jh_theme");
         var preferLight = window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches;
         var theme = saved || (preferLight ? "light" : "dark");
         if (theme === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
+          root.setAttribute("data-theme", "light");
           var meta = document.querySelector('meta[name="theme-color"]');
           if (meta) meta.setAttribute("content", "#f3f6fb");
         }
       } catch (e) {}
-      document.documentElement.classList.add("js-ready");
+      root.classList.add("js-ready");
+      if (!location.hash && (window.scrollY || 0) < 10) {
+        root.classList.add("intro-active");
+        setTimeout(function () {
+          root.classList.remove("intro-active");
+        }, 3500);
+      }
     })();
   </script>
 
@@ -91,7 +98,33 @@
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
 
-  <div class="scroll-progress" aria-hidden="true">
+  <!-- ~2.4s Studio Welcome Intro (English-only + FLIP Morph to Hero Avatar) -->
+  <div class="intro-stage" id="introStage" aria-hidden="true">
+    <div class="intro-backdrop" id="introBackdrop"></div>
+    <div class="intro-center">
+      <div class="intro-avatar-shell" id="introAvatarShell">
+        <svg class="intro-ring" viewBox="0 0 112 112" aria-hidden="true">
+          <defs>
+            <linearGradient id="introRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#8b5cf6" />
+              <stop offset="100%" stop-color="#22d3ee" />
+            </linearGradient>
+          </defs>
+          <circle cx="56" cy="56" r="52" stroke="url(#introRingGrad)" />
+        </svg>
+        <img class="intro-avatar" id="introAvatar" src="assets/images/avatar.webp" alt="" width="96" height="96" fetchpriority="high" />
+      </div>
+      <div class="intro-copy">
+        <div class="intro-kicker"><span class="pulse-dot" aria-hidden="true"></span> Welcome</div>
+        <div class="intro-name">Jubayir Haider</div>
+        <div class="intro-sub">Web3 &amp; Full-Stack Developer</div>
+        <div class="intro-bar"><span class="intro-bar-fill"></span></div>
+      </div>
+    </div>
+    <button class="intro-skip" id="introSkipBtn" type="button" aria-label="Skip intro">Skip · Esc</button>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgressShell" aria-hidden="true">
     <div class="scroll-progress-bar" id="scrollProgress"></div>
   </div>
 
@@ -102,13 +135,14 @@
     <div class="ambient-grid-wrap">
       <div class="ambient-grid-plane"></div>
     </div>
+    <span class="ambient-grain"></span>
   </div>
 
   <!-- Floating Glass Navigation -->
-  <header class="nav-shell">
+  <header class="nav-shell" id="siteHeader">
     <nav class="top-nav" id="topNav" aria-label="Primary navigation">
       <a class="brand" href="#hero">
-        <img class="brand-avatar" src="assets/images/avatar.webp" alt="Jubayir Haider" width="38" height="38" decoding="async" />
+        <img class="brand-avatar" id="navAvatar" src="assets/images/avatar.webp" alt="Jubayir Haider" width="38" height="38" decoding="async" />
         <span class="brand-meta">
           <span class="brand-name">Jubayir Haider</span>
           <span class="brand-handle">@JUBAYIR69</span>
@@ -124,9 +158,9 @@
       </div>
 
       <div class="nav-end">
-        <button class="icon-btn cmd-btn" type="button" id="openCmdBtn" aria-label="Open command menu (Ctrl+K)" title="Quick actions (Ctrl+K)">
+        <button class="icon-btn cmd-btn" type="button" id="openCmdBtn" aria-label="Open command menu" title="Quick actions">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-          <kbd>Ctrl K</kbd>
+          <kbd id="cmdShortcutLabel">Ctrl K</kbd>
         </button>
 
         <button class="icon-btn theme-btn" type="button" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle Light / Dark mode">
@@ -134,7 +168,7 @@
           <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
         </button>
 
-        <a class="btn btn-primary nav-cta" href="#contact">Start a project</a>
+        <a class="btn btn-primary nav-cta" href="#contact" data-magnetic>Start a project</a>
 
         <button class="icon-btn menu-btn" type="button" id="openMenuBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sideMenu">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h12M4 17h16"/></svg>
@@ -187,20 +221,20 @@
   </aside>
 
   <main class="page" id="main-content">
-    <!-- Hero Section (Instant LCP — no opacity:0 hide) -->
+    <!-- Hero Section -->
     <section class="hero" id="hero">
       <div class="hero-grid">
         <div>
           <div class="hero-eyebrow">
             <span class="pulse-dot" aria-hidden="true"></span>
-            Available for freelance builds &amp; remote roles
+            Available for freelance work &amp; remote roles
           </div>
-          <h1>I build <span class="text-gradient">Web3 products</span>, AI agents, and fast web apps ready to launch.</h1>
+          <h1>I build <span class="text-gradient">Web3 apps</span>, websites, and automation tools.</h1>
           <p class="hero-lead">
-            From MEV-resistant DeFi exchanges and multi-chain dApps to local-first SaaS tools and automated bots — engineered end-to-end for founders and product teams who need working software, not prototypes.
+            I'm Jubayir Haider, a developer in Dhaka. I build smart contract frontends, full-stack web apps in React and Next.js, and Python or Telegram bots that people can open and use.
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="#contact">
+            <a class="btn btn-primary" href="#contact" data-magnetic>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
               Start a project
             </a>
@@ -215,40 +249,40 @@
           </div>
         </div>
 
-        <!-- Builder Snapshot Bento Card -->
+        <!-- Builder Snapshot Bento Card (Timeless — zero stale fields) -->
         <aside class="hero-snapshot" aria-label="Developer snapshot">
           <div class="snapshot-top">
-            <img class="snapshot-avatar" src="assets/images/avatar.webp" alt="Jubayir Haider portrait" width="64" height="64" fetchpriority="high" />
+            <img class="snapshot-avatar" id="heroAvatar" src="assets/images/avatar.webp" alt="Jubayir Haider portrait" width="66" height="66" fetchpriority="high" />
             <div>
               <div class="snapshot-name">Jubayir Haider</div>
               <div class="snapshot-role">Web3 &amp; Full-Stack Developer</div>
               <div class="snapshot-loc">
                 <span>Dhaka · UTC+6</span>
                 <span aria-hidden="true">·</span>
-                <span id="dhakaClock">--:--</span>
+                <span data-dhaka-clock>--:--</span>
               </div>
             </div>
           </div>
 
           <div class="snapshot-metrics">
             <div class="metric-tile">
-              <span class="metric-val">8</span>
+              <span class="metric-val" data-count="live">8</span>
               <span class="metric-lbl">Live Apps</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-val">3</span>
+              <span class="metric-val" data-count="hackathon">3</span>
               <span class="metric-lbl">Hackathons</span>
             </div>
             <div class="metric-tile">
-              <span class="metric-val">6+</span>
-              <span class="metric-lbl">Chains</span>
+              <span class="metric-val">6</span>
+              <span class="metric-lbl">Networks</span>
             </div>
           </div>
 
           <ul class="snapshot-list">
             <li><span>Core Stack</span><strong>Next.js · TS · Solidity · Python</strong></li>
-            <li><span>Recent Launch</span><strong>FairBatch (app.fairbatch.xyz)</strong></li>
-            <li><span>Response</span><strong>Within 24 hours</strong></li>
+            <li><span>Work</span><strong>Web3 dApps, Websites &amp; Bots</strong></li>
+            <li><span>Reply Time</span><strong>Within 24 hours</strong></li>
           </ul>
 
           <div class="snapshot-links">
@@ -269,68 +303,115 @@
       </div>
     </section>
 
-    <!-- Proof Strip -->
+    <!-- Proof Strip (Auto-counted from projects.js) -->
     <div class="panel proof-strip reveal" aria-label="Track record highlights">
       <div class="proof-items">
-        <a class="proof-pill" href="#work"><em>08</em> Live deployments</a>
-        <a class="proof-pill" href="#work" data-filter-jump="hackathon"><em>03</em> Public hackathon builds</a>
-        <a class="proof-pill" href="#roles"><em>03</em> Verified ecosystem roles</a>
+        <a class="proof-pill" href="#work"><em data-count-pad="live">08</em> Live web apps</a>
+        <a class="proof-pill" href="#work" data-filter-jump="hackathon"><em data-count-pad="hackathon">03</em> Public hackathon repos</a>
+        <a class="proof-pill" href="#roles"><em>03</em> Community roles</a>
       </div>
-      <div class="proof-chains">Shipped across Ethereum · Arc · NEAR · Aptos · GenLayer · Solana</div>
+      <div class="proof-chains">Arc · Solana · Ethereum &amp; L2 testnets · NEAR · Aptos · GenLayer</div>
     </div>
 
-    <!-- About & Tech Stack -->
+    <!-- Infinite GPU Tech Marquee -->
+    <div class="marquee-rail reveal" aria-label="Core technologies">
+      <div class="marquee-track">
+        <div class="marquee-group">
+          <span class="marquee-item"><i></i>Next.js 16</span>
+          <span class="marquee-item"><i></i>React 19</span>
+          <span class="marquee-item"><i></i>TypeScript</span>
+          <span class="marquee-item"><i></i>Solidity 0.8.24</span>
+          <span class="marquee-item"><i></i>Fe 26.5</span>
+          <span class="marquee-item"><i></i>Tailwind CSS 4</span>
+          <span class="marquee-item"><i></i>wagmi &amp; viem</span>
+          <span class="marquee-item"><i></i>Python &amp; MCP</span>
+          <span class="marquee-item"><i></i>NEAR Protocol</span>
+          <span class="marquee-item"><i></i>Aptos SDK</span>
+          <span class="marquee-item"><i></i>LayerZero V2</span>
+          <span class="marquee-item"><i></i>GenLayer</span>
+          <span class="marquee-item"><i></i>Solana WebRTC</span>
+          <span class="marquee-item"><i></i>Vitest &amp; Hardhat</span>
+        </div>
+        <div class="marquee-group" aria-hidden="true">
+          <span class="marquee-item"><i></i>Next.js 16</span>
+          <span class="marquee-item"><i></i>React 19</span>
+          <span class="marquee-item"><i></i>TypeScript</span>
+          <span class="marquee-item"><i></i>Solidity 0.8.24</span>
+          <span class="marquee-item"><i></i>Fe 26.5</span>
+          <span class="marquee-item"><i></i>Tailwind CSS 4</span>
+          <span class="marquee-item"><i></i>wagmi &amp; viem</span>
+          <span class="marquee-item"><i></i>Python &amp; MCP</span>
+          <span class="marquee-item"><i></i>NEAR Protocol</span>
+          <span class="marquee-item"><i></i>Aptos SDK</span>
+          <span class="marquee-item"><i></i>LayerZero V2</span>
+          <span class="marquee-item"><i></i>GenLayer</span>
+          <span class="marquee-item"><i></i>Solana WebRTC</span>
+          <span class="marquee-item"><i></i>Vitest &amp; Hardhat</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 / About & Timeless Bento Grid -->
     <section class="section" id="about">
       <div class="section-head reveal">
-        <div class="kicker">About</div>
-        <h2 class="section-title">Product-minded engineering across Web3, AI &amp; full-stack web</h2>
-        <p class="section-sub">Clear architecture, verified deployments, and direct communication from initial brief to production launch.</p>
+        <div class="kicker"><span class="kicker-num">01</span> / About</div>
+        <h2 class="section-title" data-word-reveal>About me and how I work</h2>
+        <p class="section-sub">Working code, live links you can test yourself, and direct communication from start to finish.</p>
       </div>
 
-      <div class="about-grid">
-        <div class="panel bio-card reveal">
-          <div class="card-label">Background</div>
-          <p>
-            I'm <strong>Jubayir Haider</strong> (known in Web3 communities as <strong>@JUBAYIR69</strong>), a full-stack and Web3 developer based in Dhaka. I design and ship complete products — smart contracts, wallet-native frontends, multi-agent AI tools, and fast business websites.
-          </p>
-          <p>
-            Alongside writing production code, I have worked closely with protocol teams through early-access testnets, ambassador programs, and community operations. That perspective shapes how I build: clean onboarding, resilient edge-case handling, and clear documentation.
-          </p>
+      <div class="bento-about">
+        <div class="panel bento-bio spotlight-card reveal">
+          <div>
+            <div class="card-label">Background</div>
+            <p>
+              I'm <strong>Jubayir Haider</strong> (known online as <strong>@JUBAYIR69</strong>), a Web3 and full-stack developer in Dhaka, Bangladesh. Most of my time goes into building web interfaces for smart contracts, standalone web apps in React and Next.js, and Python or Telegram tools.
+            </p>
+            <p>
+              I also take part in Web3 communities through early-access testnets and ambassador programs. Using apps alongside regular community members helps me keep wallet sign-in, error messages, and setup guides clear and simple.
+            </p>
+          </div>
           <ul class="about-facts">
-            <li><span>Focus</span><div>DeFi protocols, dApps, AI agent guardrails, and modern React/Next.js apps</div></li>
-            <li><span>Collaboration</span><div>Async-friendly with EU &amp; US timezone overlap (UTC+6)</div></li>
-            <li><span>Availability</span><div>Open to freelance projects, protocol bounties, and remote engineering roles</div></li>
+            <li><span>What I build</span><div>dApps, smart contracts, websites, and automation bots</div></li>
+            <li><span>Delivery</span><div>Live Vercel preview links and documented GitHub repositories</div></li>
+            <li><span>Open to</span><div>Freelance projects, grants, and remote developer roles</div></li>
           </ul>
         </div>
 
-        <div class="panel journey-card reveal d1">
-          <div class="card-label">Recent Milestones</div>
-          <ol class="timeline">
-            <li>
-              <div class="timeline-date">Nov 2026</div>
-              <div class="timeline-title">FairBatch &amp; LEASH Protocol</div>
-              <div class="timeline-desc">Shipped MEV-resistant batch exchange in Fe on Sepolia and deployed LEASH mandate jury on GenLayer Studio Next (33/33 tests).</div>
-            </li>
-            <li>
-              <div class="timeline-date">Oct – Nov 2026</div>
-              <div class="timeline-title">KratonOS, NixSwap &amp; WorkVault Pro</div>
-              <div class="timeline-desc">Built NEAR autonomous treasury, CoFHE + LayerZero omnichain DEX, and local-first React 19 finance tracker.</div>
-            </li>
-            <li>
-              <div class="timeline-date">Sep 2026</div>
-              <div class="timeline-title">dSpaces, SentinelOS &amp; ARC Architect</div>
-              <div class="timeline-desc">Launched dTelecom WebRTC + Gemini AI rooms, Binance Agent OS MCP guard, and earned ARC House Architect Tier 1.</div>
-            </li>
-            <li>
-              <div class="timeline-date">Jun – Aug 2026</div>
-              <div class="timeline-title">Shelby Workshop, GenWork &amp; Nexio</div>
-              <div class="timeline-desc">Shipped Aptos asset studio (8★), GenLayer AI escrow marketplace, and Arc Mainnet stablecoin banking suite.</div>
-            </li>
-          </ol>
+        <div class="bento-side">
+          <div class="panel bento-pillars spotlight-card reveal d1">
+            <div class="card-label">What I Work On</div>
+            <div class="pillars-grid">
+              <div class="pillar-box">
+                <strong>Smart Contracts</strong>
+                <span>Solidity, Fe, and Python contracts for swaps, vaults, and escrow</span>
+              </div>
+              <div class="pillar-box">
+                <strong>Web3 Frontends</strong>
+                <span>Wallet sign-in, token balances, and contract dashboards</span>
+              </div>
+              <div class="pillar-box">
+                <strong>Bots &amp; AI Tools</strong>
+                <span>Telegram bots, MCP servers, and Python automation scripts</span>
+              </div>
+              <div class="pillar-box">
+                <strong>Websites &amp; Apps</strong>
+                <span>Company sites, portfolios, and React or Next.js web apps</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel bento-studio spotlight-card reveal d2">
+            <div>
+              <div class="card-label" style="margin-bottom:6px">Location &amp; Hours</div>
+              <div class="studio-time"><span data-dhaka-clock>--:--</span> · Dhaka</div>
+              <div class="studio-sub">Bangladesh Time (UTC+6) · Comfortable overlap with Europe &amp; US</div>
+            </div>
+            <span class="studio-badge"><span class="pulse-dot" aria-hidden="true"></span> Available</span>
+          </div>
         </div>
       </div>
 
-      <!-- Complete Engineering Tech Stack -->
+      <!-- Engineering Tech Stack Matrix -->
       <div class="panel tech-wrap reveal d2">
         <div class="tech-group">
           <div class="tech-label">Frontend &amp; UI</div>
@@ -379,24 +460,23 @@
       </div>
     </section>
 
-    <!-- Projects Section -->
+    <!-- 02 / Projects Section (3-Tier Symmetric Layout + Auto-Synced Filter Counts) -->
     <section class="section" id="work">
       <div class="section-head reveal">
-        <div class="kicker">Selected Work</div>
-        <h2 class="section-title">Shipped products &amp; hackathon builds</h2>
-        <p class="section-sub">Every project links directly to its public source code or live deployment. Open any Case Study for architecture and engineering highlights.</p>
+        <div class="kicker"><span class="kicker-num">02</span> / Projects</div>
+        <h2 class="section-title" data-word-reveal>Live projects and hackathon code</h2>
+        <p class="section-sub">Eight live web apps you can open in the browser, plus three public hackathon repositories on GitHub.</p>
       </div>
 
       <div class="filter-bar reveal" role="group" aria-label="Filter projects by category" id="projectFilters">
-        <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count">11</span></button>
-        <button class="filter-tab" type="button" data-filter="web3" aria-pressed="false">Web3 &amp; DeFi <span class="filter-count">9</span></button>
-        <button class="filter-tab" type="button" data-filter="ai" aria-pressed="false">AI &amp; Agents <span class="filter-count">6</span></button>
-        <button class="filter-tab" type="button" data-filter="fullstack" aria-pressed="false">Full-Stack <span class="filter-count">1</span></button>
-        <button class="filter-tab" type="button" data-filter="hackathon" aria-pressed="false">Hackathons <span class="filter-count">3</span></button>
+        <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" data-filter-count="all">11</span></button>
+        <button class="filter-tab" type="button" data-filter="web3" aria-pressed="false">Web3 &amp; DeFi <span class="filter-count" data-filter-count="web3">9</span></button>
+        <button class="filter-tab" type="button" data-filter="ai" aria-pressed="false">AI &amp; Agents <span class="filter-count" data-filter-count="ai">6</span></button>
+        <button class="filter-tab" type="button" data-filter="fullstack" aria-pressed="false">Full-Stack <span class="filter-count" data-filter-count="fullstack">1</span></button>
+        <button class="filter-tab" type="button" data-filter="hackathon" aria-pressed="false">Hackathons <span class="filter-count" data-filter-count="hackathon">3</span></button>
       </div>
 
-      <div class="featured-slot" id="featuredProjectSlot"></div>
-      <div class="projects-grid" id="projectsGrid"></div>
+      <div id="workMount"></div>
 
       <noscript>
         <div class="panel" style="padding:24px;margin-top:16px;">
@@ -405,12 +485,12 @@
       </noscript>
     </section>
 
-    <!-- Verified Ecosystem Roles -->
+    <!-- 03 / Verified Ecosystem Roles -->
     <section class="section" id="roles">
       <div class="section-head reveal">
-        <div class="kicker">Ecosystem</div>
-        <h2 class="section-title">Verified community &amp; protocol roles</h2>
-        <p class="section-sub">Hands-on participation in early-access testnets, ambassador cohorts, and builder ecosystems. Click any screenshot to inspect full size.</p>
+        <div class="kicker"><span class="kicker-num">03</span> / Ecosystem</div>
+        <h2 class="section-title" data-word-reveal>Community and ecosystem roles</h2>
+        <p class="section-sub">Roles earned in protocol communities and testnets, with screenshots from each community. Click any image to view full size.</p>
       </div>
 
       <div class="roles-grid">
@@ -459,7 +539,7 @@
             <span class="role-verified">Verified</span>
           </div>
           <div class="role-body">
-            <p class="role-desc">Selected as an OG Ambassador in the dTelecom ecosystem, helping test decentralized WebRTC tooling and building dSpaces on top of dTelecom's SFU network.</p>
+            <p class="role-desc">Selected as an OG Ambassador in the dTelecom ecosystem, testing decentralized WebRTC infrastructure and building dSpaces on dTelecom's SFU network.</p>
             <div class="role-shots">
               <button class="shot-btn" type="button" data-lightbox-src="assets/images/role-dtelecom-welcome.webp" data-lightbox-caption="dTelecom official ambassador welcome announcement tagging @JUBAYIR69">
                 <img src="assets/images/role-dtelecom-welcome.webp" alt="dTelecom welcome message tagging @JUBAYIR69 as ambassador" width="960" height="640" loading="lazy" decoding="async" />
@@ -473,7 +553,7 @@
           </div>
         </article>
 
-        <!-- ARC House Architect Tier 1 (Matching consistent header & vector emblem) -->
+        <!-- ARC House — Updated Official Profile Screenshot -->
         <article class="role-card role-card-wide reveal d2">
           <div class="role-head role-head-arc">
             <div class="role-logo" aria-hidden="true">
@@ -483,15 +563,15 @@
               </svg>
             </div>
             <div>
-              <h3>ARC House — Architect Tier 1</h3>
-              <p>Recognized Builder · Nexio Protocol on Arc L1</p>
+              <h3>ARC House — Architect &amp; Studio Builder</h3>
+              <p>Speaker · Architect Tier 1 · Arc Studio Builder</p>
             </div>
-            <span class="role-verified">Architect Tier 1</span>
+            <span class="role-verified">Verified</span>
           </div>
           <div class="role-body">
-            <p class="role-desc">Awarded the Official Architect Tier 1 credential inside ARC House for shipping Nexio Protocol on Arc Network.</p>
-            <button class="shot-btn" type="button" data-lightbox-src="assets/images/role-arc-architect.webp" data-lightbox-caption="ARC House member profile displaying Architect Tier 1 badge for Jubayir Haider">
-              <img src="assets/images/role-arc-architect.webp" alt="ARC House profile showing Architect Tier 1 badge for Jubayir Haider" width="1200" height="573" loading="lazy" decoding="async" />
+            <p class="role-desc">Recognized inside ARC House with Speaker, Architect Tier 1, and Arc Studio Builder credentials while building Nexio Protocol on Arc Network.</p>
+            <button class="shot-btn is-light-shot" type="button" data-lightbox-src="assets/images/arc-house.webp" data-lightbox-caption="ARC House profile for Jubayir Haider — Speaker, Architect Tier 1 &amp; Arc Studio Builder">
+              <img src="assets/images/arc-house.webp" alt="ARC House profile showing Speaker, Architect Tier 1, and Arc Studio Builder badges for Jubayir Haider" width="1280" height="613" loading="lazy" decoding="async" />
               <span class="shot-zoom-tag">Click to zoom</span>
             </button>
           </div>
@@ -499,12 +579,12 @@
       </div>
     </section>
 
-    <!-- Services & Process -->
+    <!-- 04 / Services & Process -->
     <section class="section" id="services">
       <div class="section-head reveal">
-        <div class="kicker">Services</div>
-        <h2 class="section-title">What I can build for your team</h2>
-        <p class="section-sub">Focused engineering for founders, Web3 protocols, and businesses. Clear milestones, clean code, and zero bloat.</p>
+        <div class="kicker"><span class="kicker-num">04</span> / Services</div>
+        <h2 class="section-title" data-word-reveal>What I can build for you</h2>
+        <p class="section-sub">Practical web, Web3, and automation work for founders and teams.</p>
       </div>
 
       <div class="services-grid">
@@ -513,35 +593,35 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
           </div>
           <h3>Web3 dApps &amp; Smart Contracts</h3>
-          <p>Wallet-native dashboards, DeFi interfaces, smart contracts (Solidity, Fe, GenLayer), and multi-chain flows across Ethereum, Arc, NEAR, Aptos, and Solana.</p>
-          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Web3 / dApp">Scope a Web3 build</a>
+          <p>Wallet sign-in, token dashboards, swap or vault screens, and smart contracts in Solidity, Fe, or GenLayer.</p>
+          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Web3 / dApp">Start a Web3 project</a>
         </article>
 
         <article class="panel service-card spotlight-card reveal d1">
           <div class="service-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>
           </div>
-          <h3>Full-Stack Web Apps &amp; Sites</h3>
-          <p>High-converting company sites, product landing pages, and fast React/Next.js web apps with strong SEO, clean responsive UI, and sub-second load times.</p>
-          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Business / Portfolio Website">Start a web project</a>
+          <h3>Websites &amp; Web Apps</h3>
+          <p>Clean, responsive company websites, personal portfolios, and React or Next.js web applications.</p>
+          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Business / Portfolio Website">Start a website</a>
         </article>
 
         <article class="panel service-card spotlight-card reveal d2">
           <div class="service-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M9 14h.01M15 14h.01"/></svg>
           </div>
-          <h3>AI Agents, Telegram Bots &amp; Automation</h3>
-          <p>Guardrailed MCP servers, LLM-powered workflows, Telegram command bots, and reliable Python/Node scripts that remove repetitive manual operations.</p>
-          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Telegram Bot / AI Automation">Build an agent or bot</a>
+          <h3>Telegram Bots &amp; Python Tools</h3>
+          <p>Telegram bots, MCP tools, and Python or Node.js scripts for alerts, API tasks, and repetitive team workflows.</p>
+          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Telegram Bot / AI Automation">Build a bot or tool</a>
         </article>
 
         <article class="panel service-card spotlight-card reveal d3">
           <div class="service-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>
-          <h3>Protocol Launch &amp; Ecosystem Support</h3>
-          <p>Technical community moderation, testnet onboarding, builder feedback loops, and ambassador coordination alongside product releases.</p>
-          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Remote Role / Ecosystem Support">Discuss collaboration</a>
+          <h3>Community &amp; Testnet Support</h3>
+          <p>Discord moderation, testnet user support, and community management alongside your product team.</p>
+          <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Remote Role / Ecosystem Support">Get in touch</a>
         </article>
       </div>
 
@@ -551,33 +631,33 @@
         <div class="process-grid">
           <div class="process-step">
             <div class="process-num">01 / BRIEF</div>
-            <h4>Align on goals</h4>
-            <p>Send a short brief. Within 24 hours we align on scope, stack, and a realistic delivery timeline.</p>
+            <h4>Share the goal</h4>
+            <p>Tell me what you want built. I reply within 24 hours to confirm scope, stack, and timeline.</p>
           </div>
           <div class="process-step">
-            <div class="process-num">02 / ARCHITECTURE</div>
-            <h4>Plan &amp; prototype</h4>
-            <p>Confirm core user flows, contract boundaries, and UI structure before writing heavy code.</p>
+            <div class="process-num">02 / PLAN</div>
+            <h4>Agree on scope</h4>
+            <p>We map out the pages, user flows, and any contract or API requirements before starting.</p>
           </div>
           <div class="process-step">
-            <div class="process-num">03 / BUILD &amp; TEST</div>
-            <h4>Ship with previews</h4>
-            <p>Iterative commits with live Vercel preview URLs and automated checks so you track progress directly.</p>
+            <div class="process-num">03 / BUILD</div>
+            <h4>Review live links</h4>
+            <p>I share live preview URLs as I build so you can click through real progress early.</p>
           </div>
           <div class="process-step">
-            <div class="process-num">04 / LAUNCH</div>
-            <h4>Clean handover</h4>
-            <p>Production deploy, documented README, clean repository ownership, and post-launch support.</p>
+            <div class="process-num">04 / HANDOVER</div>
+            <h4>Launch &amp; repo</h4>
+            <p>Final deployment, clean GitHub repository handover, setup notes, and follow-up fixes.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact Section -->
+    <!-- 05 / Contact Section -->
     <section class="section" id="contact">
       <div class="section-head reveal">
-        <div class="kicker">Contact</div>
-        <h2 class="section-title">Tell me what you need built</h2>
+        <div class="kicker"><span class="kicker-num">05</span> / Contact</div>
+        <h2 class="section-title" data-word-reveal>Tell me what you need built</h2>
         <p class="section-sub">Send a project brief right here or reach out directly. Typical response time is under 24 hours (Dhaka, UTC+6).</p>
       </div>
 
@@ -586,14 +666,15 @@
         <div class="panel contact-form-card reveal">
           <div class="card-label">Project Brief</div>
           <form class="contact-form" id="contactForm" novalidate>
+            <input type="text" id="cfHoney" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
             <div class="form-row-2">
               <div class="field">
                 <label for="cfName">Your Name</label>
-                <input id="cfName" name="name" type="text" placeholder="Alex Rivera" required autocomplete="name" />
+                <input id="cfName" name="name" type="text" placeholder="Your name" required autocomplete="name" />
               </div>
               <div class="field">
                 <label for="cfEmail">Email Address</label>
-                <input id="cfEmail" name="email" type="email" placeholder="alex@company.com" required autocomplete="email" />
+                <input id="cfEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
               </div>
             </div>
 
@@ -624,10 +705,10 @@
             </div>
 
             <div class="form-footer">
-              <span class="form-note" id="formStatus">Copies your brief &amp; opens email composer automatically.</span>
-              <button class="btn btn-primary" type="submit" id="formSubmitBtn">
+              <span class="form-note" id="formStatus">Sent directly to my Gmail inbox — I reply within 24 hours.</span>
+              <button class="btn btn-primary" type="submit" id="formSubmitBtn" data-magnetic>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-                Send brief
+                <span id="formSubmitLabel">Send brief</span>
               </button>
             </div>
           </form>
@@ -720,13 +801,26 @@
       </div>
     </section>
 
+    <!-- Editorial Pre-Footer CTA Band -->
+    <aside class="cta-band reveal" aria-label="Start a conversation">
+      <div>
+        <h2>Have a project or role in mind?</h2>
+        <p>Send a short email with what you want built and your timeline.</p>
+      </div>
+      <div class="cta-band-actions">
+        <a class="btn btn-primary" href="#contact" data-magnetic>Start a project</a>
+        <button class="btn" type="button" data-copy="jubayirhaider56@gmail.com" data-copy-label="Email copied to clipboard">Copy email</button>
+        <button class="btn btn-ghost" type="button" data-open-resume>Resume PDF</button>
+      </div>
+    </aside>
+
     <!-- Clean Non-Redundant Footer -->
     <footer class="site-footer">
       <div class="footer-left">
         <img class="brand-avatar" src="assets/images/avatar.webp" alt="" width="38" height="38" loading="lazy" decoding="async" />
         <div class="footer-copy">
           <strong>Jubayir Haider</strong> · @JUBAYIR69<br />
-          © <span id="copyYear">2026</span> · Built in Dhaka, Bangladesh
+          © <span id="copyYear">2026</span> · Dhaka, Bangladesh
         </div>
       </div>
       <nav class="footer-nav" aria-label="Footer navigation">
@@ -761,7 +855,7 @@
     </div>
   </div>
 
-  <!-- Interactive Resume Preview & Print/PDF Modal -->
+  <!-- Auto-Synced Printable Resume Modal -->
   <div class="modal-backdrop" id="resumeModal" role="dialog" aria-modal="true" aria-labelledby="resumeModalTitle" aria-hidden="true">
     <div class="modal-dialog">
       <div class="modal-header">
@@ -777,7 +871,7 @@
       <div class="resume-sheet">
         <div class="resume-section">
           <h3>Summary</h3>
-          <p>Web3 &amp; full-stack engineer shipping DeFi protocols, wallet-native dApps, guardrailed AI agent systems, and modern React/Next.js web applications. 8 live deployments across Ethereum Sepolia, Arc Mainnet, NEAR, Aptos, GenLayer, and Solana.</p>
+          <p>Web3 and full-stack developer in Dhaka building smart contract frontends, React and Next.js web applications, and Python or Telegram tools across Arc, Solana, Ethereum &amp; L2 testnets, NEAR, Aptos, and GenLayer.</p>
         </div>
         <div class="resume-section">
           <h3>Core Technical Skills</h3>
@@ -788,23 +882,12 @@
           </ul>
         </div>
         <div class="resume-section">
-          <h3>Selected Shipped Products</h3>
-          <ul class="resume-list">
-            <li><strong>FairBatch (app.fairbatch.xyz):</strong> MEV-resistant uniform-clearing batch exchange in Fe 26.5 on Ethereum Sepolia with React/viem UI &amp; keeper.</li>
-            <li><strong>dSpaces (dspaces.vercel.app):</strong> Decentralized WebRTC conferencing on dTelecom with Solana wallets, Email OTP, and Gemini AI transcription.</li>
-            <li><strong>Nexio Protocol (nexio-protocol.vercel.app):</strong> Arc Mainnet stablecoin banking, dual-decimal USDC/EURC accounting, yield vaults, and .nex identity.</li>
-            <li><strong>WorkVault Pro (work-vault-pro.vercel.app):</strong> Local-first React 19 + IndexedDB freelance ledger with integer-cent FX accounting &amp; Vitest suite.</li>
-            <li><strong>KratonOS &amp; NixSwap:</strong> NEAR autonomous treasury policy vault and CoFHE + LayerZero V2 omnichain testnet DEX.</li>
-          </ul>
+          <h3>Shipped Live Products</h3>
+          <ul class="resume-list" id="resumeLiveList"></ul>
         </div>
         <div class="resume-section">
-          <h3>Hackathons &amp; Ecosystem Credentials</h3>
-          <ul class="resume-list">
-            <li><strong>LEASH Protocol:</strong> GenLayer Agent Tank Hackathon — Studio Next mandate jury &amp; AI kill switch (33/33 Hardhat tests).</li>
-            <li><strong>SentinelOS:</strong> Binance Agent OS Mini Hackathon (Track A) — Fail-closed local MCP trading server with HITL approval.</li>
-            <li><strong>CHRONOS-NEXUS:</strong> Autonomous Qwen LLM crypto trading agent with Bitget paper execution &amp; Arbitrum Sepolia attestations.</li>
-            <li><strong>Credentials:</strong> ARC House Architect Tier 1 · dTelecom OG Ambassador · Shelby Early Access Developer.</li>
-          </ul>
+          <h3>Hackathon Builds &amp; Ecosystem Credentials</h3>
+          <ul class="resume-list" id="resumeHackList"></ul>
         </div>
         <div class="resume-section">
           <h3>Contact</h3>
@@ -831,7 +914,7 @@
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
       </div>
-      <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+      <img class="lightbox-img" id="lightboxImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
       <p class="lightbox-caption" id="lightboxCaption"></p>
     </div>
   </div>

@@ -1,14 +1,14 @@
 /* ==========================================================================
-   Structured Portfolio Project Data — Jubayir Haider (@JUBAYIR69)
-   Edit this file to add, reorder, or update projects and case studies.
+   Portfolio Project Data — Jubayir Haider (@JUBAYIR69)
+   Plain, accurate descriptions matched directly to each repository & live app.
    ========================================================================== */
 
 window.PORTFOLIO_PROJECTS = [
   {
     id: "fairbatch",
     title: "FairBatch",
-    tagline: "MEV-resistant uniform-clearing batch exchange on Ethereum Sepolia",
-    category: "web3",
+    tagline: "Batch swap exchange on Ethereum Sepolia written in Fe and React",
+    kind: "live",
     categories: ["web3"],
     status: "Featured · Live",
     badgeType: "featured",
@@ -16,72 +16,74 @@ window.PORTFOLIO_PROJECTS = [
     domain: "app.fairbatch.xyz",
     liveUrl: "https://app.fairbatch.xyz/",
     githubUrl: "https://github.com/jubayir-hub-69/FairBatch",
-    year: "Nov 2026",
-    chain: "Ethereum Sepolia",
+    chain: "Ethereum Sepolia (Testnet)",
     stack: ["Fe 26.5", "React", "TypeScript", "viem", "CoW + FM-AMM", "Node Keeper"],
     summary:
-      "Groups Direct, Sealed Commit-Reveal, and EIP-712 signed orders into discrete auction rounds and clears every fill at one uniform price — eliminating intra-round sandwich attacks ($0.00 MEV).",
-    outcome: "Live on a custom domain with an interactive MEV simulator, Pro terminal, and permissionless keeper.",
+      "Collects Direct, Commit-Reveal, and EIP-712 signed swap orders into short rounds on Ethereum Sepolia and settles every filled trade in the round at the same clearing price, preventing sandwich front-running inside a batch.",
+    outcome: "Includes a Simple swap mode, a Pro clearing terminal, an MEV simulator, in-app docs, and an optional keeper.",
     media: {
-      type: "ui-fairbatch"
+      type: "image",
+      src: "assets/images/project-fairbatch.webp",
+      width: 1008,
+      height: 640,
+      alt: "FairBatch Pro terminal on Ethereum Sepolia showing live batch pool reserves, order slip, and auction clock"
     },
     caseStudy: {
-      role: "Protocol & Full-Stack Engineer",
+      role: "Smart Contract & Frontend Developer",
       problem:
-        "Standard sequential AMM swaps leak value to front-running and sandwich attacks whenever orders execute in block-arrival order.",
+        "On standard AMMs, swaps execute one by one in block order, which lets bots front-run and sandwich regular trades.",
       solution:
-        "Implemented a Hybrid Coincidence-of-Wants (CoW) + Function-Maximizing AMM in Fe 26.5 with a compiler-enforced zero-effect pricing engine (src/clearing.fe), paired with a zero-backend React/viem frontend and an optional permissionless relayer.",
+        "Wrote a batch-clearing exchange contract in Fe 26.5 on Ethereum Sepolia paired with a React + viem web interface and an optional Node.js keeper that settles rounds.",
       highlights: [
-        "Uniform clearing price p* across all filled orders in a round, yielding $0.00 intra-round sandwich profit.",
-        "Supports Direct, Sealed Commit-Reveal, and EIP-712 / ERC-1271 signed batch orders.",
-        "Dual-mode interface: beginner-friendly Simple swap, Pro clearing terminal, interactive MEV simulator, and in-app /docs.",
-        "Automated bytecode verification, Fe unit test suite, and Render/Railway keeper deployment."
+        "Settles all filled orders in a batch at one shared clearing price instead of arrival order.",
+        "Supports Direct limit orders, Sealed Commit-Reveal orders, and EIP-712 / ERC-1271 signed intents.",
+        "Ships both a Simple mode for quick test swaps and a Pro view with pool reserves, round audit, and MEV simulator.",
+        "Includes Fe contract tests and bytecode verification scripts."
       ]
     }
   },
   {
     id: "dspaces",
     title: "dSpaces",
-    tagline: "Decentralized WebRTC meetings with Solana wallet auth & Gemini AI",
-    category: "web3",
+    tagline: "Group video meetings on dTelecom with Solana wallet or email sign-in",
+    kind: "live",
     categories: ["web3", "ai"],
-    status: "Live",
-    badgeType: "live",
-    featured: false,
+    status: "Featured · Live",
+    badgeType: "featured",
+    featured: true,
     domain: "dspaces.vercel.app",
     liveUrl: "https://dspaces.vercel.app/",
     githubUrl: "https://github.com/jubayir-hub-69/dspaces",
-    year: "Sep 2026",
-    chain: "Solana · dTelecom",
-    stack: ["Next.js", "TypeScript", "dTelecom WebRTC", "Solana", "Gemini AI", "Vercel KV"],
+    chain: "Solana · dTelecom WebRTC",
+    stack: ["Next.js", "TypeScript", "dTelecom", "Solana Wallets", "Gemini API", "Vercel KV"],
     summary:
-      "Decentralized video conferencing over dTelecom's SFU network. Join with Phantom, Solflare, Backpack, or passwordless Email OTP, with server-side Gemini transcription and AI call recaps.",
-    outcome: "Production WebRTC rooms with host moderation, stage-mode controls, and live AI Q&A.",
+      "Browser video calls running over dTelecom's decentralized WebRTC network. Users can sign in with Phantom, Solflare, Backpack, or an email one-time code, create or join rooms, and generate call transcripts with Gemini.",
+    outcome: "Supports instant rooms, host mute/remove controls, raise-hand stage rooms, and AI call summaries.",
     media: {
       type: "image",
       src: "assets/images/project-dspaces.webp",
       width: 1280,
       height: 613,
-      alt: "dSpaces decentralized video meeting dashboard showing instant room creation and wallet sign-in"
+      alt: "dSpaces dashboard showing display name setup, Create New Room, and Join Existing Room controls"
     },
     caseStudy: {
-      role: "Full-Stack Web3 Builder",
+      role: "Full-Stack Developer",
       problem:
-        "Web3 teams coordinate in wallets and Discord, yet rely on centralized video tools with no native wallet identity or built-in meeting memory.",
+        "Web3 communities coordinate with wallets and handles, while standard video apps require separate accounts and don't save call notes.",
       solution:
-        "Built a full Next.js conferencing app on dTelecom's decentralized SFU network supporting both Solana wallets and HMAC-signed Email OTP, backed by Vercel KV and a Gemini transcription agent.",
+        "Built a Next.js conferencing app on dTelecom's SFU network with Solana wallet login, passwordless email OTP, Vercel KV profile storage, and a Gemini transcription helper.",
       highlights: [
-        "Multi-wallet login (Phantom, Solflare, Backpack on Solana mainnet-beta) plus passwordless Email OTP.",
-        "Host moderation via RoomServiceClient with roomAdmin tokens, raise-hand stage rooms, and co-hosts.",
-        "Server-side Gemini AI agent transcribes rooms in real time and powers post-call Ask AI summaries."
+        "Sign in with Phantom, Solflare, or Backpack on Solana, or use a 6-digit email OTP code.",
+        "Host moderation tools (mute, remove, stage speakers, raise-hand) wired through dTelecom RoomServiceClient.",
+        "Live room transcription and post-call summary Q&A powered by Google Gemini."
       ]
     }
   },
   {
     id: "nexio",
     title: "Nexio Protocol",
-    tagline: "Stablecoin banking, automated yield vaults & .nex identity on Arc Mainnet",
-    category: "web3",
+    tagline: "Stablecoin dashboard, vaults, and .nex names on Arc Network",
+    kind: "live",
     categories: ["web3"],
     status: "Live",
     badgeType: "live",
@@ -89,37 +91,36 @@ window.PORTFOLIO_PROJECTS = [
     domain: "nexio-protocol.vercel.app",
     liveUrl: "https://nexio-protocol.vercel.app/",
     githubUrl: "https://github.com/jubayir-hub-69/nexio-app",
-    year: "Nov 2026",
-    chain: "Arc Mainnet (5042)",
-    stack: ["Next.js 16", "TypeScript", "Solidity 0.8.24", "Arc Mainnet", "USDC / EURC"],
+    chain: "Arc Network (Chain 5042)",
+    stack: ["Next.js 16", "TypeScript", "Solidity 0.8.24", "Arc Network", "USDC / EURC"],
     summary:
-      "Enterprise stablecoin banking dashboard on Arc Mainnet for unified USDC/EURC balances, batch transfers, automated yield vaults, and permanent .nex names.",
-    outcome: "Handles Arc's dual-decimal native/ERC-20 USDC precompile and live 5-second spot quotes.",
+      "Web app on Arc Network for viewing USDC and EURC balances, sending single or batch transfers, staking into yield vaults, claiming faucet test funds, and registering .nex names.",
+    outcome: "Handles Arc's shared 18-decimal native gas and 6-decimal ERC-20 USDC balance without double-counting.",
     media: {
       type: "image",
       src: "assets/images/project-nexio.webp",
       width: 1200,
       height: 577,
-      alt: "Nexio Protocol stablecoin dashboard on Arc L1 showing USDC and EURC balances and transfer controls"
+      alt: "Nexio Protocol dashboard on Arc Network showing USDC and EURC balances with Send, Request, Receive, and Faucet buttons"
     },
     caseStudy: {
       role: "Smart Contract & Frontend Developer",
       problem:
-        "Arc L1 exposes native gas USDC (18 decimals) and the ERC-20 USDC precompile (6 decimals) over one shared balance, making standard wallets miscount net worth and fail batch gas reserves.",
+        "On Arc Network, native gas USDC (18 decimals) and the ERC-20 USDC precompile (6 decimals) point to the same underlying balance, which causes naive wallet UIs to misread totals.",
       solution:
-        "Engineered accurate dual-decimal balance accounting, sequential batch transfers with scaled gas reserves, on-chain NLP yield vaults, and .nex identity management in Next.js 16 + Solidity 0.8.24.",
+        "Built a Next.js 16 + Solidity 0.8.24 web app that normalizes Arc's dual-decimal USDC balance, reserves gas safely during batch transfers, and connects swaps, vaults, and .nex naming.",
       highlights: [
-        "Single-count accounting across Arc's shared 18-dec native gas and 6-dec ERC-20 USDC precompile.",
-        "Multi-RPC failover support with AbortController-safe 5-second live swap quote refresh loop.",
-        "On-chain automated yield vault claiming and 24h/48h daily check-in streak mechanics."
+        "Accurate single-balance math across native 18-decimal gas USDC and 6-decimal ERC-20 USDC.",
+        "Sequential batch transfer flow, 5-second swap quote polling, and RPC fallback list.",
+        "On-chain vault reward claiming and daily check-in streak contract."
       ]
     }
   },
   {
     id: "workvault",
     title: "WorkVault Pro",
-    tagline: "Local-first freelance task, campaign & cent-accurate multi-currency ledger",
-    category: "fullstack",
+    tagline: "Local-first tracker for freelance tasks, campaigns, and USD/BDT income",
+    kind: "live",
     categories: ["fullstack"],
     status: "Live",
     badgeType: "live",
@@ -127,33 +128,36 @@ window.PORTFOLIO_PROJECTS = [
     domain: "work-vault-pro.vercel.app",
     liveUrl: "https://work-vault-pro.vercel.app/",
     githubUrl: "https://github.com/jubayir-hub-69/-WorkVault-Pro",
-    year: "Oct 2026",
-    chain: "Web App · Local-First",
+    chain: "Web App · IndexedDB",
     stack: ["React 19", "TypeScript", "Vite 8", "Tailwind 4", "IndexedDB", "Recharts", "Vitest"],
     summary:
-      "Privacy-first freelance operations workspace built in React 19. Tracks tasks, campaign rewards, multi-currency payments (USD/BDT/EUR+), and net profit entirely in IndexedDB with zero floating-point drift.",
-    outcome: "Integer-cent financial engine backed by Vitest unit tests, JSON backups, and CSV financial reports.",
+      "Browser-based workspace for keeping track of freelance tasks, campaign payouts, expenses, and multi-currency income (USD, BDT, and more). Everything stays in your own browser storage with JSON and CSV backup.",
+    outcome: "Stores money in integer cents to avoid rounding bugs, backed by Vitest unit tests.",
     media: {
-      type: "ui-workvault"
+      type: "image",
+      src: "assets/images/project-workvault.webp",
+      width: 1008,
+      height: 640,
+      alt: "WorkVault Pro dashboard displaying realized USD and BDT income, pending receivables, active tasks, and monthly chart"
     },
     caseStudy: {
-      role: "Product & Full-Stack Engineer",
+      role: "Frontend & Product Developer",
       problem:
-        "Freelancers and Web3 contributors juggling mixed USD/BDT retainers and campaign rewards struggle with spreadsheet float errors, pending vs. realized income confusion, and cloud lock-in.",
+        "Tracking mixed USD and BDT freelance payments alongside pending campaign rewards in spreadsheets often mixes expected money with money actually received.",
       solution:
-        "Designed a local-first React 19 + TypeScript workspace storing all data in IndexedDB with a localStorage mirror, strict integer-cent accounting, and one-click JSON/CSV financial exports.",
+        "Built a local-first React 19 + TypeScript app that saves all records in IndexedDB (with a localStorage backup), separates realized income from pending amounts, and exports full JSON/CSV reports.",
       highlights: [
-        "Integer-cent accounting with half-up rounding and per-line FX conversion across 11+ currencies.",
-        "Separates realized income from pending receivables and campaign win/loss pipelines.",
-        "Interactive Recharts analytics dashboard and deterministic Vitest test coverage for money, ledger, and backup logic."
+        "Integer-cent money calculations with manual per-currency exchange rates across 11+ currencies.",
+        "Counts campaign rewards as income only after they are marked Won with a recorded receipt.",
+        "Unit tests in Vitest covering cent math, currency conversion, search, and backup exports."
       ]
     }
   },
   {
     id: "kratonos",
     title: "KratonOS",
-    tagline: "Hardware-attested autonomous treasury & policy vault on NEAR Protocol",
-    category: "web3",
+    tagline: "NEAR testnet policy vault prototype for setting AI agent spending limits",
+    kind: "live",
     categories: ["web3", "ai"],
     status: "Live",
     badgeType: "live",
@@ -161,33 +165,37 @@ window.PORTFOLIO_PROJECTS = [
     domain: "kraton-os-taupe.vercel.app",
     liveUrl: "https://kraton-os-taupe.vercel.app/",
     githubUrl: "https://github.com/jubayir-hub-69/KratonOS",
-    year: "Nov 2026",
-    chain: "NEAR Protocol v88",
-    stack: ["TypeScript", "NEAR Protocol", "Policy Vault", "Multi-Agent", "Cross-Chain"],
+    chain: "NEAR Testnet",
+    stack: ["TypeScript", "NEAR Protocol", "Policy Vault", "Cross-Chain", "Kill-Switch"],
     summary:
-      "Self-custodial autonomous treasury, programmable policy vault, and cross-chain multi-agent coordination platform on NEAR Protocol with standalone documentation.",
-    outcome: "Combines hardware-attested execution policies with multi-agent treasury guardrails.",
+      "A NEAR testnet treasury and policy vault prototype designed to give an AI agent a capped spending limit and emergency kill-switch instead of direct access to a master private key.",
+    outcome: "Includes a judge sandbox vault mode, YAML policy rules, cross-chain swap view, and /docs page.",
     media: {
-      type: "ui-kratonos"
+      type: "image",
+      src: "assets/images/project-kratonos.webp",
+      width: 1004,
+      height: 829,
+      panOnHover: true,
+      alt: "KratonOS overview on NEAR testnet showing sandbox vault mode, kill-switch status, and autonomous loop controls"
     },
     caseStudy: {
-      role: "Web3 & Systems Developer",
+      role: "Web3 Developer",
       problem:
-        "Giving autonomous agents access to on-chain treasuries creates catastrophic risk without strict, self-custodial policy enforcement.",
+        "Handing a raw wallet private key to an automated agent means a bad prompt or bug can drain the whole wallet.",
       solution:
-        "Built KratonOS on NEAR Protocol v88 to enforce spend limits, hardware attestation checks, and coordinated multi-agent approval flows before cross-chain execution.",
+        "Built KratonOS on NEAR testnet to enforce configurable spending caps, an armable kill-switch, and policy checks around automated swaps and payouts.",
       highlights: [
-        "Self-custodial treasury policy vault with programmable spending caps and quorum controls.",
-        "Multi-agent coordination dashboard with live status telemetry and standalone /docs portal.",
-        "Open-source MIT release deployed live on Vercel."
+        "Interactive Judge Sandbox mode on NEAR testnet so visitors can explore without connecting a wallet first.",
+        "Configurable policy limits, emergency kill-switch bar, and 5-stage execution walkthrough.",
+        "Open-source MIT repository with a standalone /docs portal."
       ]
     }
   },
   {
     id: "nixswap",
     title: "NixSwap",
-    tagline: "Omnichain encrypted-intent DEX, bridge & token launchpad",
-    category: "web3",
+    tagline: "Omnichain testnet DEX, LayerZero V2 bridge, and token launchpad",
+    kind: "live",
     categories: ["web3"],
     status: "Live",
     badgeType: "live",
@@ -195,33 +203,36 @@ window.PORTFOLIO_PROJECTS = [
     domain: "nix-swap.vercel.app",
     liveUrl: "https://nix-swap.vercel.app/swap",
     githubUrl: "https://github.com/jubayir-hub-69/NixSwap",
-    year: "Oct 2026",
     chain: "Arbitrum · Base · ETH Sepolia",
     stack: ["Next.js", "TypeScript", "wagmi", "CoFHE", "LayerZero V2", "Solidity"],
     summary:
-      "Omnichain exchange across Arbitrum, Base, and Ethereum Sepolia. Swap amounts and limits stay encrypted via CoFHE until solver execution, paired with LayerZero V2 bridging and 1-tx token launches.",
-    outcome: "Full multi-chain DeFi suite: Encrypted Swap, Bridge, Launchpad, Liquidity Pools, and Faucet.",
+      "Testnet exchange running across Arbitrum Sepolia, Base Sepolia, and Ethereum Sepolia. Swap amounts stay encrypted in the browser with CoFHE until a solver fills the order, alongside a LayerZero V2 bridge and token launchpad.",
+    outcome: "Combines shielded swaps, cross-chain bridging, liquidity pools, token launches, and a daily NIX faucet.",
     media: {
-      type: "ui-nixswap"
+      type: "image",
+      src: "assets/images/project-nixswap.webp",
+      width: 1008,
+      height: 640,
+      alt: "NixSwap shielded swap interface on Arbitrum Sepolia with Swap, Bridge, Portfolio, Markets, Launch, and Pool tabs"
     },
     caseStudy: {
-      role: "DeFi & Full-Stack Engineer",
+      role: "Smart Contract & Frontend Developer",
       problem:
-        "Public mempool orders expose trade intent, while launching and bridging liquidity across multiple L2 testnets normally takes fragmented contracts.",
+        "Public swap orders on testnets expose order size and slippage before execution, and launching a token across multiple testnets usually takes separate manual deployments.",
       solution:
-        "Integrated client-side CoFHE order encryption with an on-chain IntentRegistry, LayerZero V2 cross-chain relays, and a single-transaction omnichain token launchpad.",
+        "Connected a Next.js + wagmi interface to Solidity contracts using CoFHE encrypted swap intents and LayerZero V2 cross-chain messaging across three Sepolia networks.",
       highlights: [
-        "Browser-side CoFHE encryption keeps swap sizes and limit prices private until whitelisted solver fill.",
-        "LayerZero V2 bridge locks/releases NIX and burns/mints launched tokens across 3 chains.",
-        "One-transaction token launch automatically seeds liquidity pools and propagates permanent on-chain logos."
+        "Shielded swap form encrypts trade size and minimum output before submitting to IntentRegistry.",
+        "LayerZero V2 bridge moves NIX and launched tokens between Arbitrum, Base, and Ethereum Sepolia.",
+        "Single-transaction token launch seeds opening liquidity and syncs token metadata across peer chains."
       ]
     }
   },
   {
     id: "shelby-workshop",
     title: "Shelby Asset Workshop",
-    tagline: "On-chain media watermarking & integrity scanner on Aptos / Shelby",
-    category: "web3",
+    tagline: "Media captioning, speed test, and file hash scanner on Shelby testnet",
+    kind: "live",
     categories: ["web3"],
     status: "Live",
     badgeType: "live",
@@ -229,37 +240,37 @@ window.PORTFOLIO_PROJECTS = [
     domain: "my-shelby-uploader.vercel.app",
     liveUrl: "https://my-shelby-uploader.vercel.app/",
     githubUrl: "https://github.com/jubayir-hub-69/my-shelby-uploader",
-    year: "Aug 2026",
-    chain: "Aptos L1 · Shelby Testnet",
-    stack: ["Next.js", "React", "TypeScript", "Aptos SDK", "Shelby Testnet"],
+    chain: "Shelbynet · Aptos Testnet",
+    stack: ["Next.js", "React", "TypeScript", "Aptos SDK", "Shelbynet"],
     summary:
-      "Decentralized asset studio on Shelby testnet (Aptos L1) for uploading digital media, embedding encrypted creator watermarks, testing node latency, and verifying asset integrity on-chain.",
-    outcome: "Top-starred community repository (8 stars) with sub-second testnet uploads and scanner tools.",
+      "Web app built for the Shelby testnet (Aptos ecosystem). Lets users connect a wallet, customize text overlays and watermarks on an image canvas, run a network latency test, and check asset integrity.",
+    outcome: "Brings Workshop Studio, Network Speed Test, Faucet link, and Asset Integrity Scanner into one interface.",
     media: {
       type: "image",
       src: "assets/images/project-shelby.webp",
       width: 1200,
-      height: 694,
-      alt: "Shelby Asset Workshop dashboard on Aptos testnet showing workshop studio, latency metrics, and integrity pipeline"
+      height: 750,
+      panOnHover: true,
+      alt: "Shelby Decentralized Asset Workshop live interface showing Workshop Studio, Network Speed Test, and canvas controls"
     },
     caseStudy: {
-      role: "Web3 Frontend Developer",
+      role: "Frontend Web3 Developer",
       problem:
-        "Digital creators minting on-chain media lack an accessible workflow to sign, watermark, and prove asset integrity before storage.",
+        "Early Shelby testnet users needed a simple browser tool to test media preparation, check node latency, and interact with Shelbynet wallet state.",
       solution:
-        "Created a React + Aptos SDK studio combining wallet connection, testnet faucet access, encrypted watermarking, network speed benchmarking, and an asset integrity scanner.",
+        "Built a Next.js and Aptos SDK web app with an interactive media caption/watermark canvas, latency checker, and asset integrity scanner.",
       highlights: [
-        "End-to-end upload, watermark customization, and on-chain hash verification flow.",
-        "Built-in Network Speed Test and Asset Integrity Scanner tabs in one cohesive studio UI.",
-        "Adopted by community builders with 8 GitHub stars."
+        "Interactive canvas for positioning top/bottom captions and watermarks before upload.",
+        "Dedicated tabs for Workshop Studio, Network Speed Test, and Asset Integrity Scanner.",
+        "Direct Shelbynet wallet connection and testnet faucet access."
       ]
     }
   },
   {
     id: "genwork",
     title: "GenWork",
-    tagline: "AI-adjudicated Web3 freelance escrow marketplace on GenLayer",
-    category: "web3",
+    tagline: "Freelance job board and GEN token escrow on GenLayer testnet",
+    kind: "live",
     categories: ["web3", "ai"],
     status: "Live",
     badgeType: "live",
@@ -267,132 +278,128 @@ window.PORTFOLIO_PROJECTS = [
     domain: "genwork-seven.vercel.app",
     liveUrl: "https://genwork-seven.vercel.app/",
     githubUrl: "https://github.com/jubayir-hub-69/genwork",
-    year: "Aug 2026",
-    chain: "GenLayer",
+    chain: "GenLayer Testnet",
     stack: ["Next.js", "TypeScript", "GenLayer", "Python Contracts", "Escrow"],
     summary:
-      "Decentralized freelance marketplace powered by GenLayer's Optimistic Democracy. Jobs, GEN token escrow, and delivery disputes are settled on-chain by AI validator consensus.",
-    outcome: "Replaces centralized freelance arbitration with verifiable on-chain escrow and AI dispute resolution.",
+      "Freelance marketplace prototype on GenLayer where clients post a job, lock GEN tokens in escrow, and rely on a Python Intelligent Contract to evaluate work if a dispute comes up.",
+    outcome: "Working wallet flow for posting jobs, locking GEN escrow, and browsing job history.",
     media: {
       type: "image",
       src: "assets/images/project-genwork.webp",
       width: 1200,
       height: 579,
-      alt: "GenWork Web3 job posting and GEN token escrow interface on GenLayer"
+      alt: "GenWork interface showing Post a New Job form, wallet GEN balance, and Lock GEN & Post Job button"
     },
     caseStudy: {
-      role: "Full-Stack & Intelligent Contract Builder",
+      role: "Full-Stack Developer",
       problem:
-        "Freelance marketplaces charge heavy fees and rely on slow, opaque human mediators whenever deliverable disputes happen.",
+        "Small online freelance jobs either require trusting a stranger upfront or paying high middleman platform fees for escrow.",
       solution:
-        "Built a Next.js marketplace wired to GenLayer Python Intelligent Contracts so clients lock GEN tokens into escrow and LLM validators objectively verify completed work.",
+        "Built a Next.js job board connected to GenLayer Python contracts so GEN tokens stay locked on-chain until work is accepted or checked by validators.",
       highlights: [
-        "Direct wallet-connected job posting, escrow locking, and job board history.",
-        "Autonomous dispute settlement using GenLayer's Optimistic Democracy consensus.",
-        "Clean full-cycle marketplace UI from posting to payout."
+        "Simple job creation flow with category, work description, and on-chain GEN token escrow.",
+        "Uses GenLayer Python Intelligent Contracts for automated dispute evaluation.",
+        "Includes Dashboard, Job Board, and History views."
       ]
     }
   },
   {
     id: "leash-protocol",
     title: "LEASH Protocol",
-    tagline: "On-chain mandate jury & emergency kill switch for AI agents",
-    category: "hackathon",
+    tagline: "Mandate jury contract and kill-switch for AI agents on GenLayer",
+    kind: "hackathon",
     categories: ["hackathon", "ai", "web3"],
-    status: "Hackathon · Public",
+    status: "Hackathon · Code",
     badgeType: "hackathon",
     featured: false,
     domain: "github.com/.../LEASH-Protocol",
     liveUrl: null,
     githubUrl: "https://github.com/jubayir-hub-69/LEASH-Protocol",
-    year: "Nov 2026",
     chain: "GenLayer Studio Next",
-    stack: ["Next.js 16", "Python Contracts", "Solidity 0.8.24", "Hardhat", "genlayer-js"],
+    stack: ["Next.js 16", "Python Contract", "Solidity 0.8.24", "Hardhat", "genlayer-js"],
     summary:
-      "Built for the GenLayer Agent Tank Hackathon. Evaluates whether an autonomous AI agent stays inside its spending and policy mandate — automatically revoking authority when a threat or overspend occurs.",
-    outcome: "Live Studio Next contract (15-method schema) + 33/33 passing Hardhat tests + Command Center UI.",
+      "Built for the GenLayer Agent Tank Hackathon. Checks whether an AI agent's requested action stays within its spending and policy rules, and freezes the agent if it tries to overspend or follow a prompt injection.",
+    outcome: "Deployed on GenLayer Studio Next with a local Next.js Command Center and 33 passing Hardhat tests.",
     media: {
       type: "ui-leash"
     },
     caseStudy: {
-      role: "Solo Hackathon Engineer",
+      role: "Hackathon Builder",
       problem:
-        "Once an autonomous AI agent holds signing keys, prompt injections or rogue tool calls can drain funds before a human reacts.",
+        "An AI agent given permission to spend funds can misread instructions or hit a prompt injection and make unauthorized transactions.",
       solution:
-        "Engineered a GenLayer Intelligent Contract mandate jury (leash.py) paired with a Next.js 16 Command Center and a Solidity/Hardhat reference suite that adjudicates actions, scores risk, and trips an on-chain kill switch.",
+        "Wrote a Python Intelligent Contract (leash.py) deployed on GenLayer Studio Next, along with a local Solidity Hardhat test suite and a Next.js dashboard for testing verdicts.",
       highlights: [
-        "Deployed live on GenLayer Studio Next (chain ID 61997) with automated v1 regression verification.",
-        "33 / 33 passing Hardhat tests for the Solidity reference protocol (LEASH.sol).",
-        "Detects overspend and prompt-injection cases with audit history and appeal/unfreeze workflow."
+        "Deployed contract on Studio Next (chain ID 61997) with verification scripts.",
+        "33 / 33 passing Hardhat tests for the Solidity prototype (LEASH.sol).",
+        "Supports policy updates, risk scoring, kill-switch freeze, and appeal/unfreeze."
       ]
     }
   },
   {
     id: "sentinelos",
     title: "SentinelOS",
-    tagline: "Fail-closed MCP trading guard with mandatory human-in-the-loop approval",
-    category: "hackathon",
+    tagline: "Local MCP trading assistant for Binance Testnet with human confirmation",
+    kind: "hackathon",
     categories: ["hackathon", "ai"],
-    status: "Hackathon · Public",
+    status: "Hackathon · Code",
     badgeType: "hackathon",
     featured: false,
     domain: "github.com/.../sentinel_os",
     liveUrl: null,
     githubUrl: "https://github.com/jubayir-hub-69/sentinel_os",
-    year: "Sep 2026",
     chain: "Binance Agent OS · Track A",
-    stack: ["Python", "MCP Server", "Gemini Flash", "Binance Testnet", "HITL"],
+    stack: ["Python", "MCP Server", "Gemini Flash", "Binance Testnet", "CLI"],
     summary:
-      "Built for the Binance Agent OS Mini Hackathon (Track A). Pairs a local Model Context Protocol (MCP) server with fail-closed Testnet pinning, notional caps, dry-run previews, and strict human confirmation.",
-    outcome: "Production hosts are unreachable by design; irreversible orders require exact human 'Y' confirmation.",
+      "Built for the Binance Agent OS Mini Hackathon (Track A). Runs a local Python MCP server pinned strictly to Binance Testnet, previews trade plans first, and waits for you to type 'Y' before placing any order.",
+    outcome: "Blocks live mainnet endpoints in code and enforces notional size limits on test trades.",
     media: {
       type: "ui-sentinel"
     },
     caseStudy: {
-      role: "AI Agent & Python Developer",
+      role: "Python Developer",
       problem:
-        "Unconstrained trading agents connected to exchange APIs can misinterpret prompts and execute irreversible leveraged trades.",
+        "Letting an LLM place exchange trades directly from natural language is risky without strict size caps and a human review step.",
       solution:
-        "Built a CLI MCP host (agent.py) and local MCP server (mcp_server.py) enforcing fail-closed Testnet routing, $1,000 / 10% notional ceilings, and mandatory human-in-the-loop approval before execution.",
+        "Built a Python CLI agent and local Model Context Protocol (MCP) server locked to Binance Testnet with dry-run previews, position caps, and manual confirmation.",
       highlights: [
-        "Implements both official Track A workflows: Data & Analysis and Gated Trading Workflows.",
-        "Live Testnet market reports + Gemini Flash analysis + Spot/Futures uPnL inspection.",
-        "Dry-run preview pipeline before any MARKET + Stop-Loss / Take-Profit placement."
+        "Covers Track A Data & Analysis (live Testnet tickers + Gemini summary) and gated trade execution.",
+        "Hard-pins Testnet URLs and caps order size at $1,000 or 10% notional.",
+        "Shows a full dry-run order summary and requires exact 'Y' input before submitting."
       ]
     }
   },
   {
     id: "chronos-nexus",
     title: "CHRONOS-NEXUS",
-    tagline: "Autonomous multi-agent crypto trading bot with on-chain attestation",
-    category: "hackathon",
+    tagline: "Automated Qwen LLM paper-trading bot with Arbitrum Sepolia logs",
+    kind: "hackathon",
     categories: ["hackathon", "ai", "web3"],
-    status: "Hackathon · Public",
+    status: "Hackathon · Code",
     badgeType: "hackathon",
     featured: false,
     domain: "github.com/.../Chronos-Nexus",
     liveUrl: null,
     githubUrl: "https://github.com/jubayir-hub-69/Chronos-Nexus",
-    year: "Oct 2026",
-    chain: "Arbitrum Sepolia · Bitget",
+    chain: "Arbitrum Sepolia · Bitget Paper",
     stack: ["Python", "Qwen LLM", "Bitget Paper API", "Arbitrum Sepolia", "Telegram Bot"],
     summary:
-      "24/7 cloud-ready multi-agent crypto trading system powered by Qwen LLM (QwenCortex), executing USDT-M paper trades on Bitget with Arbitrum Sepolia on-chain attestations and a Telegram desk interface.",
-    outcome: "Hourly autonomous analysis loop with built-in risk rails, compliance checks, and Telegram control.",
+      "Python crypto paper-trading bot that uses Qwen LLM to review market data on an hourly loop, places simulated USDT-M paper orders on Bitget, logs attestations on Arbitrum Sepolia, and sends updates to Telegram.",
+    outcome: "Combines LLM market notes, volatility/risk checks, Telegram alerts, and testnet attestation hashes.",
     media: {
       type: "ui-chronos",
       logo: "assets/images/project-chronos-nexus.webp"
     },
     caseStudy: {
-      role: "AI & Web3 Automation Builder",
+      role: "Python & Web3 Developer",
       problem:
-        "Autonomous trading bots typically run as black boxes with no verifiable audit trail of their reasoning or risk checks.",
+        "Most experimental LLM trading scripts have no risk guardrails and leave no verifiable log of why a trade decision was made.",
       solution:
-        "Combined a Qwen LLM thesis-evaluation cortex, Bitget USDT-M paper execution, volatility & compliance guards, a Telegram command desk, and Arbitrum Sepolia on-chain decision attestations.",
+        "Built a modular Python bot pairing Qwen LLM analysis with Bitget paper-trading execution, safety checks, Telegram status commands, and Arbitrum Sepolia attestation transactions.",
       highlights: [
-        "Hourly automated loop with market thesis evaluation, risk notes, and strict safety rails.",
-        "On-chain attestation records on Arbitrum Sepolia for verifiable execution history.",
-        "Lightweight HTTP keep-alive server + Telegram desk notifications for 24/7 cloud operation."
+        "Runs an hourly evaluation loop with volatility filters and risk checks before paper order placement.",
+        "Writes decision hashes to Arbitrum Sepolia for a public timestamped trail.",
+        "Includes a Telegram bot interface for checking bot status and trade alerts."
       ]
     }
   }

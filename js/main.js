@@ -1,14 +1,15 @@
 /* ==========================================================================
-   Main Interactive Controller — Jubayir Haider (@JUBAYIR69)
-   Modular, accessible, zero-dependency vanilla JavaScript
+   Main Interactive Controller v2 — Jubayir Haider (@JUBAYIR69)
+   Welcome Intro FLIP Morph, Auto-Synced Metrics, Symmetric 3-Tier Work,
+   Word Reveal, Magnetic CTA, Keyboard Command Palette & Inert Modals
    ========================================================================== */
 
 (function () {
   "use strict";
 
-  /* Optional: paste your Web3Forms / Formspree endpoint to submit directly without mail client */
   var CONTACT_CONFIG = {
-    endpoint: "",
+    ajaxEndpoint: "https://formsubmit.co/ajax/jubayirhaider56@gmail.com",
+    relayEndpoint: "/api/contact",
     recipientEmail: "jubayirhaider56@gmail.com"
   };
 
@@ -19,9 +20,19 @@
   var toastTimer = null;
 
   /* ------------------------------------------------------------------------
-     Helpers: Toast, Copy to Clipboard, Escaping
+     Helpers: Toast, Clipboard, Escaping, Background Inert Lock
      ------------------------------------------------------------------------ */
   var toastEl = document.getElementById("toast");
+  var mainEl = document.getElementById("main-content");
+  var headerEl = document.getElementById("siteHeader");
+
+  function setPageInert(locked) {
+    [mainEl, headerEl].forEach(function (el) {
+      if (!el) return;
+      if (locked) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+  }
 
   function showToast(message) {
     if (!toastEl) return;
@@ -74,34 +85,203 @@
   }
 
   /* ------------------------------------------------------------------------
-     Live Dhaka Clock (UTC+6) & Dynamic Year
+     Welcome Intro Animation (~2.35s English Studio Intro + FLIP Flight to Hero)
      ------------------------------------------------------------------------ */
-  function updateDhakaClock() {
-    var el = document.getElementById("dhakaClock");
-    if (!el) return;
+  (function initWelcomeIntro() {
+    var root = document.documentElement;
+    var stage = document.getElementById("introStage");
+    var introAvatar = document.getElementById("introAvatar");
+    var heroAvatar = document.getElementById("heroAvatar");
+    var navAvatar = document.getElementById("navAvatar");
+    var skipBtn = document.getElementById("introSkipBtn");
+    var backdrop = document.getElementById("introBackdrop");
+
+    if (!stage || !root.classList.contains("intro-active")) return;
+
+    var finished = false;
+    var dockTimer = null;
+    var endTimer = null;
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function finishImmediately() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(dockTimer);
+      clearTimeout(endTimer);
+      stage.classList.add("is-Docking");
+      root.classList.remove("intro-active");
+      stage.style.display = "none";
+      document.removeEventListener("keydown", onIntroKey);
+    }
+
+    function dockAvatarToHero() {
+      if (finished) return;
+      if (reduceMotion || !introAvatar) {
+        finishImmediately();
+        return;
+      }
+
+      /* Choose Hero avatar when visible in viewport; fallback to navbar avatar on tiny viewports */
+      var target = heroAvatar;
+      if (target) {
+        var tr = target.getBoundingClientRect();
+        if (tr.width === 0 || tr.top > window.innerHeight - 36 || tr.bottom < 0) {
+          target = navAvatar || heroAvatar;
+        }
+      }
+
+      if (!target) {
+        finishImmediately();
+        return;
+      }
+
+      var from = introAvatar.getBoundingClientRect();
+      var to = target.getBoundingClientRect();
+
+      if (from.width === 0 || to.width === 0) {
+        finishImmediately();
+        return;
+      }
+
+      var dx = to.left + to.width / 2 - (from.left + from.width / 2);
+      var dy = to.top + to.height / 2 - (from.top + from.height / 2);
+      var scale = to.width / from.width;
+      var targetRadius = target === navAvatar ? "50%" : (18 / scale).toFixed(1) + "px";
+
+      stage.classList.add("is-Docking");
+      introAvatar.style.transition =
+        "transform 0.68s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.68s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease";
+      introAvatar.style.transform = "translate3d(" + dx.toFixed(2) + "px, " + dy.toFixed(2) + "px, 0) scale(" + scale.toFixed(4) + ")";
+      introAvatar.style.borderRadius = targetRadius;
+      introAvatar.style.boxShadow = "0 6px 18px rgba(0,0,0,0.2)";
+
+      endTimer = setTimeout(finishImmediately, 690);
+    }
+
+    function onIntroKey(e) {
+      if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+        finishImmediately();
+      }
+    }
+
+    if (skipBtn) skipBtn.addEventListener("click", finishImmediately);
+    if (backdrop) backdrop.addEventListener("click", dockAvatarToHero);
+    document.addEventListener("keydown", onIntroKey);
+
+    if (reduceMotion) {
+      stage.classList.add("is-entered");
+      dockTimer = setTimeout(finishImmediately, 650);
+    } else {
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          stage.classList.add("is-entered");
+        });
+      });
+      dockTimer = setTimeout(dockAvatarToHero, 1620);
+    }
+  })();
+
+  /* ------------------------------------------------------------------------
+     Platform Shortcut Badge (⌘K on macOS, Ctrl K elsewhere) & Live Clock
+     ------------------------------------------------------------------------ */
+  var cmdLabelEl = document.getElementById("cmdShortcutLabel");
+  if (cmdLabelEl && /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent || "")) {
+    cmdLabelEl.textContent = "⌘K";
+  }
+
+  function updateDhakaClocks() {
+    var nodes = document.querySelectorAll("[data-dhaka-clock]");
+    if (!nodes.length) return;
+    var text = "UTC+6";
     try {
-      var now = new Date();
-      var formatted = new Intl.DateTimeFormat("en-GB", {
+      text = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Dhaka",
         hour: "2-digit",
         minute: "2-digit",
         hour12: true
-      }).format(now);
-      el.textContent = formatted.toUpperCase();
-    } catch (e) {
-      el.textContent = "Dhaka";
-    }
+      })
+        .format(new Date())
+        .toUpperCase();
+    } catch (e) {}
+    nodes.forEach(function (n) {
+      n.textContent = text;
+    });
   }
-  updateDhakaClock();
-  setInterval(updateDhakaClock, 30000);
+  updateDhakaClocks();
+  setInterval(updateDhakaClocks, 30000);
 
   var yearEl = document.getElementById("copyYear");
-  if (yearEl) {
-    yearEl.textContent = String(new Date().getFullYear());
-  }
+  if (yearEl) yearEl.textContent = String(new Date().getFullYear());
 
   /* ------------------------------------------------------------------------
-     Theme Persistence (localStorage + View Transitions smooth switch)
+     Auto-Sync All Counts & Resume Lists from window.PORTFOLIO_PROJECTS
+     ------------------------------------------------------------------------ */
+  function syncPortfolioMetadata() {
+    var liveProjects = projects.filter(function (p) {
+      return p.kind === "live";
+    });
+    var hackProjects = projects.filter(function (p) {
+      return p.kind === "hackathon";
+    });
+
+    var counts = {
+      live: liveProjects.length,
+      hackathon: hackProjects.length,
+      all: projects.length,
+      web3: projects.filter(function (p) { return p.categories.indexOf("web3") !== -1; }).length,
+      ai: projects.filter(function (p) { return p.categories.indexOf("ai") !== -1; }).length,
+      fullstack: projects.filter(function (p) { return p.categories.indexOf("fullstack") !== -1; }).length
+    };
+
+    document.querySelectorAll("[data-count]").forEach(function (el) {
+      var k = el.getAttribute("data-count");
+      if (counts[k] !== undefined) el.textContent = String(counts[k]);
+    });
+
+    document.querySelectorAll("[data-count-pad]").forEach(function (el) {
+      var k = el.getAttribute("data-count-pad");
+      if (counts[k] !== undefined) {
+        el.textContent = counts[k] < 10 ? "0" + counts[k] : String(counts[k]);
+      }
+    });
+
+    document.querySelectorAll("[data-filter-count]").forEach(function (el) {
+      var k = el.getAttribute("data-filter-count");
+      if (counts[k] !== undefined) el.textContent = String(counts[k]);
+    });
+
+    var resumeLive = document.getElementById("resumeLiveList");
+    if (resumeLive) {
+      resumeLive.innerHTML = liveProjects
+        .map(function (p) {
+          return (
+            "<li><strong>" +
+            esc(p.title) +
+            (p.domain ? " (" + esc(p.domain) + ")" : "") +
+            ":</strong> " +
+            esc(p.tagline) +
+            ".</li>"
+          );
+        })
+        .join("");
+    }
+
+    var resumeHack = document.getElementById("resumeHackList");
+    if (resumeHack) {
+      var hackItems = hackProjects
+        .map(function (p) {
+          return "<li><strong>" + esc(p.title) + ":</strong> " + esc(p.tagline) + ".</li>";
+        })
+        .join("");
+      hackItems +=
+        "<li><strong>Ecosystem Credentials:</strong> ARC House (Speaker · Architect Tier 1 · Arc Studio Builder) · dTelecom OG Ambassador · Shelby Early Access Developer.</li>";
+      resumeHack.innerHTML = hackItems;
+    }
+  }
+  syncPortfolioMetadata();
+
+  /* ------------------------------------------------------------------------
+     Theme Persistence (localStorage + View Transitions)
      ------------------------------------------------------------------------ */
   var themeBtn = document.getElementById("themeToggleBtn");
   var themeColorMeta = document.querySelector('meta[name="theme-color"]');
@@ -121,9 +301,7 @@
     try {
       localStorage.setItem("jh_theme", theme);
     } catch (e) {}
-    if (themeBtn) {
-      themeBtn.setAttribute("aria-pressed", String(theme === "light"));
-    }
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(theme === "light"));
   }
 
   function toggleTheme() {
@@ -145,102 +323,23 @@
   }
 
   /* ------------------------------------------------------------------------
-     Bespoke Interactive UI Previews for Projects without Static Screenshots
+     Render Project Media & Symmetric 3-Tier Projects Architecture
      ------------------------------------------------------------------------ */
   function renderMediaMarkup(project) {
     var m = project.media || {};
     if (m.type === "image") {
       return (
-        '<img src="' +
+        '<img' +
+        (m.panOnHover ? ' class="is-pan-shot"' : "") +
+        ' src="' +
         esc(m.src) +
         '" alt="' +
         esc(m.alt || project.title) +
         '" width="' +
         esc(m.width || 1200) +
         '" height="' +
-        esc(m.height || 620) +
+        esc(m.height || 640) +
         '" loading="lazy" decoding="async" />'
-      );
-    }
-
-    if (m.type === "ui-fairbatch") {
-      return (
-        '<div class="ui-preview ui-fairbatch" aria-hidden="true">' +
-          '<div class="ui-preview-head">' +
-            '<span>UNIFORM CLEARING ENGINE · FE 26.5</span>' +
-            '<span class="ui-pill" style="color:#67e8f9;border-color:rgba(34,211,238,.4)">SEPOLIA LIVE</span>' +
-          '</div>' +
-          '<div class="ui-fairbatch-center">' +
-            '<div class="ui-stat"><small>Clearing Price</small><strong style="color:#a5f3fc">1.000 p*</strong></div>' +
-            '<div class="ui-stat"><small>Sandwich MEV</small><strong style="color:#34d399">$0.00</strong></div>' +
-            '<div class="ui-stat"><small>Order Modes</small><strong>CoW + FM-AMM</strong></div>' +
-          '</div>' +
-          '<div class="ui-bar-chart">' +
-            '<span style="height:42%"></span><span style="height:68%"></span><span style="height:92%"></span>' +
-            '<span style="height:76%"></span><span style="height:100%"></span><span style="height:84%"></span><span style="height:60%"></span>' +
-          '</div>' +
-          '<div class="ui-fairbatch-flow">' +
-            '<span>Direct · Commit-Reveal · EIP-712</span>' +
-            '<strong>Zero-Effect Pricing Verified</strong>' +
-          '</div>' +
-        '</div>'
-      );
-    }
-
-    if (m.type === "ui-workvault") {
-      return (
-        '<div class="ui-preview ui-workvault" aria-hidden="true">' +
-          '<div class="ui-preview-head">' +
-            '<span>LOCAL-FIRST LEDGER · INDEXEDDB</span>' +
-            '<span class="ui-pill" style="color:#6ee7b7">USD / BDT</span>' +
-          '</div>' +
-          '<div class="ui-grid-cards">' +
-            '<div class="ui-stat"><small>Net Profit</small><strong style="color:#34d399">$1,268.00</strong></div>' +
-            '<div class="ui-stat"><small>Pending Pipeline</small><strong style="color:#fbbf24">$965.00</strong></div>' +
-          '</div>' +
-          '<div class="ui-bar-chart">' +
-            '<span style="height:36%"></span><span style="height:64%"></span><span style="height:54%"></span>' +
-            '<span style="height:88%"></span><span style="height:100%"></span><span style="height:74%"></span>' +
-          '</div>' +
-        '</div>'
-      );
-    }
-
-    if (m.type === "ui-kratonos") {
-      return (
-        '<div class="ui-preview ui-kratonos" aria-hidden="true">' +
-          '<div class="ui-preview-head">' +
-            '<span>AUTONOMOUS POLICY VAULT</span>' +
-            '<span class="ui-pill" style="color:#6ee7b7">NEAR v88</span>' +
-          '</div>' +
-          '<div class="ui-grid-cards">' +
-            '<div class="ui-stat"><small>Attestation</small><strong style="color:#a5b4fc">Hardware TEE</strong></div>' +
-            '<div class="ui-stat"><small>Execution</small><strong style="color:#34d399">Policy Gated</strong></div>' +
-          '</div>' +
-          '<div class="ui-fairbatch-flow" style="background:rgba(99,102,241,.14);border-color:rgba(129,140,248,.38);color:#c7d2fe">' +
-            '<span>Multi-Agent Treasury Quorum</span>' +
-            '<strong>Self-Custodial</strong>' +
-          '</div>' +
-        '</div>'
-      );
-    }
-
-    if (m.type === "ui-nixswap") {
-      return (
-        '<div class="ui-preview ui-nixswap" aria-hidden="true">' +
-          '<div class="ui-preview-head">' +
-            '<span>OMNICHAIN DEX · COFHE</span>' +
-            '<span class="ui-pill" style="color:#d8b4fe">LZ V2</span>' +
-          '</div>' +
-          '<div class="ui-grid-cards">' +
-            '<div class="ui-stat"><small>Intent Privacy</small><strong style="color:#c4b5fd">Encrypted</strong></div>' +
-            '<div class="ui-stat"><small>Routes</small><strong style="color:#67e8f9">ARB · BASE · ETH</strong></div>' +
-          '</div>' +
-          '<div class="ui-fairbatch-flow" style="background:rgba(168,85,247,.14);border-color:rgba(192,132,252,.35);color:#e9d5ff">' +
-            '<span>Swap · Bridge · Launchpad</span>' +
-            '<strong>500 NIX Faucet</strong>' +
-          '</div>' +
-        '</div>'
       );
     }
 
@@ -252,7 +351,7 @@
             '<span>MANDATE JURY · KILL SWITCH</span>' +
             '<span class="ui-pill" style="color:#c4b5fd">33/33 PASS</span>' +
           '</div>' +
-          '<div class="ui-fairbatch-flow" style="background:rgba(139,92,246,.14);border-color:rgba(167,139,250,.38);color:#e9d5ff">' +
+          '<div class="ui-status-bar" style="background:rgba(139,92,246,.14);border-color:rgba(167,139,250,.38);color:#e9d5ff">' +
             '<span>GenLayer Studio Next</span>' +
             '<strong>Risk &amp; Revoke</strong>' +
           '</div>' +
@@ -268,7 +367,7 @@
             '<span>LOCAL MCP GUARD · TRACK A</span>' +
             '<span class="ui-pill" style="color:#6ee7b7">FAIL-CLOSED</span>' +
           '</div>' +
-          '<div class="ui-fairbatch-flow">' +
+          '<div class="ui-status-bar">' +
             '<span>Binance Testnet Pinning</span>' +
             '<strong>HITL Confirm: Y</strong>' +
           '</div>' +
@@ -284,7 +383,7 @@
             '<span class="ui-pill" style="color:#fcd34d">24/7 LOOP</span>' +
           '</div>' +
           '<div class="ui-chronos-body">' +
-            '<img class="ui-chronos-logo" src="' + esc(m.logo) + '" alt="" width="74" height="74" loading="lazy" decoding="async" />' +
+            '<img class="ui-chronos-logo" src="' + esc(m.logo) + '" alt="" width="72" height="72" loading="lazy" decoding="async" />' +
             '<div class="ui-chronos-stats">' +
               '<div><span>Cortex</span><b>Qwen LLM</b></div>' +
               '<div><span>Desk</span><b>Bitget + TG</b></div>' +
@@ -298,13 +397,7 @@
     return "";
   }
 
-  /* ------------------------------------------------------------------------
-     Render Projects (Featured Slot + Filterable Grid)
-     ------------------------------------------------------------------------ */
-  var featuredSlot = document.getElementById("featuredProjectSlot");
-  var projectsGrid = document.getElementById("projectsGrid");
-
-  function buildProjectCard(project, isFeaturedLayout) {
+  function buildProjectCard(project, showOutcome) {
     var badgeClass =
       project.badgeType === "featured"
         ? "status-badge is-featured"
@@ -313,7 +406,7 @@
         : "status-badge";
 
     var stackHtml = project.stack
-      .slice(0, isFeaturedLayout ? 6 : 4)
+      .slice(0, showOutcome ? 6 : 4)
       .map(function (s) {
         return '<span class="stack-tag">' + esc(s) + "</span>";
       })
@@ -337,27 +430,22 @@
       '">Case study</button>';
 
     return (
-      '<article class="project-card spotlight-card' +
-      (isFeaturedLayout ? " is-featured-card" : "") +
-      '" id="project-' +
+      '<article class="project-card spotlight-card" id="project-' +
       esc(project.id) +
       '">' +
         '<div class="browser-frame">' +
           '<div class="browser-chrome" aria-hidden="true">' +
             '<span class="browser-dots"><i></i><i></i><i></i></span>' +
             '<span class="browser-url">' + esc(project.domain) + "</span>" +
+            '<span class="' + badgeClass + '">' + esc(project.status) + "</span>" +
           "</div>" +
-          '<span class="' + badgeClass + '">' + esc(project.status) + "</span>" +
           '<div class="browser-viewport">' + renderMediaMarkup(project) + "</div>" +
         "</div>" +
         '<div class="project-body">' +
-          '<div class="project-meta-row">' +
-            "<span>" + esc(project.chain) + "</span>" +
-            "<span>" + esc(project.year) + "</span>" +
-          "</div>" +
+          '<div class="project-chain">' + esc(project.chain) + "</div>" +
           '<h3 class="project-title">' + esc(project.title) + "</h3>" +
           '<p class="project-desc">' + esc(project.summary) + "</p>" +
-          (isFeaturedLayout && project.outcome
+          (showOutcome && project.outcome
             ? '<p class="project-outcome">' + esc(project.outcome) + "</p>"
             : "") +
           '<div class="stack-row">' + stackHtml + "</div>" +
@@ -367,49 +455,68 @@
     );
   }
 
+  var workMount = document.getElementById("workMount");
+
+  function renderTierBlock(label, gridClass, items, showOutcome) {
+    if (!items.length) return "";
+    return (
+      '<div class="work-tier">' +
+        '<div class="tier-head">' +
+          '<span class="tier-label">' + esc(label) + "</span>" +
+          '<span class="tier-line" aria-hidden="true"></span>' +
+        "</div>" +
+        '<div class="' + gridClass + '">' +
+          items
+            .map(function (p) {
+              return buildProjectCard(p, showOutcome);
+            })
+            .join("") +
+        "</div>" +
+      "</div>"
+    );
+  }
+
   function renderProjects(filterKey) {
-    if (!featuredSlot || !projectsGrid) return;
+    if (!workMount) return;
     activeFilter = filterKey || "all";
 
-    var matching = projects.filter(function (p) {
-      if (activeFilter === "all") return true;
-      return Array.isArray(p.categories) && p.categories.indexOf(activeFilter) !== -1;
-    });
-
-    if (activeFilter === "all" && matching.length > 0) {
-      var featured = matching.find(function (p) {
-        return p.featured;
-      }) || matching[0];
-      var rest = matching.filter(function (p) {
-        return p.id !== featured.id;
+    if (activeFilter === "all") {
+      var featuredList = projects.filter(function (p) {
+        return p.kind === "live" && p.featured;
       });
-      featuredSlot.style.display = "";
-      featuredSlot.innerHTML = buildProjectCard(featured, true);
-      projectsGrid.innerHTML = rest
-        .map(function (p) {
-          return buildProjectCard(p, false);
-        })
-        .join("");
+      var liveRest = projects.filter(function (p) {
+        return p.kind === "live" && !p.featured;
+      });
+      var hackList = projects.filter(function (p) {
+        return p.kind === "hackathon";
+      });
+
+      workMount.innerHTML =
+        renderTierBlock("Featured Projects", "featured-pair-grid", featuredList, true) +
+        renderTierBlock("More Live Apps", "projects-grid", liveRest, false) +
+        renderTierBlock("Hackathon Repositories", "projects-grid", hackList, false);
     } else {
-      featuredSlot.style.display = "none";
-      featuredSlot.innerHTML = "";
-      projectsGrid.innerHTML = matching
-        .map(function (p) {
-          return buildProjectCard(p, false);
-        })
-        .join("");
+      var matching = projects.filter(function (p) {
+        return Array.isArray(p.categories) && p.categories.indexOf(activeFilter) !== -1;
+      });
+      workMount.innerHTML =
+        '<div class="projects-grid">' +
+        matching
+          .map(function (p) {
+            return buildProjectCard(p, false);
+          })
+          .join("") +
+        "</div>";
     }
 
     bindSpotlightCards();
     observeOffscreenAnimations();
   }
 
-  /* Filter tabs wiring */
   var filterTabs = document.querySelectorAll("#projectFilters .filter-tab");
   function activateFilter(key) {
     filterTabs.forEach(function (tab) {
-      var pressed = tab.getAttribute("data-filter") === key;
-      tab.setAttribute("aria-pressed", String(pressed));
+      tab.setAttribute("aria-pressed", String(tab.getAttribute("data-filter") === key));
     });
     renderProjects(key);
   }
@@ -429,7 +536,27 @@
   renderProjects("all");
 
   /* ------------------------------------------------------------------------
-     Accessible Modal System (Focus Trap + Escape + Backdrop Click)
+     Editorial Word-by-Word Heading Reveal Preparation
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll("[data-word-reveal]").forEach(function (heading) {
+    var text = heading.textContent.trim();
+    if (!text) return;
+    var words = text.split(/\s+/);
+    heading.innerHTML = words
+      .map(function (w, idx) {
+        return (
+          '<span class="word-mask"><span class="word-inner" style="--wd:' +
+          idx * 38 +
+          'ms">' +
+          esc(w) +
+          "</span></span>"
+        );
+      })
+      .join(" ");
+  });
+
+  /* ------------------------------------------------------------------------
+     Accessible Modal System (Focus Trap + Escape + Inert Background)
      ------------------------------------------------------------------------ */
   function getFocusable(container) {
     return Array.prototype.slice.call(
@@ -448,6 +575,7 @@
     activeModal = modalEl;
     modalEl.classList.add("open");
     modalEl.setAttribute("aria-hidden", "false");
+    setPageInert(true);
     document.body.style.overflow = "hidden";
 
     var focusables = getFocusable(modalEl);
@@ -465,6 +593,7 @@
     target.setAttribute("aria-hidden", "true");
     if (target === activeModal) {
       activeModal = null;
+      setPageInert(false);
       document.body.style.overflow = "";
     }
     if (!skipFocusRestore && lastFocused && typeof lastFocused.focus === "function") {
@@ -497,7 +626,7 @@
     if (!project || !caseModal) return;
 
     var cs = project.caseStudy || {};
-    caseKicker.textContent = project.chain + "  ·  " + project.year + "  ·  " + (cs.role || "Builder");
+    caseKicker.textContent = project.chain + "  ·  " + (cs.role || "Builder");
     caseTitle.textContent = project.title + " — " + project.tagline;
 
     var stackMarkup = project.stack
@@ -562,7 +691,6 @@
   var lightboxImg = document.getElementById("lightboxImg");
   var lightboxCaption = document.getElementById("lightboxCaption");
 
-  /* Global event delegation for dynamic cards, lightbox, and copy buttons */
   document.addEventListener("click", function (e) {
     var caseTrigger = e.target.closest("[data-open-case]");
     if (caseTrigger) {
@@ -593,7 +721,7 @@
   });
 
   /* ------------------------------------------------------------------------
-     Mobile Drawer with Focus Trap & ARIA state
+     Mobile Drawer with Focus Trap, ARIA & Inert Lock
      ------------------------------------------------------------------------ */
   var openMenuBtn = document.getElementById("openMenuBtn");
   var closeMenuBtn = document.getElementById("closeMenuBtn");
@@ -608,6 +736,7 @@
     menuOverlay.classList.add("open");
     menuOverlay.setAttribute("aria-hidden", "false");
     openMenuBtn.setAttribute("aria-expanded", "true");
+    setPageInert(true);
     document.body.style.overflow = "hidden";
     setTimeout(function () {
       closeMenuBtn.focus();
@@ -621,7 +750,10 @@
     menuOverlay.classList.remove("open");
     menuOverlay.setAttribute("aria-hidden", "true");
     openMenuBtn.setAttribute("aria-expanded", "false");
-    if (!activeModal) document.body.style.overflow = "";
+    if (!activeModal) {
+      setPageInert(false);
+      document.body.style.overflow = "";
+    }
     if (openMenuBtn) openMenuBtn.focus();
   }
 
@@ -635,12 +767,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     Command Palette (Ctrl+K / Cmd+K)
+     Command Palette (Ctrl+K / ⌘K + Arrow Up / Down / Enter Keyboard Nav)
      ------------------------------------------------------------------------ */
   var cmdModal = document.getElementById("cmdModal");
   var cmdInput = document.getElementById("cmdInput");
   var cmdList = document.getElementById("cmdList");
   var openCmdBtn = document.getElementById("openCmdBtn");
+  var cmdSelectedIdx = 0;
+  var cmdFiltered = [];
 
   var baseCommands = [
     { label: "Jump to About & Stack", hint: "#about", run: function () { location.hash = "#about"; } },
@@ -667,19 +801,30 @@
 
   var allCommands = baseCommands.concat(projectCommands);
 
+  function highlightCmdOption() {
+    if (!cmdList) return;
+    var items = cmdList.querySelectorAll(".cmd-item");
+    items.forEach(function (btn, idx) {
+      var active = idx === cmdSelectedIdx;
+      btn.classList.toggle("is-selected", active);
+      if (active) btn.scrollIntoView({ block: "nearest" });
+    });
+  }
+
   function renderCommands(query) {
     if (!cmdList) return;
     var q = (query || "").trim().toLowerCase();
-    var filtered = allCommands.filter(function (c) {
+    cmdFiltered = allCommands.filter(function (c) {
       return !q || c.label.toLowerCase().indexOf(q) !== -1 || c.hint.toLowerCase().indexOf(q) !== -1;
     });
+    cmdSelectedIdx = 0;
 
     cmdList.innerHTML = "";
-    filtered.forEach(function (cmd) {
+    cmdFiltered.forEach(function (cmd, idx) {
       var li = document.createElement("li");
       var btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "cmd-item";
+      btn.className = "cmd-item" + (idx === 0 ? " is-selected" : "");
       btn.innerHTML = esc(cmd.label) + "<span>" + esc(cmd.hint) + "</span>";
       btn.addEventListener("click", function () {
         closeModal(cmdModal, true);
@@ -702,9 +847,27 @@
     cmdInput.addEventListener("input", function () {
       renderCommands(cmdInput.value);
     });
+    cmdInput.addEventListener("keydown", function (e) {
+      if (!cmdFiltered.length) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx + 1) % cmdFiltered.length;
+        highlightCmdOption();
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        cmdSelectedIdx = (cmdSelectedIdx - 1 + cmdFiltered.length) % cmdFiltered.length;
+        highlightCmdOption();
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        var chosen = cmdFiltered[cmdSelectedIdx];
+        if (chosen) {
+          closeModal(cmdModal, true);
+          chosen.run();
+        }
+      }
+    });
   }
 
-  /* Global Keyboard Shortcuts (Escape, Ctrl/Cmd+K, Focus Trap Tab) */
   document.addEventListener("keydown", function (e) {
     if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
@@ -747,15 +910,20 @@
   });
 
   /* ------------------------------------------------------------------------
-     Interactive Contact Brief Form (Zero-Dead-End Submission)
+     Automatic Direct-to-Gmail Contact Form (+ Optional Discord/Telegram Relay)
      ------------------------------------------------------------------------ */
   var contactForm = document.getElementById("contactForm");
   var formStatus = document.getElementById("formStatus");
   var formSubmitBtn = document.getElementById("formSubmitBtn");
+  var formSubmitLabel = document.getElementById("formSubmitLabel");
+  var lastSentAt = 0;
 
   if (contactForm) {
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
+      var honey = document.getElementById("cfHoney");
+      if (honey && honey.value) return;
+
       var name = document.getElementById("cfName").value.trim();
       var email = document.getElementById("cfEmail").value.trim();
       var type = document.getElementById("cfType").value;
@@ -763,10 +931,22 @@
       var message = document.getElementById("cfMessage").value.trim();
 
       if (!name || !email || !message) {
-        showToast("Please fill in your name, email, and brief.");
+        showToast("Please enter your name, email, and project brief.");
         if (!name) document.getElementById("cfName").focus();
         else if (!email) document.getElementById("cfEmail").focus();
         else document.getElementById("cfMessage").focus();
+        return;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showToast("Please enter a valid email address.");
+        document.getElementById("cfEmail").focus();
+        return;
+      }
+
+      var now = Date.now();
+      if (now - lastSentAt < 15000) {
+        showToast("Message already sent — please wait a moment.");
         return;
       }
 
@@ -778,39 +958,77 @@
         "Timeline: " + timeline + "\n\n" +
         "Brief:\n" + message;
 
-      if (CONTACT_CONFIG.endpoint) {
-        formSubmitBtn.disabled = true;
-        formStatus.textContent = "Sending brief...";
-        fetch(CONTACT_CONFIG.endpoint, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ name: name, email: email, type: type, timeline: timeline, message: message })
+      formSubmitBtn.disabled = true;
+      if (formSubmitLabel) formSubmitLabel.textContent = "Sending...";
+      formStatus.textContent = "Sending directly to Jubayir's inbox...";
+
+      /* Optional server-side Discord / Telegram relay if Vercel env vars are set */
+      fetch(CONTACT_CONFIG.relayEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name, email: email, type: type, timeline: timeline, message: message })
+      }).catch(function () {});
+
+      /* Direct automatic Gmail delivery via FormSubmit AJAX */
+      fetch(CONTACT_CONFIG.ajaxEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          name: name,
+          email: email,
+          _replyto: email,
+          _subject: "[" + type + "] Portfolio Brief from " + name,
+          project_type: type,
+          timeline: timeline,
+          message: message,
+          _template: "table",
+          _captcha: "false"
         })
-          .then(function (res) {
-            if (!res.ok) throw new Error("Request failed");
-            contactForm.reset();
-            formStatus.textContent = "Brief sent successfully — I will reply within 24 hours.";
-            showToast("Project brief sent!");
-          })
-          .catch(function () {
-            copyText(formattedBrief, "Network issue — brief copied! Paste it into email.");
-            formStatus.textContent = "Copied brief to clipboard as backup.";
-          })
-          .finally(function () {
-            formSubmitBtn.disabled = false;
+      })
+        .then(function (res) {
+          return res.json().then(function (data) {
+            return { ok: res.ok, data: data || {} };
           });
-      } else {
-        copyText(formattedBrief, "Brief copied! Opening your email composer...");
-        var subject = encodeURIComponent("[" + type + "] Project Inquiry from " + name);
-        var body = encodeURIComponent(formattedBrief);
-        formStatus.textContent = "Brief copied to clipboard & email composer triggered.";
-        window.location.href = "mailto:" + CONTACT_CONFIG.recipientEmail + "?subject=" + subject + "&body=" + body;
-      }
+        })
+        .then(function (result) {
+          var isSuccess = result.ok && (result.data.success === "true" || result.data.success === true);
+          var needsActivation =
+            result.data &&
+            typeof result.data.message === "string" &&
+            result.data.message.toLowerCase().indexOf("activation") !== -1;
+
+          if (isSuccess) {
+            lastSentAt = Date.now();
+            contactForm.reset();
+            formStatus.style.color = "var(--avail-text)";
+            formStatus.textContent = "Message sent! I will reply to your email within 24 hours.";
+            showToast("Message sent to Jubayir's Gmail!");
+          } else if (needsActivation) {
+            lastSentAt = Date.now();
+            contactForm.reset();
+            formStatus.style.color = "var(--accent-2-bright)";
+            formStatus.textContent = "One-time activation email sent to inbox — confirm once to activate.";
+            showToast("Activation email sent to jubayirhaider56@gmail.com");
+          } else {
+            throw new Error("Submission failed");
+          }
+        })
+        .catch(function () {
+          copyText(formattedBrief, "Network blocked — message copied! Opening email app as backup.");
+          formStatus.textContent = "Message copied to clipboard as backup.";
+          var subject = encodeURIComponent("[" + type + "] Project Inquiry from " + name);
+          var body = encodeURIComponent(formattedBrief);
+          window.location.href = "mailto:" + CONTACT_CONFIG.recipientEmail + "?subject=" + subject + "&body=" + body;
+        })
+        .finally(function () {
+          formSubmitBtn.disabled = false;
+          if (formSubmitLabel) formSubmitLabel.textContent = "Send brief";
+        });
     });
   }
 
   /* ------------------------------------------------------------------------
-     Scroll Progress, Accurate Scroll-Spy, Reveal & Off-Screen Animation Pause
+     Scroll Progress, Accurate Scroll-Spy (+ Resize Sync), Reveal & Off-Screen Pause
      ------------------------------------------------------------------------ */
   var topNav = document.getElementById("topNav");
   var scrollBar = document.getElementById("scrollProgress");
@@ -823,19 +1041,15 @@
     var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
     var progress = Math.min(1, Math.max(0, scrollY / docHeight));
 
-    if (scrollBar) {
-      scrollBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
-    }
-    if (topNav) {
-      topNav.classList.toggle("scrolled", scrollY > 18);
-    }
-    if (backTopBtn) {
-      backTopBtn.classList.toggle("visible", scrollY > 560);
-    }
+    if (scrollBar) scrollBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+    if (topNav) topNav.classList.toggle("scrolled", scrollY > 18);
+    if (backTopBtn) backTopBtn.classList.toggle("visible", scrollY > 560);
 
     var current = "";
     var offsetLine = 210;
-    if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
+    if (scrollY < 140) {
+      current = "";
+    } else if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
       current = "contact";
     } else {
       spyIds.forEach(function (id) {
@@ -857,18 +1071,17 @@
   }
 
   var scrollTicking = false;
-  window.addEventListener(
-    "scroll",
-    function () {
-      if (scrollTicking) return;
-      scrollTicking = true;
-      requestAnimationFrame(function () {
-        updateScrollUI();
-        scrollTicking = false;
-      });
-    },
-    { passive: true }
-  );
+  function queueScrollUI() {
+    if (scrollTicking) return;
+    scrollTicking = true;
+    requestAnimationFrame(function () {
+      updateScrollUI();
+      scrollTicking = false;
+    });
+  }
+
+  window.addEventListener("scroll", queueScrollUI, { passive: true });
+  window.addEventListener("resize", queueScrollUI, { passive: true });
   updateScrollUI();
 
   if (backTopBtn) {
@@ -900,7 +1113,7 @@
     });
   }
 
-  /* Pause off-screen CSS preview animations for battery & high FPS */
+  /* Pause off-screen CSS preview animations */
   var animObserver = null;
   function observeOffscreenAnimations() {
     if (!("IntersectionObserver" in window)) return;
@@ -913,21 +1126,18 @@
       },
       { rootMargin: "80px 0px" }
     );
-    document.querySelectorAll(".ui-leash, .ui-sentinel").forEach(function (el) {
+    document.querySelectorAll(".ui-leash, .ui-sentinel, .marquee-rail").forEach(function (el) {
       animObserver.observe(el);
     });
   }
   observeOffscreenAnimations();
 
-  /* Pause background perspective grid when browser tab is hidden */
   var ambientBg = document.getElementById("ambientBg");
   document.addEventListener("visibilitychange", function () {
-    if (ambientBg) {
-      ambientBg.classList.toggle("anim-paused", document.hidden);
-    }
+    if (ambientBg) ambientBg.classList.toggle("anim-paused", document.hidden);
   });
 
-  /* Subtle desktop pointer spotlight on cards */
+  /* Subtle desktop pointer spotlight & magnetic primary CTA */
   function bindSpotlightCards() {
     var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!canHover) return;
@@ -942,4 +1152,23 @@
     });
   }
   bindSpotlightCards();
+
+  (function bindMagneticButtons() {
+    var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!canHover || reduce) return;
+    document.querySelectorAll("[data-magnetic]").forEach(function (btn) {
+      btn.addEventListener("pointermove", function (e) {
+        var r = btn.getBoundingClientRect();
+        var x = (e.clientX - (r.left + r.width / 2)) * 0.16;
+        var y = (e.clientY - (r.top + r.height / 2)) * 0.22;
+        btn.style.setProperty("--mag-x", x.toFixed(1) + "px");
+        btn.style.setProperty("--mag-y", y.toFixed(1) + "px");
+      });
+      btn.addEventListener("pointerleave", function () {
+        btn.style.setProperty("--mag-x", "0px");
+        btn.style.setProperty("--mag-y", "0px");
+      });
+    });
+  })();
 })();
