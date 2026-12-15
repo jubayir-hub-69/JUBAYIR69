@@ -2,7 +2,7 @@
 
 Personal developer portfolio of **Jubayir Haider**, a Web3 and full-stack developer based in Dhaka, Bangladesh.
 
-**Live Site:** [https://jubayir-69.vercel.app/](https://jubayir-69.vercel.app/)
+**Live Site:** [https://jubayir69.xyz/](https://jubayir69.xyz/)
 
 ## Highlights
 
