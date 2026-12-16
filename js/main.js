@@ -1520,19 +1520,83 @@
     };
 
     var stars = [];
-    for (var i = 0; i < 64; i++) {
+    for (var i = 0; i < 72; i++) {
       stars.push({
         x: Math.random(),
         y: Math.random(),
-        r: 0.4 + Math.random() * 0.9,
+        r: 0.4 + Math.random() * 1.05,
         ph: Math.random() * TAU
       });
     }
 
+    /* Pure 3D Geodesic Constellation Nodes + Edges + Traveling Light Pulses (Zero text) */
+    var sphereNodes = [];
+    var nodeCount = 46;
+    var goldenAngle = Math.PI * (3 - Math.sqrt(5));
+    for (var n = 0; n < nodeCount; n++) {
+      var ny = 1 - (n / (nodeCount - 1)) * 2;
+      var nr = Math.sqrt(Math.max(0, 1 - ny * ny));
+      var nth = n * goldenAngle;
+      var radScale = 1.62 + (n % 3) * 0.06;
+      sphereNodes.push({
+        x: Math.cos(nth) * nr * radScale,
+        y: ny * radScale,
+        z: Math.sin(nth) * nr * radScale
+      });
+    }
+    var sphereEdges = [];
+    var maxDistSq = 1.12;
+    for (var a = 0; a < nodeCount; a++) {
+      for (var b = a + 1; b < nodeCount; b++) {
+        var dx = sphereNodes[a].x - sphereNodes[b].x;
+        var dy = sphereNodes[a].y - sphereNodes[b].y;
+        var dz = sphereNodes[a].z - sphereNodes[b].z;
+        if (dx * dx + dy * dy + dz * dz < maxDistSq) {
+          sphereEdges.push([a, b]);
+        }
+      }
+    }
+    var energyPulses = [];
+    for (var ep = 0; ep < 9; ep++) {
+      energyPulses.push({
+        edgeIdx: Math.floor(Math.random() * Math.max(1, sphereEdges.length)),
+        p: Math.random(),
+        speed: 0.35 + Math.random() * 0.45
+      });
+    }
+
+    /* 3 Tilted 3D Gyroscope Rings with Glowing Plasma Orbs & Spinning 3D Crystal Shards */
     var rings = [
-      { r: 1.0, tilt: 1.18, roll: -0.26, sp: 0.44, badges: [["ETH", "#a5b4fc"], ["ARC", "#818cf8"]] },
-      { r: 1.42, tilt: 1.1, roll: 0.32, sp: -0.3, badges: [["SOL", "#14f195"], ["NEAR", "#e2e8f0"]] },
-      { r: 1.84, tilt: 1.28, roll: -0.07, sp: 0.2, badges: [["APT", "#5eead4"], ["GEN", "#f0abfc"]] }
+      {
+        r: 1.02,
+        tilt: 1.18,
+        roll: -0.32,
+        sp: 0.52,
+        satellites: [
+          { kind: "orb", color: "#a78bfa", core: "#f5f3ff", size: 5.5, offset: 0 },
+          { kind: "crystal", color: "#67e8f9", core: "#ecfeff", size: 8.5, offset: Math.PI }
+        ]
+      },
+      {
+        r: 1.42,
+        tilt: 1.08,
+        roll: 0.38,
+        sp: -0.36,
+        satellites: [
+          { kind: "crystal", color: "#34d399", core: "#ecfdf5", size: 8.5, offset: 0.4 },
+          { kind: "orb", color: "#22d3ee", core: "#ecfeff", size: 5.2, offset: 0.4 + Math.PI }
+        ]
+      },
+      {
+        r: 1.82,
+        tilt: 1.28,
+        roll: -0.1,
+        sp: 0.24,
+        satellites: [
+          { kind: "orb", color: "#c084fc", core: "#faf5ff", size: 5.8, offset: 1.2 },
+          { kind: "crystal", color: "#818cf8", core: "#eef2ff", size: 8.2, offset: 1.2 + Math.PI }
+        ]
+      }
     ];
 
     function mixRgb(c1, c2, k) {
@@ -1543,6 +1607,52 @@
         "," +
         Math.round(c1[2] + (c2[2] - c1[2]) * k)
       );
+    }
+
+    function drawCrystal3D(targetCtx, x, y, size, spin, color, coreColor) {
+      var h = size * 1.15;
+      var w = size * (0.58 + 0.3 * Math.abs(Math.cos(spin)));
+      var innerW = w * 0.46;
+
+      targetCtx.save();
+      targetCtx.translate(x, y);
+      targetCtx.rotate(Math.sin(spin * 0.7) * 0.28);
+
+      /* Outer luminous diamond silhouette */
+      targetCtx.shadowColor = color;
+      targetCtx.shadowBlur = 16;
+      targetCtx.beginPath();
+      targetCtx.moveTo(0, -h);
+      targetCtx.lineTo(w, 0);
+      targetCtx.lineTo(0, h);
+      targetCtx.lineTo(-w, 0);
+      targetCtx.closePath();
+      targetCtx.fillStyle = "rgba(8, 12, 28, 0.72)";
+      targetCtx.fill();
+      targetCtx.strokeStyle = color;
+      targetCtx.lineWidth = 1.35;
+      targetCtx.stroke();
+
+      /* Inner 3D facet edges for octahedron depth */
+      targetCtx.shadowBlur = 0;
+      targetCtx.beginPath();
+      targetCtx.moveTo(0, -h);
+      targetCtx.lineTo(innerW, 0);
+      targetCtx.lineTo(0, h);
+      targetCtx.moveTo(-w, 0);
+      targetCtx.lineTo(w, 0);
+      targetCtx.strokeStyle = coreColor;
+      targetCtx.globalAlpha *= 0.65;
+      targetCtx.lineWidth = 0.9;
+      targetCtx.stroke();
+
+      /* Bright specular center */
+      targetCtx.beginPath();
+      targetCtx.arc(0, 0, Math.max(1.5, size * 0.22), 0, TAU);
+      targetCtx.fillStyle = coreColor;
+      targetCtx.globalAlpha = 1;
+      targetCtx.fill();
+      targetCtx.restore();
     }
 
     function resizeOrbit() {
@@ -1558,10 +1668,10 @@
         var context = c.getContext("2d");
         if (context) context.setTransform(DPR, 0, 0, DPR, 0, 0);
       });
-      drawOrbitFrame(time);
+      drawOrbitFrame(time, 0);
     }
 
-    function drawOrbitFrame(t) {
+    function drawOrbitFrame(t, dt) {
       if (!hasOrbit || !ctxB || !ctxF || oW < 2 || oH < 2) return;
       ctxB.clearRect(0, 0, oW, oH);
       ctxF.clearRect(0, 0, oW, oH);
@@ -1570,22 +1680,98 @@
       var cA = isLight ? [109, 40, 217] : [167, 139, 250];
       var cB = isLight ? [8, 145, 178] : [103, 232, 249];
       var cx = oW * 0.5;
-      var cy = oH * 0.47;
-      var U = Math.min(oW * 0.215, oH * 0.295);
+      var cy = oH * 0.5;
+      var U = Math.min(oW * 0.225, oH * 0.315);
 
-      /* Subtle starfield inside orbital stage */
+      /* 1. Soft background starfield */
       stars.forEach(function (s) {
-        var alpha = (isLight ? 0.12 : 0.16) + 0.38 * Math.abs(Math.sin(t * 0.7 + s.ph));
+        var alpha = (isLight ? 0.12 : 0.18) + 0.42 * Math.abs(Math.sin(t * 0.8 + s.ph));
         ctxB.fillStyle = isLight
           ? "rgba(71, 85, 105, " + alpha.toFixed(3) + ")"
           : "rgba(226, 232, 255, " + alpha.toFixed(3) + ")";
         ctxB.beginPath();
-        ctxB.arc(s.x * oW - pointer.ox * 8, s.y * oH - pointer.oy * 6, s.r, 0, TAU);
+        ctxB.arc(s.x * oW - pointer.ox * 10, s.y * oH - pointer.oy * 7, s.r, 0, TAU);
         ctxB.fill();
       });
 
-      var g = pointer.ox * 0.38;
-      var h = pointer.oy * 0.24;
+      /* 2. Rotating 3D Geodesic Constellation Shell behind portrait */
+      var sRy = t * 0.16 + pointer.ox * 0.55;
+      var sRx = -0.24 + pointer.oy * 0.32;
+      var cosRy = Math.cos(sRy);
+      var sinRy = Math.sin(sRy);
+      var cosRx = Math.cos(sRx);
+      var sinRx = Math.sin(sRx);
+      var projectedNodes = new Array(nodeCount);
+
+      for (var ni = 0; ni < nodeCount; ni++) {
+        var sn = sphereNodes[ni];
+        var sx1 = sn.x * cosRy + sn.z * sinRy;
+        var sz1 = -sn.x * sinRy + sn.z * cosRy;
+        var sy2 = sn.y * cosRx - sz1 * sinRx;
+        var sz2 = sn.y * sinRx + sz1 * cosRx;
+        var sScale = 4.4 / (4.4 + sz2);
+        var depthFactor = Math.max(0, Math.min(1, (1.8 - sz2) / 3.6));
+        projectedNodes[ni] = {
+          x: cx + sx1 * U * sScale,
+          y: cy + sy2 * U * sScale,
+          z: sz2,
+          d: depthFactor
+        };
+      }
+
+      ctxB.lineWidth = 0.85;
+      for (var ei = 0; ei < sphereEdges.length; ei++) {
+        var pA = projectedNodes[sphereEdges[ei][0]];
+        var pB = projectedNodes[sphereEdges[ei][1]];
+        var avgD = (pA.d + pB.d) * 0.5;
+        ctxB.strokeStyle =
+          "rgba(" + mixRgb(cA, cB, avgD) + "," + (avgD * avgD * (isLight ? 0.18 : 0.24)).toFixed(3) + ")";
+        ctxB.beginPath();
+        ctxB.moveTo(pA.x, pA.y);
+        ctxB.lineTo(pB.x, pB.y);
+        ctxB.stroke();
+      }
+
+      for (var nj = 0; nj < nodeCount; nj++) {
+        var pn = projectedNodes[nj];
+        ctxB.fillStyle =
+          "rgba(" + mixRgb(cA, cB, pn.d) + "," + (0.14 + pn.d * (isLight ? 0.38 : 0.55)).toFixed(3) + ")";
+        ctxB.beginPath();
+        ctxB.arc(pn.x, pn.y, 0.9 + pn.d * 1.45, 0, TAU);
+        ctxB.fill();
+      }
+
+      /* Gliding energy packets along constellation edges */
+      ctxB.save();
+      ctxB.shadowColor = isLight ? "#6d28d9" : "#67e8f9";
+      ctxB.shadowBlur = 10;
+      energyPulses.forEach(function (ep) {
+        if (dt > 0) {
+          ep.p += dt * ep.speed;
+          if (ep.p >= 1) {
+            ep.p = 0;
+            ep.edgeIdx = Math.floor(Math.random() * sphereEdges.length);
+          }
+        }
+        var edge = sphereEdges[ep.edgeIdx];
+        if (!edge) return;
+        var aPt = projectedNodes[edge[0]];
+        var bPt = projectedNodes[edge[1]];
+        var px = aPt.x + (bPt.x - aPt.x) * ep.p;
+        var py = aPt.y + (bPt.y - aPt.y) * ep.p;
+        var pd = (aPt.d + bPt.d) * 0.5;
+        ctxB.fillStyle = isLight
+          ? "rgba(109, 40, 217, " + (0.28 + pd * 0.55).toFixed(3) + ")"
+          : "rgba(186, 245, 255, " + (0.26 + pd * 0.72).toFixed(3) + ")";
+        ctxB.beginPath();
+        ctxB.arc(px, py, 1.4 + pd * 1.3, 0, TAU);
+        ctxB.fill();
+      });
+      ctxB.restore();
+
+      /* 3. Three 3D Tilted Gyroscope Rings + Glowing Orbs & Spinning Crystals (Behind & In Front of Avatar) */
+      var g = pointer.ox * 0.42;
+      var h = pointer.oy * 0.26;
       var cg = Math.cos(g);
       var sg = Math.sin(g);
       var ch = Math.cos(h);
@@ -1606,7 +1792,7 @@
         return { x: cx + x3 * U * scale, y: cy + y4 * U * scale, z: z4, s: scale };
       }
 
-      var segments = oW < 340 ? 96 : 140;
+      var segments = oW < 340 ? 96 : 144;
       rings.forEach(function (ring, ri) {
         var prev = project3D(ring, 0);
         for (var k = 1; k <= segments; k++) {
@@ -1614,8 +1800,12 @@
           var front = (q.z + prev.z) * 0.5 < 0;
           var targetCtx = front ? ctxF : ctxB;
           targetCtx.strokeStyle =
-            "rgba(" + mixRgb(cA, cB, ri / 2) + "," + (front ? (isLight ? 0.38 : 0.44) : (isLight ? 0.14 : 0.18)) + ")";
-          targetCtx.lineWidth = front ? 1.3 : 1;
+            "rgba(" +
+            mixRgb(cA, cB, ri / 2) +
+            "," +
+            (front ? (isLight ? 0.36 : 0.48) : (isLight ? 0.13 : 0.18)) +
+            ")";
+          targetCtx.lineWidth = front ? 1.4 : 0.95;
           targetCtx.beginPath();
           targetCtx.moveTo(prev.x, prev.y);
           targetCtx.lineTo(q.x, q.y);
@@ -1623,49 +1813,53 @@
           prev = q;
         }
 
-        ring.badges.forEach(function (bd, bi) {
-          var base = t * ring.sp + bi * Math.PI + ri * 0.92;
+        ring.satellites.forEach(function (sat) {
+          var base = t * ring.sp + sat.offset;
           var dir = ring.sp >= 0 ? 1 : -1;
-          for (var tr = 1; tr <= 12; tr++) {
-            var tp = project3D(ring, base - dir * tr * 0.048);
+
+          /* Silky luminous comet tail */
+          for (var tr = 1; tr <= 18; tr++) {
+            var tp = project3D(ring, base - dir * tr * 0.042);
             var trailCtx = tp.z < 0 ? ctxF : ctxB;
+            var frac = 1 - tr / 18;
             trailCtx.fillStyle =
-              "rgba(" + mixRgb(cA, cB, ri / 2) + "," + (0.48 * (1 - tr / 12)).toFixed(3) + ")";
+              "rgba(" + mixRgb(cA, cB, ri / 2) + "," + (frac * frac * (isLight ? 0.45 : 0.62)).toFixed(3) + ")";
             trailCtx.beginPath();
-            trailCtx.arc(tp.x, tp.y, 2.2 * tp.s * (1 - tr / 16), 0, TAU);
+            trailCtx.arc(tp.x, tp.y, (1.1 + 2.1 * frac) * tp.s, 0, TAU);
             trailCtx.fill();
           }
 
           var p = project3D(ring, base);
-          var badgeCtx = p.z < 0 ? ctxF : ctxB;
-          var rad = (oW < 340 ? 15.5 : 17.5) * p.s;
-          var badgeColor = isLight && bd[0] === "NEAR" ? "#334155" : bd[1];
+          var satCtx = p.z < 0 ? ctxF : ctxB;
+          satCtx.save();
+          satCtx.globalAlpha = p.z < 0 ? 1 : 0.58;
 
-          badgeCtx.save();
-          badgeCtx.globalAlpha = p.z < 0 ? 1 : 0.62;
-          badgeCtx.shadowColor = badgeColor;
-          badgeCtx.shadowBlur = isLight ? 8 : 15;
-          badgeCtx.fillStyle = isLight ? "rgba(255, 255, 255, 0.96)" : "rgba(7, 10, 24, 0.94)";
-          badgeCtx.beginPath();
-          badgeCtx.arc(p.x, p.y, rad, 0, TAU);
-          badgeCtx.fill();
-          badgeCtx.shadowBlur = 0;
-          badgeCtx.strokeStyle = badgeColor;
-          badgeCtx.lineWidth = 1.45;
-          badgeCtx.stroke();
-          badgeCtx.fillStyle = isLight && bd[0] !== "NEAR" ? "#0f172a" : badgeColor;
-          badgeCtx.font =
-            "700 " + Math.max(9, Math.round(10.5 * p.s)) + "px JetBrains Mono, ui-monospace, Menlo, monospace";
-          badgeCtx.textAlign = "center";
-          badgeCtx.textBaseline = "middle";
-          badgeCtx.fillText(bd[0], p.x, p.y + 0.5);
-          badgeCtx.restore();
+          if (sat.kind === "crystal") {
+            drawCrystal3D(satCtx, p.x, p.y, sat.size * p.s, t * 2.1 + sat.offset, sat.color, sat.core);
+          } else {
+            var orbRad = sat.size * p.s;
+            var halo = satCtx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, orbRad * 2.8);
+            halo.addColorStop(0, sat.core);
+            halo.addColorStop(0.32, sat.color);
+            halo.addColorStop(1, "rgba(139, 92, 246, 0)");
+            satCtx.fillStyle = halo;
+            satCtx.beginPath();
+            satCtx.arc(p.x, p.y, orbRad * 2.8, 0, TAU);
+            satCtx.fill();
+
+            satCtx.fillStyle = sat.core;
+            satCtx.beginPath();
+            satCtx.arc(p.x, p.y, orbRad * 0.62, 0, TAU);
+            satCtx.fill();
+          }
+
+          satCtx.restore();
         });
       });
     }
 
     onThemeUpdated = function () {
-      drawOrbitFrame(time);
+      drawOrbitFrame(time, 0);
     };
 
     window.addEventListener(
@@ -1734,7 +1928,7 @@
         if (hasOrbit && orbitVisible) {
           pointer.ox += (pointer.otx - pointer.ox) * 0.06;
           pointer.oy += (pointer.oty - pointer.oy) * 0.06;
-          drawOrbitFrame(time);
+          drawOrbitFrame(time, dt);
         }
       }
 

@@ -1182,7 +1182,6 @@ html[data-theme="light"] .hero-orbit-stage {
   border-radius: 50%;
   display: grid;
   place-items: center;
-  transform: translateY(-9px);
 }
 
 .orbit-avatar {
@@ -1233,27 +1232,6 @@ html[data-theme="light"] .hero-orbit-stage {
 
 .orbit-canvas-front {
   z-index: 3;
-}
-
-.orbit-caption {
-  position: absolute;
-  left: 12px;
-  bottom: 10px;
-  z-index: 4;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: rgba(6, 9, 22, 0.72);
-  border: 1px solid var(--border-subtle);
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-muted);
-  pointer-events: none;
-}
-
-html[data-theme="light"] .orbit-caption {
-  background: rgba(255, 255, 255, 0.85);
 }
 
 /* Compact Floating Glass HUD Dock beneath 3D Orbit */
