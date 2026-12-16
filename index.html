@@ -135,11 +135,13 @@
     <div class="scroll-progress-bar" id="scrollProgress"></div>
   </div>
 
-  <!-- Noir Spotlight Animated Dark Backdrop (Dot Matrix + Cursor Spotlight + Light Beams + Horizon) -->
+  <!-- Noir Spotlight Animated Dark Backdrop (100% GPU-Composited Zero-Repaint Layers) -->
   <div class="ambient" id="ambientBg" aria-hidden="true">
     <div class="ambient-dots"></div>
-    <div class="ambient-spot"></div>
-    <div class="ambient-dots-lit"></div>
+    <div class="ambient-spot" id="ambientSpot"></div>
+    <div class="ambient-dots-lit" id="ambientDotsLit">
+      <div class="ambient-dots-lit-grid" id="ambientDotsLitGrid"></div>
+    </div>
     <div class="ambient-beams">
       <span class="ambient-beam" style="left:12%;--bd:7.5s;--bdl:-1.2s"></span>
       <span class="ambient-beam" style="left:33%;--bd:9.2s;--bdl:-4.1s"></span>

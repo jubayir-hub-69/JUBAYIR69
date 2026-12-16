@@ -1468,13 +1468,18 @@
   observeOffscreenAnimations();
 
   /* ------------------------------------------------------------------------
-     Global Motion Pause Toggle + Noir Spotlight + 3D Chain Orbit Engine
+     Global Motion Pause Toggle + 120FPS GPU Noir Spotlight & 3D Orbit Engine
+     Zero full-screen repaints, zero shadowBlur, batched paths & cached sprites
      ------------------------------------------------------------------------ */
   var ambientBg = document.getElementById("ambientBg");
+  var ambientSpot = document.getElementById("ambientSpot");
+  var ambientDotsLit = document.getElementById("ambientDotsLit");
+  var ambientDotsLitGrid = document.getElementById("ambientDotsLitGrid");
   var motionToggleBtn = document.getElementById("motionToggleBtn");
   var orbitStage = document.getElementById("heroOrbitStage");
   var orbitBack = document.getElementById("orbitBack");
   var orbitFront = document.getElementById("orbitFront");
+  var wakeEngine = null;
 
   function syncMotionButtonUI() {
     document.documentElement.classList.toggle("motion-paused", motionPaused);
@@ -1487,6 +1492,7 @@
   function toggleMotionState() {
     motionPaused = !motionPaused;
     syncMotionButtonUI();
+    if (!motionPaused && typeof wakeEngine === "function") wakeEngine();
     showToast(motionPaused ? "Background animations paused" : "Background animations resumed");
   }
 
@@ -1503,15 +1509,19 @@
     var DPR = Math.min(window.devicePixelRatio || 1, 2);
     var oW = 0;
     var oH = 0;
+    var vW = window.innerWidth || 1280;
+    var vH = window.innerHeight || 800;
+    var orbitRect = { left: 0, top: 0, width: 0, height: 0 };
     var orbitVisible = true;
     var time = 0;
     var lastNow = performance.now();
+    var rafId = 0;
 
     var pointer = {
-      px: window.innerWidth * 0.64,
-      py: window.innerHeight * 0.36,
-      sx: window.innerWidth * 0.64,
-      sy: window.innerHeight * 0.36,
+      px: vW * 0.64,
+      py: vH * 0.36,
+      sx: vW * 0.64,
+      sy: vH * 0.36,
       inside: false,
       ox: 0,
       oy: 0,
@@ -1519,18 +1529,41 @@
       oty: 0
     };
 
+    /* Pre-bake crisp 64x64 offscreen radial glow sprites (replaces slow shadowBlur) */
+    function makeGlowSprite(midColor, coreColor) {
+      var c = document.createElement("canvas");
+      c.width = 64;
+      c.height = 64;
+      var g = c.getContext("2d");
+      if (!g) return c;
+      var grad = g.createRadialGradient(32, 32, 1, 32, 32, 31);
+      grad.addColorStop(0, coreColor);
+      grad.addColorStop(0.28, midColor);
+      grad.addColorStop(0.62, "rgba(139, 92, 246, 0.16)");
+      grad.addColorStop(1, "rgba(0, 0, 0, 0)");
+      g.fillStyle = grad;
+      g.fillRect(0, 0, 64, 64);
+      return c;
+    }
+
+    var sprites = {
+      pulseDark: makeGlowSprite("rgba(103, 232, 249, 0.85)", "#ffffff"),
+      pulseLight: makeGlowSprite("rgba(109, 40, 217, 0.65)", "#ede9fe")
+    };
+
     var stars = [];
     for (var i = 0; i < 72; i++) {
       stars.push({
         x: Math.random(),
         y: Math.random(),
-        r: 0.4 + Math.random() * 1.05,
+        r: 0.45 + Math.random() * 1.0,
         ph: Math.random() * TAU
       });
     }
 
-    /* Pure 3D Geodesic Constellation Nodes + Edges + Traveling Light Pulses (Zero text) */
+    /* Pure 3D Geodesic Constellation Nodes + Edges + Traveling Light Pulses */
     var sphereNodes = [];
+    var projectedNodes = [];
     var nodeCount = 46;
     var goldenAngle = Math.PI * (3 - Math.sqrt(5));
     for (var n = 0; n < nodeCount; n++) {
@@ -1543,7 +1576,9 @@
         y: ny * radScale,
         z: Math.sin(nth) * nr * radScale
       });
+      projectedNodes.push({ x: 0, y: 0, z: 0, d: 0 });
     }
+
     var sphereEdges = [];
     var maxDistSq = 1.12;
     for (var a = 0; a < nodeCount; a++) {
@@ -1556,6 +1591,7 @@
         }
       }
     }
+
     var energyPulses = [];
     for (var ep = 0; ep < 9; ep++) {
       energyPulses.push({
@@ -1565,7 +1601,7 @@
       });
     }
 
-    /* 3 Tilted 3D Gyroscope Rings with Glowing Plasma Orbs & Spinning 3D Crystal Shards */
+    /* 3 Tilted 3D Gyroscope Rings with pre-computed trig + cached bloom sprites */
     var rings = [
       {
         r: 1.02,
@@ -1599,67 +1635,123 @@
       }
     ];
 
-    function mixRgb(c1, c2, k) {
-      return (
-        Math.round(c1[0] + (c2[0] - c1[0]) * k) +
-        "," +
-        Math.round(c1[1] + (c2[1] - c1[1]) * k) +
-        "," +
-        Math.round(c1[2] + (c2[2] - c1[2]) * k)
-      );
+    /* Precompute ring trig & 120-segment unit circle LUT + satellite bloom sprites */
+    var RING_SEGS = 120;
+    var cosLut = new Float32Array(RING_SEGS + 1);
+    var sinLut = new Float32Array(RING_SEGS + 1);
+    for (var sIdx = 0; sIdx <= RING_SEGS; sIdx++) {
+      var ang = (sIdx / RING_SEGS) * TAU;
+      cosLut[sIdx] = Math.cos(ang);
+      sinLut[sIdx] = Math.sin(ang);
     }
 
-    function drawCrystal3D(targetCtx, x, y, size, spin, color, coreColor) {
+    rings.forEach(function (ring) {
+      ring.sinT = Math.sin(ring.tilt);
+      ring.cosT = Math.cos(ring.tilt);
+      ring.sinR = Math.sin(ring.roll);
+      ring.cosR = Math.cos(ring.roll);
+      ring.satellites.forEach(function (sat) {
+        sat.sprite = makeGlowSprite(sat.color, sat.core);
+      });
+    });
+
+    /* Pre-baked theme palette strings to eliminate per-frame string allocation */
+    var palettes = {
+      dark: {
+        starBands: ["rgba(226,232,255,0.22)", "rgba(226,232,255,0.40)", "rgba(226,232,255,0.60)"],
+        edgeBands: ["rgba(167,139,250,0.05)", "rgba(135,186,250,0.13)", "rgba(103,232,249,0.24)"],
+        nodeBands: ["rgba(167,139,250,0.22)", "rgba(135,186,250,0.44)", "rgba(103,232,249,0.68)"],
+        ringBack: ["rgba(167,139,250,0.17)", "rgba(135,186,250,0.18)", "rgba(103,232,249,0.18)"],
+        ringFront: ["rgba(167,139,250,0.48)", "rgba(135,186,250,0.50)", "rgba(103,232,249,0.50)"],
+        trailBands: [
+          ["rgba(167,139,250,0.14)", "rgba(167,139,250,0.34)", "rgba(167,139,250,0.62)"],
+          ["rgba(135,186,250,0.14)", "rgba(135,186,250,0.34)", "rgba(135,186,250,0.62)"],
+          ["rgba(103,232,249,0.14)", "rgba(103,232,249,0.34)", "rgba(103,232,249,0.62)"]
+        ],
+        crystalFill: "rgba(8, 12, 28, 0.78)"
+      },
+      light: {
+        starBands: ["rgba(71,85,105,0.14)", "rgba(71,85,105,0.28)", "rgba(71,85,105,0.44)"],
+        edgeBands: ["rgba(109,40,217,0.04)", "rgba(58,92,198,0.10)", "rgba(8,145,178,0.18)"],
+        nodeBands: ["rgba(109,40,217,0.18)", "rgba(58,92,198,0.34)", "rgba(8,145,178,0.50)"],
+        ringBack: ["rgba(109,40,217,0.13)", "rgba(58,92,198,0.14)", "rgba(8,145,178,0.14)"],
+        ringFront: ["rgba(109,40,217,0.36)", "rgba(58,92,198,0.38)", "rgba(8,145,178,0.38)"],
+        trailBands: [
+          ["rgba(109,40,217,0.11)", "rgba(109,40,217,0.26)", "rgba(109,40,217,0.46)"],
+          ["rgba(58,92,198,0.11)", "rgba(58,92,198,0.26)", "rgba(58,92,198,0.46)"],
+          ["rgba(8,145,178,0.11)", "rgba(8,145,178,0.26)", "rgba(8,145,178,0.46)"]
+        ],
+        crystalFill: "rgba(248, 250, 252, 0.88)"
+      }
+    };
+
+    var activePalette = getTheme() === "light" ? palettes.light : palettes.dark;
+    var activeIsLight = getTheme() === "light";
+
+    /* Reusable scratch projection output to avoid per-call object allocation */
+    var pOut = { x: 0, y: 0, z: 0, s: 1 };
+
+    function drawCrystal3D(targetCtx, x, y, size, spin, sat) {
       var h = size * 1.15;
       var w = size * (0.58 + 0.3 * Math.abs(Math.cos(spin)));
       var innerW = w * 0.46;
+      var glowSize = size * 4.4;
+
+      /* Pre-baked bloom halo (0 shadowBlur cost) */
+      targetCtx.drawImage(sat.sprite, x - glowSize * 0.5, y - glowSize * 0.5, glowSize, glowSize);
 
       targetCtx.save();
       targetCtx.translate(x, y);
       targetCtx.rotate(Math.sin(spin * 0.7) * 0.28);
 
-      /* Outer luminous diamond silhouette */
-      targetCtx.shadowColor = color;
-      targetCtx.shadowBlur = 16;
       targetCtx.beginPath();
       targetCtx.moveTo(0, -h);
       targetCtx.lineTo(w, 0);
       targetCtx.lineTo(0, h);
       targetCtx.lineTo(-w, 0);
       targetCtx.closePath();
-      targetCtx.fillStyle = "rgba(8, 12, 28, 0.72)";
+      targetCtx.fillStyle = activePalette.crystalFill;
       targetCtx.fill();
-      targetCtx.strokeStyle = color;
+      targetCtx.strokeStyle = sat.color;
       targetCtx.lineWidth = 1.35;
       targetCtx.stroke();
 
-      /* Inner 3D facet edges for octahedron depth */
-      targetCtx.shadowBlur = 0;
       targetCtx.beginPath();
       targetCtx.moveTo(0, -h);
       targetCtx.lineTo(innerW, 0);
       targetCtx.lineTo(0, h);
       targetCtx.moveTo(-w, 0);
       targetCtx.lineTo(w, 0);
-      targetCtx.strokeStyle = coreColor;
+      targetCtx.strokeStyle = sat.core;
       targetCtx.globalAlpha *= 0.65;
       targetCtx.lineWidth = 0.9;
       targetCtx.stroke();
 
-      /* Bright specular center */
       targetCtx.beginPath();
       targetCtx.arc(0, 0, Math.max(1.5, size * 0.22), 0, TAU);
-      targetCtx.fillStyle = coreColor;
+      targetCtx.fillStyle = sat.core;
       targetCtx.globalAlpha = 1;
       targetCtx.fill();
       targetCtx.restore();
     }
 
+    function updateCachedMetrics() {
+      vW = window.innerWidth || 1280;
+      vH = window.innerHeight || 800;
+      if (hasOrbit) {
+        var r = orbitStage.getBoundingClientRect();
+        orbitRect.left = r.left;
+        orbitRect.top = r.top;
+        orbitRect.width = r.width;
+        orbitRect.height = r.height;
+      }
+    }
+
     function resizeOrbit() {
       if (!hasOrbit) return;
-      var rect = orbitStage.getBoundingClientRect();
-      oW = Math.max(1, rect.width);
-      oH = Math.max(1, rect.height);
+      updateCachedMetrics();
+      oW = Math.max(1, orbitRect.width);
+      oH = Math.max(1, orbitRect.height);
       [orbitBack, orbitFront].forEach(function (c) {
         c.width = Math.round(oW * DPR);
         c.height = Math.round(oH * DPR);
@@ -1671,37 +1763,54 @@
       drawOrbitFrame(time, 0);
     }
 
+    function applySpotlightGPU(sx, sy) {
+      if (ambientSpot) {
+        ambientSpot.style.transform = "translate3d(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px,0)";
+      }
+      if (ambientDotsLit && ambientDotsLitGrid) {
+        ambientDotsLit.style.transform = "translate3d(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px,0)";
+        var modX = ((sx % 24) + 24) % 24;
+        var modY = ((sy % 24) + 24) % 24;
+        ambientDotsLitGrid.style.transform = "translate3d(" + (-modX).toFixed(1) + "px," + (-modY).toFixed(1) + "px,0)";
+      }
+    }
+
     function drawOrbitFrame(t, dt) {
       if (!hasOrbit || !ctxB || !ctxF || oW < 2 || oH < 2) return;
       ctxB.clearRect(0, 0, oW, oH);
       ctxF.clearRect(0, 0, oW, oH);
 
-      var isLight = getTheme() === "light";
-      var cA = isLight ? [109, 40, 217] : [167, 139, 250];
-      var cB = isLight ? [8, 145, 178] : [103, 232, 249];
+      var pal = activePalette;
       var cx = oW * 0.5;
       var cy = oH * 0.5;
       var U = Math.min(oW * 0.225, oH * 0.315);
 
-      /* 1. Soft background starfield */
-      stars.forEach(function (s) {
-        var alpha = (isLight ? 0.12 : 0.18) + 0.42 * Math.abs(Math.sin(t * 0.8 + s.ph));
-        ctxB.fillStyle = isLight
-          ? "rgba(71, 85, 105, " + alpha.toFixed(3) + ")"
-          : "rgba(226, 232, 255, " + alpha.toFixed(3) + ")";
+      /* 1. Batched starfield (3 fill calls instead of 72) */
+      var starOffX = pointer.ox * 10;
+      var starOffY = pointer.oy * 7;
+      for (var sb = 0; sb < 3; sb++) {
+        ctxB.fillStyle = pal.starBands[sb];
         ctxB.beginPath();
-        ctxB.arc(s.x * oW - pointer.ox * 10, s.y * oH - pointer.oy * 7, s.r, 0, TAU);
+        for (var si = 0; si < stars.length; si++) {
+          var s = stars[si];
+          var tw = Math.abs(Math.sin(t * 0.8 + s.ph));
+          var band = tw < 0.34 ? 0 : tw < 0.7 ? 1 : 2;
+          if (band !== sb) continue;
+          var stX = s.x * oW - starOffX;
+          var stY = s.y * oH - starOffY;
+          ctxB.moveTo(stX + s.r, stY);
+          ctxB.arc(stX, stY, s.r, 0, TAU);
+        }
         ctxB.fill();
-      });
+      }
 
-      /* 2. Rotating 3D Geodesic Constellation Shell behind portrait */
+      /* 2. Rotating 3D Geodesic Constellation Shell (in-place projection + 3 batched edge/node passes) */
       var sRy = t * 0.16 + pointer.ox * 0.55;
       var sRx = -0.24 + pointer.oy * 0.32;
       var cosRy = Math.cos(sRy);
       var sinRy = Math.sin(sRy);
       var cosRx = Math.cos(sRx);
       var sinRx = Math.sin(sRx);
-      var projectedNodes = new Array(nodeCount);
 
       for (var ni = 0; ni < nodeCount; ni++) {
         var sn = sphereNodes[ni];
@@ -1710,42 +1819,47 @@
         var sy2 = sn.y * cosRx - sz1 * sinRx;
         var sz2 = sn.y * sinRx + sz1 * cosRx;
         var sScale = 4.4 / (4.4 + sz2);
-        var depthFactor = Math.max(0, Math.min(1, (1.8 - sz2) / 3.6));
-        projectedNodes[ni] = {
-          x: cx + sx1 * U * sScale,
-          y: cy + sy2 * U * sScale,
-          z: sz2,
-          d: depthFactor
-        };
+        var pn = projectedNodes[ni];
+        pn.x = cx + sx1 * U * sScale;
+        pn.y = cy + sy2 * U * sScale;
+        pn.z = sz2;
+        pn.d = sz2 > 1.8 ? 0 : sz2 < -1.8 ? 1 : (1.8 - sz2) / 3.6;
       }
 
       ctxB.lineWidth = 0.85;
-      for (var ei = 0; ei < sphereEdges.length; ei++) {
-        var pA = projectedNodes[sphereEdges[ei][0]];
-        var pB = projectedNodes[sphereEdges[ei][1]];
-        var avgD = (pA.d + pB.d) * 0.5;
-        ctxB.strokeStyle =
-          "rgba(" + mixRgb(cA, cB, avgD) + "," + (avgD * avgD * (isLight ? 0.18 : 0.24)).toFixed(3) + ")";
+      for (var eb = 0; eb < 3; eb++) {
+        ctxB.strokeStyle = pal.edgeBands[eb];
         ctxB.beginPath();
-        ctxB.moveTo(pA.x, pA.y);
-        ctxB.lineTo(pB.x, pB.y);
+        for (var ei = 0; ei < sphereEdges.length; ei++) {
+          var pA = projectedNodes[sphereEdges[ei][0]];
+          var pB = projectedNodes[sphereEdges[ei][1]];
+          var avgD = (pA.d + pB.d) * 0.5;
+          var eBand = avgD < 0.36 ? 0 : avgD < 0.68 ? 1 : 2;
+          if (eBand !== eb) continue;
+          ctxB.moveTo(pA.x, pA.y);
+          ctxB.lineTo(pB.x, pB.y);
+        }
         ctxB.stroke();
       }
 
-      for (var nj = 0; nj < nodeCount; nj++) {
-        var pn = projectedNodes[nj];
-        ctxB.fillStyle =
-          "rgba(" + mixRgb(cA, cB, pn.d) + "," + (0.14 + pn.d * (isLight ? 0.38 : 0.55)).toFixed(3) + ")";
+      for (var nb = 0; nb < 3; nb++) {
+        ctxB.fillStyle = pal.nodeBands[nb];
         ctxB.beginPath();
-        ctxB.arc(pn.x, pn.y, 0.9 + pn.d * 1.45, 0, TAU);
+        for (var nj = 0; nj < nodeCount; nj++) {
+          var node = projectedNodes[nj];
+          var nBand = node.d < 0.36 ? 0 : node.d < 0.68 ? 1 : 2;
+          if (nBand !== nb) continue;
+          var nr = 0.9 + node.d * 1.4;
+          ctxB.moveTo(node.x + nr, node.y);
+          ctxB.arc(node.x, node.y, nr, 0, TAU);
+        }
         ctxB.fill();
       }
 
-      /* Gliding energy packets along constellation edges */
-      ctxB.save();
-      ctxB.shadowColor = isLight ? "#6d28d9" : "#67e8f9";
-      ctxB.shadowBlur = 10;
-      energyPulses.forEach(function (ep) {
+      /* Gliding energy packets using pre-baked bloom sprites (zero shadowBlur!) */
+      var pulseSprite = activeIsLight ? sprites.pulseLight : sprites.pulseDark;
+      for (var epi = 0; epi < energyPulses.length; epi++) {
+        var ep = energyPulses[epi];
         if (dt > 0) {
           ep.p += dt * ep.speed;
           if (ep.p >= 1) {
@@ -1754,22 +1868,19 @@
           }
         }
         var edge = sphereEdges[ep.edgeIdx];
-        if (!edge) return;
+        if (!edge) continue;
         var aPt = projectedNodes[edge[0]];
         var bPt = projectedNodes[edge[1]];
         var px = aPt.x + (bPt.x - aPt.x) * ep.p;
         var py = aPt.y + (bPt.y - aPt.y) * ep.p;
         var pd = (aPt.d + bPt.d) * 0.5;
-        ctxB.fillStyle = isLight
-          ? "rgba(109, 40, 217, " + (0.28 + pd * 0.55).toFixed(3) + ")"
-          : "rgba(186, 245, 255, " + (0.26 + pd * 0.72).toFixed(3) + ")";
-        ctxB.beginPath();
-        ctxB.arc(px, py, 1.4 + pd * 1.3, 0, TAU);
-        ctxB.fill();
-      });
-      ctxB.restore();
+        var pSize = (8 + pd * 8);
+        ctxB.globalAlpha = 0.38 + pd * 0.62;
+        ctxB.drawImage(pulseSprite, px - pSize * 0.5, py - pSize * 0.5, pSize, pSize);
+      }
+      ctxB.globalAlpha = 1;
 
-      /* 3. Three 3D Tilted Gyroscope Rings + Glowing Orbs & Spinning Crystals (Behind & In Front of Avatar) */
+      /* 3. Three 3D Tilted Gyroscope Rings — 2 batched strokes per ring (6 total instead of 432!) */
       var g = pointer.ox * 0.42;
       var h = pointer.oy * 0.26;
       var cg = Math.cos(g);
@@ -1777,88 +1888,115 @@
       var ch = Math.cos(h);
       var sh = Math.sin(h);
 
-      function project3D(ring, angle) {
-        var x = ring.r * Math.cos(angle);
-        var zz = ring.r * Math.sin(angle);
-        var y1 = -zz * Math.sin(ring.tilt);
-        var z1 = zz * Math.cos(ring.tilt);
-        var x2 = x * Math.cos(ring.roll) - y1 * Math.sin(ring.roll);
-        var y2 = x * Math.sin(ring.roll) + y1 * Math.cos(ring.roll);
+      function projectPoint(ring, ca, sa) {
+        var x = ring.r * ca;
+        var zz = ring.r * sa;
+        var y1 = -zz * ring.sinT;
+        var z1 = zz * ring.cosT;
+        var x2 = x * ring.cosR - y1 * ring.sinR;
+        var y2 = x * ring.sinR + y1 * ring.cosR;
         var x3 = x2 * cg + z1 * sg;
         var z3 = -x2 * sg + z1 * cg;
         var y4 = y2 * ch - z3 * sh;
         var z4 = y2 * sh + z3 * ch;
         var scale = 4.2 / (4.2 + z4);
-        return { x: cx + x3 * U * scale, y: cy + y4 * U * scale, z: z4, s: scale };
+        pOut.x = cx + x3 * U * scale;
+        pOut.y = cy + y4 * U * scale;
+        pOut.z = z4;
+        pOut.s = scale;
       }
 
-      var segments = oW < 340 ? 96 : 144;
-      rings.forEach(function (ring, ri) {
-        var prev = project3D(ring, 0);
-        for (var k = 1; k <= segments; k++) {
-          var q = project3D(ring, (k / segments) * TAU);
-          var front = (q.z + prev.z) * 0.5 < 0;
-          var targetCtx = front ? ctxF : ctxB;
-          targetCtx.strokeStyle =
-            "rgba(" +
-            mixRgb(cA, cB, ri / 2) +
-            "," +
-            (front ? (isLight ? 0.36 : 0.48) : (isLight ? 0.13 : 0.18)) +
-            ")";
-          targetCtx.lineWidth = front ? 1.4 : 0.95;
-          targetCtx.beginPath();
-          targetCtx.moveTo(prev.x, prev.y);
-          targetCtx.lineTo(q.x, q.y);
-          targetCtx.stroke();
-          prev = q;
+      for (var ri = 0; ri < rings.length; ri++) {
+        var ring = rings[ri];
+        ctxB.strokeStyle = pal.ringBack[ri];
+        ctxB.lineWidth = 0.95;
+        ctxF.strokeStyle = pal.ringFront[ri];
+        ctxF.lineWidth = 1.4;
+        ctxB.beginPath();
+        ctxF.beginPath();
+
+        projectPoint(ring, cosLut[0], sinLut[0]);
+        var prevX = pOut.x;
+        var prevY = pOut.y;
+        var prevZ = pOut.z;
+
+        for (var k = 1; k <= RING_SEGS; k++) {
+          projectPoint(ring, cosLut[k], sinLut[k]);
+          var targetPath = pOut.z + prevZ < 0 ? ctxF : ctxB;
+          targetPath.moveTo(prevX, prevY);
+          targetPath.lineTo(pOut.x, pOut.y);
+          prevX = pOut.x;
+          prevY = pOut.y;
+          prevZ = pOut.z;
         }
+        ctxB.stroke();
+        ctxF.stroke();
 
-        ring.satellites.forEach(function (sat) {
+        /* Satellites: silky tapered ribbon comet tail + pre-baked bloom orb / 3D crystal */
+        var trailCols = pal.trailBands[ri];
+        var dir = ring.sp >= 0 ? 1 : -1;
+
+        for (var sati = 0; sati < ring.satellites.length; sati++) {
+          var sat = ring.satellites[sati];
           var base = t * ring.sp + sat.offset;
-          var dir = ring.sp >= 0 ? 1 : -1;
 
-          /* Silky luminous comet tail */
-          for (var tr = 1; tr <= 18; tr++) {
-            var tp = project3D(ring, base - dir * tr * 0.042);
-            var trailCtx = tp.z < 0 ? ctxF : ctxB;
-            var frac = 1 - tr / 18;
-            trailCtx.fillStyle =
-              "rgba(" + mixRgb(cA, cB, ri / 2) + "," + (frac * frac * (isLight ? 0.45 : 0.62)).toFixed(3) + ")";
-            trailCtx.beginPath();
-            trailCtx.arc(tp.x, tp.y, (1.1 + 2.1 * frac) * tp.s, 0, TAU);
-            trailCtx.fill();
+          /* Smooth 3-tier tapered comet ribbon (6 batched strokes max, zero bead flicker) */
+          var tailSteps = 15;
+          projectPoint(ring, Math.cos(base), Math.sin(base));
+          var headX = pOut.x;
+          var headY = pOut.y;
+          var headZ = pOut.z;
+          var headS = pOut.s;
+          var txPrev = headX;
+          var tyPrev = headY;
+          var tzPrev = headZ;
+
+          ctxB.lineCap = "round";
+          ctxF.lineCap = "round";
+          for (var tb = 2; tb >= 0; tb--) {
+            var startStep = (2 - tb) * 5 + 1;
+            var endStep = startStep + 4;
+            var wBack = (tb === 2 ? 3.2 : tb === 1 ? 2.1 : 1.15) * headS;
+            ctxB.strokeStyle = trailCols[tb];
+            ctxB.lineWidth = wBack * 0.85;
+            ctxF.strokeStyle = trailCols[tb];
+            ctxF.lineWidth = wBack;
+            ctxB.beginPath();
+            ctxF.beginPath();
+            for (var ts = startStep; ts <= endStep && ts <= tailSteps; ts++) {
+              var ta = base - dir * ts * 0.048;
+              projectPoint(ring, Math.cos(ta), Math.sin(ta));
+              var tCtx = pOut.z + tzPrev < 0 ? ctxF : ctxB;
+              tCtx.moveTo(txPrev, tyPrev);
+              tCtx.lineTo(pOut.x, pOut.y);
+              txPrev = pOut.x;
+              tyPrev = pOut.y;
+              tzPrev = pOut.z;
+            }
+            ctxB.stroke();
+            ctxF.stroke();
           }
 
-          var p = project3D(ring, base);
-          var satCtx = p.z < 0 ? ctxF : ctxB;
-          satCtx.save();
-          satCtx.globalAlpha = p.z < 0 ? 1 : 0.58;
-
+          var satCtx = headZ < 0 ? ctxF : ctxB;
+          satCtx.globalAlpha = headZ < 0 ? 1 : 0.6;
           if (sat.kind === "crystal") {
-            drawCrystal3D(satCtx, p.x, p.y, sat.size * p.s, t * 2.1 + sat.offset, sat.color, sat.core);
+            drawCrystal3D(satCtx, headX, headY, sat.size * headS, t * 2.1 + sat.offset, sat);
           } else {
-            var orbRad = sat.size * p.s;
-            var halo = satCtx.createRadialGradient(p.x, p.y, 0.5, p.x, p.y, orbRad * 2.8);
-            halo.addColorStop(0, sat.core);
-            halo.addColorStop(0.32, sat.color);
-            halo.addColorStop(1, "rgba(139, 92, 246, 0)");
-            satCtx.fillStyle = halo;
-            satCtx.beginPath();
-            satCtx.arc(p.x, p.y, orbRad * 2.8, 0, TAU);
-            satCtx.fill();
-
+            var orbGlow = sat.size * headS * 5.2;
+            satCtx.drawImage(sat.sprite, headX - orbGlow * 0.5, headY - orbGlow * 0.5, orbGlow, orbGlow);
             satCtx.fillStyle = sat.core;
             satCtx.beginPath();
-            satCtx.arc(p.x, p.y, orbRad * 0.62, 0, TAU);
+            satCtx.arc(headX, headY, sat.size * headS * 0.55, 0, TAU);
             satCtx.fill();
           }
-
-          satCtx.restore();
-        });
-      });
+          satCtx.globalAlpha = 1;
+        }
+      }
     }
 
     onThemeUpdated = function () {
+      activeIsLight = getTheme() === "light";
+      activePalette = activeIsLight ? palettes.light : palettes.dark;
       drawOrbitFrame(time, 0);
     };
 
@@ -1868,16 +2006,16 @@
         pointer.px = e.clientX;
         pointer.py = e.clientY;
         pointer.inside = true;
-        if (hasOrbit && orbitVisible) {
-          var r = orbitStage.getBoundingClientRect();
-          if (r.width > 0 && r.height > 0) {
-            pointer.otx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
-            pointer.oty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-          }
+        if (hasOrbit && orbitVisible && orbitRect.width > 0 && orbitRect.height > 0) {
+          pointer.otx = Math.max(-1, Math.min(1, ((e.clientX - orbitRect.left) / orbitRect.width) * 2 - 1));
+          pointer.oty = Math.max(-1, Math.min(1, ((e.clientY - orbitRect.top) / orbitRect.height) * 2 - 1));
         }
       },
       { passive: true }
     );
+
+    window.addEventListener("scroll", updateCachedMetrics, { passive: true });
+    window.addEventListener("resize", updateCachedMetrics, { passive: true });
 
     document.addEventListener("pointerleave", function () {
       pointer.inside = false;
@@ -1890,6 +2028,7 @@
         function (entries) {
           entries.forEach(function (entry) {
             orbitVisible = entry.isIntersecting;
+            if (orbitVisible) updateCachedMetrics();
           });
         },
         { rootMargin: "120px 0px" }
@@ -1906,53 +2045,83 @@
       resizeOrbit();
     }
 
-    function tick(now) {
-      var dt = Math.min(0.05, (now - lastNow) / 1000);
-      lastNow = now;
+    applySpotlightGPU(pointer.sx, pointer.sy);
 
-      if (!document.hidden && !motionPaused && !prefersReducedMotion) {
-        time += dt;
-
-        /* Noir Spotlight smooth pointer tracking / gentle autonomous drift */
-        if (ambientBg) {
-          var vw = window.innerWidth || 1280;
-          var vh = window.innerHeight || 800;
-          var targetX = pointer.inside ? pointer.px : vw * (0.54 + 0.24 * Math.sin(time * 0.32));
-          var targetY = pointer.inside ? pointer.py : vh * (0.38 + 0.16 * Math.sin(time * 0.54));
-          pointer.sx += (targetX - pointer.sx) * 0.1;
-          pointer.sy += (targetY - pointer.sy) * 0.1;
-          ambientBg.style.setProperty("--sx", pointer.sx.toFixed(1) + "px");
-          ambientBg.style.setProperty("--sy", pointer.sy.toFixed(1) + "px");
-        }
-
-        if (hasOrbit && orbitVisible) {
-          pointer.ox += (pointer.otx - pointer.ox) * 0.06;
-          pointer.oy += (pointer.oty - pointer.oy) * 0.06;
-          drawOrbitFrame(time, dt);
-        }
-      }
-
-      requestAnimationFrame(tick);
+    function startLoop() {
+      if (rafId || document.hidden || motionPaused || prefersReducedMotion) return;
+      lastNow = performance.now();
+      rafId = requestAnimationFrame(tick);
     }
 
-    requestAnimationFrame(tick);
+    wakeEngine = startLoop;
+
+    function tick(now) {
+      rafId = 0;
+      if (document.hidden || motionPaused || prefersReducedMotion) return;
+
+      var dt = Math.min(0.05, Math.max(0.001, (now - lastNow) / 1000));
+      lastNow = now;
+      time += dt;
+
+      /* Frame-rate-independent exponential smoothing (identical fluid feel at 60/120/144Hz) */
+      var spotEase = 1 - Math.exp(-8.5 * dt);
+      var targetX = pointer.inside ? pointer.px : vW * (0.54 + 0.24 * Math.sin(time * 0.32));
+      var targetY = pointer.inside ? pointer.py : vH * (0.38 + 0.16 * Math.sin(time * 0.54));
+      pointer.sx += (targetX - pointer.sx) * spotEase;
+      pointer.sy += (targetY - pointer.sy) * spotEase;
+      applySpotlightGPU(pointer.sx, pointer.sy);
+
+      if (hasOrbit && orbitVisible) {
+        var orbitEase = 1 - Math.exp(-5.5 * dt);
+        pointer.ox += (pointer.otx - pointer.ox) * orbitEase;
+        pointer.oy += (pointer.oty - pointer.oy) * orbitEase;
+        drawOrbitFrame(time, dt);
+      }
+
+      rafId = requestAnimationFrame(tick);
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (ambientBg) ambientBg.classList.toggle("anim-paused", document.hidden);
+      if (!document.hidden) startLoop();
+    });
+
+    startLoop();
   })();
 
-  document.addEventListener("visibilitychange", function () {
-    if (ambientBg) ambientBg.classList.toggle("anim-paused", document.hidden);
-  });
-
-  /* Subtle desktop pointer spotlight + border-beam & damped 3D card tilt */
+  /* RAF-coalesced desktop spotlight border-beam + liquid exponential 3D card tilt */
   function bindSpotlightCards() {
     var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!canHover) return;
     document.querySelectorAll(".spotlight-card").forEach(function (card) {
       if (card.dataset.spotBound) return;
       card.dataset.spotBound = "1";
-      card.addEventListener("pointermove", function (e) {
-        var r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", e.clientX - r.left + "px");
-        card.style.setProperty("--my", e.clientY - r.top + "px");
+      var cachedRect = null;
+      var pendingX = 0;
+      var pendingY = 0;
+      var spotRaf = 0;
+
+      card.addEventListener("pointerenter", function () {
+        cachedRect = card.getBoundingClientRect();
+      });
+      card.addEventListener(
+        "pointermove",
+        function (e) {
+          if (!cachedRect) cachedRect = card.getBoundingClientRect();
+          pendingX = e.clientX - cachedRect.left;
+          pendingY = e.clientY - cachedRect.top;
+          if (!spotRaf) {
+            spotRaf = requestAnimationFrame(function () {
+              spotRaf = 0;
+              card.style.setProperty("--mx", pendingX.toFixed(1) + "px");
+              card.style.setProperty("--my", pendingY.toFixed(1) + "px");
+            });
+          }
+        },
+        { passive: true }
+      );
+      card.addEventListener("pointerleave", function () {
+        cachedRect = null;
       });
     });
   }
@@ -1964,20 +2133,60 @@
     document.querySelectorAll("[data-tilt]").forEach(function (card) {
       if (card.dataset.tiltBound) return;
       card.dataset.tiltBound = "1";
-      card.addEventListener("pointermove", function (e) {
+      var cachedRect = null;
+      var curRx = 0;
+      var curRy = 0;
+      var tgtRx = 0;
+      var tgtRy = 0;
+      var tiltRaf = 0;
+      var lastTiltT = 0;
+      var hovering = false;
+
+      function stepTilt(now) {
+        var dt = lastTiltT ? Math.min(0.05, Math.max(0.001, (now - lastTiltT) / 1000)) : 0.016;
+        lastTiltT = now;
+        var ease = 1 - Math.exp(-12 * dt);
+        curRx += (tgtRx - curRx) * ease;
+        curRy += (tgtRy - curRy) * ease;
+        card.style.setProperty("--rx", curRx.toFixed(2) + "deg");
+        card.style.setProperty("--ry", curRy.toFixed(2) + "deg");
+        if (hovering || Math.abs(tgtRx - curRx) > 0.02 || Math.abs(tgtRy - curRy) > 0.02) {
+          tiltRaf = requestAnimationFrame(stepTilt);
+        } else {
+          tiltRaf = 0;
+          lastTiltT = 0;
+          card.classList.remove("is-tilting");
+          card.style.setProperty("--rx", "0deg");
+          card.style.setProperty("--ry", "0deg");
+        }
+      }
+
+      card.addEventListener("pointerenter", function () {
         if (motionPaused) return;
-        var r = card.getBoundingClientRect();
-        if (r.width === 0 || r.height === 0) return;
-        var nx = ((e.clientX - r.left) / r.width) * 2 - 1;
-        var ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+        cachedRect = card.getBoundingClientRect();
+        hovering = true;
         card.classList.add("is-tilting");
-        card.style.setProperty("--rx", (-ny * 4.2).toFixed(2) + "deg");
-        card.style.setProperty("--ry", (nx * 4.8).toFixed(2) + "deg");
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(stepTilt);
       });
+      card.addEventListener(
+        "pointermove",
+        function (e) {
+          if (motionPaused) return;
+          if (!cachedRect) cachedRect = card.getBoundingClientRect();
+          if (cachedRect.width === 0 || cachedRect.height === 0) return;
+          var nx = Math.max(-1, Math.min(1, ((e.clientX - cachedRect.left) / cachedRect.width) * 2 - 1));
+          var ny = Math.max(-1, Math.min(1, ((e.clientY - cachedRect.top) / cachedRect.height) * 2 - 1));
+          tgtRx = -ny * 4.2;
+          tgtRy = nx * 4.8;
+        },
+        { passive: true }
+      );
       card.addEventListener("pointerleave", function () {
-        card.classList.remove("is-tilting");
-        card.style.setProperty("--rx", "0deg");
-        card.style.setProperty("--ry", "0deg");
+        hovering = false;
+        cachedRect = null;
+        tgtRx = 0;
+        tgtRy = 0;
+        if (!tiltRaf) tiltRaf = requestAnimationFrame(stepTilt);
       });
     });
   }
@@ -1987,15 +2196,32 @@
     var canHover = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
     if (!canHover || prefersReducedMotion) return;
     document.querySelectorAll("[data-magnetic]").forEach(function (btn) {
-      btn.addEventListener("pointermove", function (e) {
-        if (motionPaused) return;
-        var r = btn.getBoundingClientRect();
-        var x = (e.clientX - (r.left + r.width / 2)) * 0.16;
-        var y = (e.clientY - (r.top + r.height / 2)) * 0.22;
-        btn.style.setProperty("--mag-x", x.toFixed(1) + "px");
-        btn.style.setProperty("--mag-y", y.toFixed(1) + "px");
+      var cachedRect = null;
+      var magRaf = 0;
+      var mx = 0;
+      var my = 0;
+      btn.addEventListener("pointerenter", function () {
+        cachedRect = btn.getBoundingClientRect();
       });
+      btn.addEventListener(
+        "pointermove",
+        function (e) {
+          if (motionPaused) return;
+          if (!cachedRect) cachedRect = btn.getBoundingClientRect();
+          mx = (e.clientX - (cachedRect.left + cachedRect.width / 2)) * 0.16;
+          my = (e.clientY - (cachedRect.top + cachedRect.height / 2)) * 0.22;
+          if (!magRaf) {
+            magRaf = requestAnimationFrame(function () {
+              magRaf = 0;
+              btn.style.setProperty("--mag-x", mx.toFixed(1) + "px");
+              btn.style.setProperty("--mag-y", my.toFixed(1) + "px");
+            });
+          }
+        },
+        { passive: true }
+      );
       btn.addEventListener("pointerleave", function () {
+        cachedRect = null;
         btn.style.setProperty("--mag-x", "0px");
         btn.style.setProperty("--mag-y", "0px");
       });

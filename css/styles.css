@@ -321,8 +321,8 @@ html.intro-active #heroAvatar {
 }
 
 /* ==========================================================================
-   Noir Spotlight Dark Backdrop (Dot Matrix + Cursor Spotlight + Beams + Horizon)
-   100% GPU-Composited & Theme-Adaptive (Dark Noir + Refined Light)
+   Noir Spotlight Dark Backdrop — 100% GPU-Composited (Zero Full-Screen Repaint)
+   Pre-rasterized spotlight + counter-shifted dot lens + compositor beams/horizon
    ========================================================================== */
 .ambient {
   position: fixed;
@@ -341,23 +341,55 @@ html.intro-active #heroAvatar {
   background-size: 24px 24px;
   -webkit-mask-image: radial-gradient(ellipse 92% 82% at 50% 38%, #000 32%, transparent 88%);
   mask-image: radial-gradient(ellipse 92% 82% at 50% 38%, #000 32%, transparent 88%);
+  transform: translateZ(0);
 }
 
+/* Pre-rasterized 860x860 spotlight orb moved strictly via GPU transform */
 .ambient-spot {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: 860px;
+  height: 860px;
+  margin-left: -430px;
+  margin-top: -430px;
   background:
-    radial-gradient(circle 460px at var(--sx) var(--sy), var(--spot-a), transparent 72%),
-    radial-gradient(circle 280px at var(--sx) var(--sy), var(--spot-b), transparent 64%);
+    radial-gradient(circle 430px at 50% 50%, var(--spot-a), transparent 72%),
+    radial-gradient(circle 260px at 50% 50%, var(--spot-b), transparent 64%);
+  transform: translate3d(55vw, 35vh, 0);
+  will-change: transform;
+  contain: strict;
 }
 
+/* Static radial mask window (384x384) + counter-shifted inner 24px dot texture:
+   visually pixel-identical to full-screen masked spotlight with 0 mask repaints */
 .ambient-dots-lit {
   position: absolute;
-  inset: 0;
+  left: 0;
+  top: 0;
+  width: 384px;
+  height: 384px;
+  margin-left: -192px;
+  margin-top: -192px;
+  border-radius: 50%;
+  overflow: hidden;
+  -webkit-mask-image: radial-gradient(circle 192px at 50% 50%, #000 0%, transparent 100%);
+  mask-image: radial-gradient(circle 192px at 50% 50%, #000 0%, transparent 100%);
+  transform: translate3d(55vw, 35vh, 0);
+  will-change: transform;
+  contain: strict;
+}
+
+.ambient-dots-lit-grid {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 432px;
+  height: 432px;
   background-image: radial-gradient(var(--dot-lit) 1.15px, transparent 1.65px);
   background-size: 24px 24px;
-  -webkit-mask-image: radial-gradient(circle 200px at var(--sx) var(--sy), #000 0%, transparent 100%);
-  mask-image: radial-gradient(circle 200px at var(--sx) var(--sy), #000 0%, transparent 100%);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
 }
 
 .ambient-beams {
@@ -389,29 +421,45 @@ html.intro-active #heroAvatar {
   height: 150px;
   background: linear-gradient(to bottom, transparent, var(--beam-pulse), transparent);
   transform: translate3d(0, -160px, 0);
+  will-change: transform;
   opacity: 0.85;
 }
 
+/* Pre-composited planetary horizon arc: zero huge live box-shadow blur repaints */
 .ambient-horizon {
   position: absolute;
   left: 50%;
-  top: 78vh;
-  width: max(155vw, 1500px);
-  aspect-ratio: 1;
+  bottom: -240px;
+  width: max(145vw, 1380px);
+  height: 460px;
   transform: translate3d(-50%, 0, 0);
-  border-radius: 50%;
-  background: radial-gradient(circle at 50% 0%, var(--horizon-fill), var(--bg-0) 36%);
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background:
+    radial-gradient(ellipse 68% 58% at 50% 0%, var(--horizon-fill), transparent 72%),
+    radial-gradient(ellipse 56% 42% at 50% 0%, var(--horizon-shadow-a), transparent 68%),
+    var(--bg-0);
   border-top: 1px solid var(--horizon-rim);
-  box-shadow:
-    0 -28px 110px var(--horizon-shadow-a),
-    0 -2px 24px var(--horizon-shadow-b);
+  will-change: opacity;
+}
+
+.ambient-horizon::before {
+  content: "";
+  position: absolute;
+  left: 16%;
+  right: 16%;
+  top: -54px;
+  height: 72px;
+  background: radial-gradient(ellipse 50% 60% at 50% 75%, var(--horizon-shadow-a), var(--horizon-shadow-b) 42%, transparent 74%);
+  pointer-events: none;
 }
 
 .ambient-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.026;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.022;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  transform: translateZ(0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -435,12 +483,10 @@ html.intro-active #heroAvatar {
 
 @keyframes horizonBreath {
   from {
-    opacity: 0.78;
-    transform: translate3d(-50%, 0, 0) scale(1);
+    opacity: 0.72;
   }
   to {
     opacity: 1;
-    transform: translate3d(-50%, -4px, 0) scale(1.012);
   }
 }
 
@@ -891,6 +937,7 @@ html[data-theme="light"] .theme-btn .icon-moon {
   border: 1px solid var(--border);
   box-shadow: var(--shadow-md);
   scroll-margin-top: var(--nav-offset);
+  contain: layout style;
 }
 
 .section-head {
@@ -989,10 +1036,9 @@ html[data-theme="light"] .theme-btn .icon-moon {
   background:
     radial-gradient(ellipse 64% 58% at 14% 12%, rgba(139, 92, 246, 0.18), transparent 58%),
     radial-gradient(ellipse 56% 58% at 84% 38%, rgba(34, 211, 238, 0.14), transparent 58%),
-    var(--surface);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+    rgba(9, 12, 25, 0.84);
   box-shadow: var(--shadow-lg);
+  contain: layout style;
 }
 
 .hero::before {
@@ -2010,13 +2056,13 @@ html[data-theme="light"] .hero-orbit-stage {
 }
 
 .tilt-card {
-  will-change: transform;
   transform: perspective(950px) rotateX(var(--rx)) rotateY(var(--ry)) translate3d(0, var(--ty), 0);
-  transition: transform 0.32s var(--ease-out), border-color 0.25s var(--ease), box-shadow 0.3s var(--ease);
+  transition: transform 0.42s var(--ease-out), border-color 0.25s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 .tilt-card.is-tilting {
-  transition: transform 0.08s linear, border-color 0.25s var(--ease), box-shadow 0.3s var(--ease);
+  will-change: transform;
+  transition: border-color 0.25s var(--ease), box-shadow 0.3s var(--ease);
 }
 
 .project-card:hover {
