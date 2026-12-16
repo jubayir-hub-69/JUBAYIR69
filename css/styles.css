@@ -3228,8 +3228,28 @@ html[data-theme="light"] .hero-orbit-stage {
     height: 88px;
   }
   .filter-bar {
-    border-radius: var(--radius-lg);
+    width: 100%;
+    flex-wrap: nowrap;
     justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    border-radius: var(--radius-pill);
+  }
+  .filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+  .filter-tab {
+    flex: none;
+    white-space: nowrap;
+  }
+  .icon-btn {
+    height: 42px;
+    min-width: 42px;
+  }
+  .menu-btn {
+    width: 42px;
+    height: 42px;
   }
   .section {
     margin-top: 26px;
@@ -3272,19 +3292,78 @@ html[data-theme="light"] .hero-orbit-stage {
   }
 }
 
-@media (max-width: 480px) {
-  .snapshot-metrics {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 6px;
+@media (max-width: 600px) {
+  .channel-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 15px 16px;
   }
-  .metric-val {
-    font-size: 1.15rem;
+  .channel-actions {
+    width: 100%;
+  }
+  .channel-actions .btn-sm {
+    flex: 1 1 auto;
+    min-height: 42px;
+  }
+}
+
+@media (max-width: 520px) {
+  .nav-end {
+    gap: 5px;
   }
   .brand-handle {
     display: none;
   }
+  .hero-eyebrow {
+    font-size: 0.67rem;
+    padding: 6px 11px;
+    gap: 6px;
+  }
   .hero-actions .btn {
-    flex: 1 1 calc(50% - 6px);
+    white-space: nowrap;
+    padding: 11px 16px;
+  }
+  .hero-actions .btn-primary {
+    flex: 1 1 100%;
+  }
+  .hero-actions .btn:not(.btn-primary) {
+    flex: 1 1 calc(50% - 5px);
+  }
+  .hero-hud {
+    padding: 15px 14px;
+    gap: 12px;
+  }
+  .snapshot-metrics {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+  }
+  .metric-tile {
+    padding: 9px 4px;
+  }
+  .metric-val {
+    font-size: 1.15rem;
+  }
+  .metric-lbl {
+    font-size: 0.57rem;
+    letter-spacing: 0.03em;
+    white-space: nowrap;
+  }
+  .snapshot-links {
+    gap: 6px;
+  }
+  .chip-link {
+    flex: 1 1 auto;
+    justify-content: center;
+    padding: 8px 8px;
+    min-height: 40px;
+    font-size: 0.67rem;
+    gap: 4px;
+    white-space: nowrap;
+  }
+  .chip-link svg {
+    width: 13px;
+    height: 13px;
   }
 }
 
