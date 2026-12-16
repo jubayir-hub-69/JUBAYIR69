@@ -1570,8 +1570,8 @@
       var cA = isLight ? [109, 40, 217] : [167, 139, 250];
       var cB = isLight ? [8, 145, 178] : [103, 232, 249];
       var cx = oW * 0.5;
-      var cy = oH * 0.5;
-      var U = Math.min(oW * 0.24, oH * 0.34);
+      var cy = oH * 0.47;
+      var U = Math.min(oW * 0.215, oH * 0.295);
 
       /* Subtle starfield inside orbital stage */
       stars.forEach(function (s) {

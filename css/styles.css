@@ -654,18 +654,7 @@ html.motion-paused .motion-btn .icon-play {
 .theme-btn .icon-moon {
   display: block;
 }
-html[data-theme="light"] .motion-btn .icon-play {
-  display: none;
-}
-html.motion-paused .motion-btn .icon-pause {
-  display: none;
-}
-html.motion-paused .motion-btn .icon-play {
-  display: block;
-  color: var(--accent-2-bright);
-}
-
-.theme-btn .icon-sun {
+html[data-theme="light"] .theme-btn .icon-sun {
   display: block;
   color: #d97706;
 }
@@ -1193,6 +1182,7 @@ html[data-theme="light"] .hero-orbit-stage {
   border-radius: 50%;
   display: grid;
   place-items: center;
+  transform: translateY(-9px);
 }
 
 .orbit-avatar {
@@ -1705,18 +1695,17 @@ html[data-theme="light"] .orbit-caption {
    ========================================================================== */
 .filter-bar {
   position: relative;
-  display: inline-flex;
+  display: flex;
   flex-wrap: wrap;
   justify-content: center;
   gap: 6px;
   padding: 5px;
+  width: fit-content;
+  max-width: 100%;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface-pill);
   margin: 0 auto 28px;
-  left: 50%;
-  transform: translateX(-50%);
-  max-width: 100%;
 }
 
 .filter-indicator {
@@ -3081,7 +3070,7 @@ html[data-theme="light"] .orbit-caption {
 
 .lightbox-img {
   width: 100%;
-  max-height: 74dvh;
+  max-height: 66dvh;
   object-fit: contain;
   border-radius: var(--radius-md);
   background: #0b0e1a;
