@@ -6,7 +6,7 @@
   <title>Jubayir Haider (@JUBAYIR69) | Web3 &amp; Full-Stack Developer</title>
   <meta name="description" content="Jubayir Haider (@JUBAYIR69) is a Web3 and full-stack developer in Dhaka. He builds dApps, smart contract frontends, websites, and Python or Telegram tools." />
   <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#04060f" />
+  <meta name="theme-color" content="#03040a" />
   <link rel="canonical" href="https://jubayir69.xyz/" />
 
   <!-- Open Graph & Twitter Share Cards -->
@@ -45,15 +45,22 @@
         if (theme === "light") {
           root.setAttribute("data-theme", "light");
           var meta = document.querySelector('meta[name="theme-color"]');
-          if (meta) meta.setAttribute("content", "#f3f6fb");
+          if (meta) meta.setAttribute("content", "#f4f7fc");
         }
       } catch (e) {}
       root.classList.add("js-ready");
-      if (!location.hash && (window.scrollY || 0) < 10) {
+      var seenIntro = false;
+      try {
+        seenIntro = sessionStorage.getItem("jh_intro_seen") === "1";
+      } catch (e) {}
+      if (!seenIntro && !location.hash && (window.scrollY || 0) < 10) {
         root.classList.add("intro-active");
         setTimeout(function () {
           root.classList.remove("intro-active");
+          root.classList.add("hero-entered");
         }, 3500);
+      } else {
+        root.classList.add("hero-entered");
       }
     })();
   </script>
@@ -128,13 +135,18 @@
     <div class="scroll-progress-bar" id="scrollProgress"></div>
   </div>
 
+  <!-- Noir Spotlight Animated Dark Backdrop (Dot Matrix + Cursor Spotlight + Light Beams + Horizon) -->
   <div class="ambient" id="ambientBg" aria-hidden="true">
-    <span class="ambient-glow ambient-glow-1"></span>
-    <span class="ambient-glow ambient-glow-2"></span>
-    <span class="ambient-glow ambient-glow-3"></span>
-    <div class="ambient-grid-wrap">
-      <div class="ambient-grid-plane"></div>
+    <div class="ambient-dots"></div>
+    <div class="ambient-spot"></div>
+    <div class="ambient-dots-lit"></div>
+    <div class="ambient-beams">
+      <span class="ambient-beam" style="left:12%;--bd:7.5s;--bdl:-1.2s"></span>
+      <span class="ambient-beam" style="left:33%;--bd:9.2s;--bdl:-4.1s"></span>
+      <span class="ambient-beam" style="left:62%;--bd:8.4s;--bdl:-2.6s"></span>
+      <span class="ambient-beam" style="left:86%;--bd:6.8s;--bdl:-5.0s"></span>
     </div>
+    <div class="ambient-horizon"></div>
     <span class="ambient-grain"></span>
   </div>
 
@@ -149,7 +161,8 @@
         </span>
       </a>
 
-      <div class="nav-links">
+      <div class="nav-links" id="navLinks">
+        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
         <a href="#about">About</a>
         <a href="#work">Projects</a>
         <a href="#roles">Roles</a>
@@ -161,6 +174,11 @@
         <button class="icon-btn cmd-btn" type="button" id="openCmdBtn" aria-label="Open command menu" title="Quick actions">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
           <kbd id="cmdShortcutLabel">Ctrl K</kbd>
+        </button>
+
+        <button class="icon-btn motion-btn" type="button" id="motionToggleBtn" aria-label="Pause background animations" title="Pause background animations">
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
         </button>
 
         <button class="icon-btn theme-btn" type="button" id="themeToggleBtn" aria-label="Switch color theme" title="Toggle Light / Dark mode">
@@ -221,19 +239,19 @@
   </aside>
 
   <main class="page" id="main-content">
-    <!-- Hero Section -->
+    <!-- Hero Section — 3D Chain Orbit Centerpiece + Staggered Entrance -->
     <section class="hero" id="hero">
       <div class="hero-grid">
-        <div>
-          <div class="hero-eyebrow">
+        <div class="hero-copy">
+          <div class="hero-eyebrow hero-stagger" style="--cd:40ms">
             <span class="pulse-dot" aria-hidden="true"></span>
             Available for freelance work &amp; remote roles
           </div>
-          <h1>I build <span class="text-gradient">Web3 apps</span>, websites, and automation tools.</h1>
-          <p class="hero-lead">
+          <h1 class="hero-stagger" style="--cd:110ms">I build <span class="text-gradient">Web3 apps</span>, websites, and automation tools.</h1>
+          <p class="hero-lead hero-stagger" style="--cd:185ms">
             I'm Jubayir Haider, a developer in Dhaka. I build smart contract frontends, full-stack web apps in React and Next.js, and Python or Telegram bots that people can open and use.
           </p>
-          <div class="hero-actions">
+          <div class="hero-actions hero-stagger" style="--cd:255ms">
             <a class="btn btn-primary" href="#contact" data-magnetic>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
               Start a project
@@ -249,55 +267,61 @@
           </div>
         </div>
 
-        <!-- Builder Snapshot Bento Card (Timeless — zero stale fields) -->
-        <aside class="hero-snapshot" aria-label="Developer snapshot">
-          <div class="snapshot-top">
-            <img class="snapshot-avatar" id="heroAvatar" src="assets/images/avatar.webp" alt="Jubayir Haider portrait" width="66" height="66" fetchpriority="high" />
-            <div>
-              <div class="snapshot-name">Jubayir Haider</div>
-              <div class="snapshot-role">Web3 &amp; Full-Stack Developer</div>
+        <!-- 3D Chain Orbit Showcase + Floating Glass HUD Dock -->
+        <aside class="hero-orbit-panel hero-stagger" style="--cd:200ms" aria-label="Developer 3D network showcase">
+          <div class="hero-orbit-stage" id="heroOrbitStage">
+            <canvas class="orbit-canvas orbit-canvas-back" id="orbitBack" aria-hidden="true"></canvas>
+            <div class="orbit-core">
+              <span class="orbit-pulse" aria-hidden="true"></span>
+              <span class="orbit-pulse orbit-pulse-2" aria-hidden="true"></span>
+              <img class="orbit-avatar" id="heroAvatar" src="assets/images/avatar.webp" alt="Jubayir Haider portrait" width="104" height="104" fetchpriority="high" />
+            </div>
+            <canvas class="orbit-canvas orbit-canvas-front" id="orbitFront" aria-hidden="true"></canvas>
+            <span class="orbit-caption" aria-hidden="true">6 Active Networks · Interactive 3D</span>
+          </div>
+
+          <div class="hero-hud spotlight-card tilt-card" data-tilt>
+            <div class="hud-top">
+              <div>
+                <div class="snapshot-name">Jubayir Haider</div>
+                <div class="snapshot-role">Web3 &amp; Full-Stack Developer</div>
+              </div>
               <div class="snapshot-loc">
                 <span>Dhaka · UTC+6</span>
                 <span aria-hidden="true">·</span>
                 <span data-dhaka-clock>--:--</span>
               </div>
             </div>
-          </div>
 
-          <div class="snapshot-metrics">
-            <div class="metric-tile">
-              <span class="metric-val" data-count="live">8</span>
-              <span class="metric-lbl">Live Apps</span>
+            <div class="snapshot-metrics">
+              <div class="metric-tile">
+                <span class="metric-val" data-count="live" data-count-up="8">8</span>
+                <span class="metric-lbl">Live Apps</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-val" data-count="hackathon" data-count-up="3">3</span>
+                <span class="metric-lbl">Hackathons</span>
+              </div>
+              <div class="metric-tile">
+                <span class="metric-val" data-count-up="6">6</span>
+                <span class="metric-lbl">Networks</span>
+              </div>
             </div>
-            <div class="metric-tile">
-              <span class="metric-val" data-count="hackathon">3</span>
-              <span class="metric-lbl">Hackathons</span>
-            </div>
-            <div class="metric-tile">
-              <span class="metric-val">6</span>
-              <span class="metric-lbl">Networks</span>
-            </div>
-          </div>
 
-          <ul class="snapshot-list">
-            <li><span>Core Stack</span><strong>Next.js · TS · Solidity · Python</strong></li>
-            <li><span>Work</span><strong>Web3 dApps, Websites &amp; Bots</strong></li>
-            <li><span>Reply Time</span><strong>Within 24 hours</strong></li>
-          </ul>
-
-          <div class="snapshot-links">
-            <a class="chip-link" href="https://github.com/jubayir-hub-69" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
-              GitHub
-            </a>
-            <a class="chip-link" href="https://www.linkedin.com/in/jubayir-haider-302aab372" target="_blank" rel="noopener noreferrer">
-              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4V9Z"/></svg>
-              LinkedIn
-            </a>
-            <button class="chip-link" type="button" data-copy="jubayirhaider56@gmail.com" data-copy-label="Email copied to clipboard">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              Copy Email
-            </button>
+            <div class="snapshot-links">
+              <a class="chip-link" href="https://github.com/jubayir-hub-69" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2.16c-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.25 3.34.96.1-.74.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05.74.8 1.18 1.83 1.18 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+                GitHub
+              </a>
+              <a class="chip-link" href="https://www.linkedin.com/in/jubayir-haider-302aab372" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.48 2.48 0 1 1 0 4.96 2.48 2.48 0 0 1 0-4.96ZM3 9h4v12H3V9Zm7 0h3.8v1.64h.05c.53-1 1.82-2.06 3.75-2.06 4.01 0 4.75 2.64 4.75 6.08V21h-4v-5.6c0-1.34-.03-3.06-1.87-3.06-1.87 0-2.15 1.46-2.15 2.96V21h-4V9Z"/></svg>
+                LinkedIn
+              </a>
+              <button class="chip-link" type="button" data-copy="jubayirhaider56@gmail.com" data-copy-label="Email copied to clipboard">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                Copy Email
+              </button>
+            </div>
           </div>
         </aside>
       </div>
@@ -469,6 +493,7 @@
       </div>
 
       <div class="filter-bar reveal" role="group" aria-label="Filter projects by category" id="projectFilters">
+        <span class="filter-indicator" id="filterIndicator" aria-hidden="true"></span>
         <button class="filter-tab" type="button" data-filter="all" aria-pressed="true">All <span class="filter-count" data-filter-count="all">11</span></button>
         <button class="filter-tab" type="button" data-filter="web3" aria-pressed="false">Web3 &amp; DeFi <span class="filter-count" data-filter-count="web3">9</span></button>
         <button class="filter-tab" type="button" data-filter="ai" aria-pressed="false">AI &amp; Agents <span class="filter-count" data-filter-count="ai">6</span></button>
@@ -588,7 +613,7 @@
       </div>
 
       <div class="services-grid">
-        <article class="panel service-card spotlight-card reveal">
+        <article class="panel service-card spotlight-card tilt-card reveal" data-tilt>
           <div class="service-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>
           </div>
@@ -597,7 +622,7 @@
           <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Web3 / dApp">Start a Web3 project</a>
         </article>
 
-        <article class="panel service-card spotlight-card reveal d1">
+        <article class="panel service-card spotlight-card tilt-card reveal d1" data-tilt>
           <div class="service-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h4"/></svg>
           </div>
@@ -606,7 +631,7 @@
           <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Business / Portfolio Website">Start a website</a>
         </article>
 
-        <article class="panel service-card spotlight-card reveal d2">
+        <article class="panel service-card spotlight-card tilt-card reveal d2" data-tilt>
           <div class="service-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 4h6M9 14h.01M15 14h.01"/></svg>
           </div>
@@ -615,7 +640,7 @@
           <a class="btn btn-sm btn-primary service-cta" href="#contact" data-prefill-type="Telegram Bot / AI Automation">Build a bot or tool</a>
         </article>
 
-        <article class="panel service-card spotlight-card reveal d3">
+        <article class="panel service-card spotlight-card tilt-card reveal d3" data-tilt>
           <div class="service-icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
           </div>

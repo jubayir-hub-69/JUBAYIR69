@@ -1,21 +1,21 @@
 /* ==========================================================================
-   Design Tokens — Jubayir Haider Portfolio
+   Design Tokens — Jubayir Haider Portfolio v3 (Studio Noir + 3D Orbit)
    Dark (default) & Light themes with WCAG AA+ contrast
    ========================================================================== */
 
 :root {
   color-scheme: dark;
 
-  /* Core surfaces */
-  --bg-0: #04060f;
-  --bg-1: #080c1a;
-  --bg-2: #0d1226;
-  --surface: rgba(15, 20, 38, 0.72);
-  --surface-strong: rgba(11, 15, 30, 0.92);
-  --surface-card: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.02));
-  --surface-pill: rgba(255, 255, 255, 0.055);
-  --surface-elevated: #0e1429;
-  --surface-input: rgba(6, 9, 22, 0.78);
+  /* Core Noir Obsidian surfaces */
+  --bg-0: #03040a;
+  --bg-1: #070914;
+  --bg-2: #0c1022;
+  --surface: rgba(10, 13, 26, 0.72);
+  --surface-strong: rgba(8, 10, 22, 0.92);
+  --surface-card: linear-gradient(180deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+  --surface-pill: rgba(255, 255, 255, 0.052);
+  --surface-elevated: rgba(12, 16, 32, 0.9);
+  --surface-input: rgba(5, 7, 18, 0.84);
 
   /* Typography colors */
   --text: #e6ebf8;
@@ -32,28 +32,35 @@
   --accent-warm: #fb923c;
   --danger: #f87171;
 
-  /* Borders & lines */
+  /* Borders & luminous beams */
   --border: rgba(196, 181, 253, 0.14);
   --border-strong: rgba(196, 181, 253, 0.28);
   --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(165, 243, 252, 0.45);
+  --border-hover: rgba(165, 243, 252, 0.48);
+  --beam-glow: rgba(139, 92, 246, 0.65);
+  --beam-glow-2: rgba(34, 211, 238, 0.55);
 
   /* Status & badges */
   --avail-bg: rgba(16, 185, 129, 0.14);
   --avail-border: rgba(52, 211, 153, 0.36);
   --avail-text: #a7f3d0;
 
-  /* Ambient glow & grid */
-  --glow-1: rgba(139, 92, 246, 0.22);
-  --glow-2: rgba(34, 211, 238, 0.13);
-  --glow-3: rgba(236, 72, 153, 0.07);
-  --grid-a: rgba(139, 92, 246, 0.16);
-  --grid-b: rgba(34, 211, 238, 0.1);
+  /* Noir Spotlight & Dot Matrix tokens */
+  --dot-dim: rgba(255, 255, 255, 0.095);
+  --dot-lit: rgba(165, 243, 252, 0.78);
+  --spot-a: rgba(139, 92, 246, 0.19);
+  --spot-b: rgba(34, 211, 238, 0.09);
+  --beam-line: rgba(255, 255, 255, 0.055);
+  --beam-pulse: rgba(103, 232, 249, 0.92);
+  --horizon-fill: rgba(76, 29, 149, 0.34);
+  --horizon-rim: rgba(196, 181, 253, 0.65);
+  --horizon-shadow-a: rgba(139, 92, 246, 0.38);
+  --horizon-shadow-b: rgba(103, 232, 249, 0.28);
 
   /* Shadows */
-  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.26);
-  --shadow-md: 0 18px 46px rgba(0, 0, 0, 0.38);
-  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.52);
+  --shadow-sm: 0 8px 24px rgba(0, 0, 0, 0.32);
+  --shadow-md: 0 20px 52px rgba(0, 0, 0, 0.46);
+  --shadow-lg: 0 32px 84px rgba(0, 0, 0, 0.62);
 
   /* Buttons */
   --btn-primary-bg: linear-gradient(105deg, #7c3aed, #0891b2);
@@ -66,7 +73,7 @@
   --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
-  /* Layout & motion */
+  /* Layout & motion defaults */
   --radius-sm: 12px;
   --radius-md: 18px;
   --radius-lg: 24px;
@@ -75,19 +82,35 @@
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --nav-offset: 100px;
+
+  /* Runtime interactive custom property defaults */
+  --sx: 64%;
+  --sy: 36%;
+  --bd: 8s;
+  --bdl: 0s;
+  --rx: 0deg;
+  --ry: 0deg;
+  --ty: 0px;
+  --gx: 50%;
+  --gy: 0%;
+  --ix: 0px;
+  --iy: 0px;
+  --iw: 0px;
+  --ih: 0px;
+  --cd: 0ms;
 }
 
 html[data-theme="light"] {
   color-scheme: light;
 
-  --bg-0: #f3f6fb;
-  --bg-1: #e9eef7;
+  --bg-0: #f4f7fc;
+  --bg-1: #eaf0f8;
   --bg-2: #ffffff;
   --surface: rgba(255, 255, 255, 0.84);
   --surface-strong: rgba(255, 255, 255, 0.96);
   --surface-card: linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 255, 0.86));
   --surface-pill: rgba(15, 23, 42, 0.045);
-  --surface-elevated: #ffffff;
+  --surface-elevated: rgba(255, 255, 255, 0.96);
   --surface-input: #ffffff;
 
   --text: #1e293b;
@@ -104,19 +127,26 @@ html[data-theme="light"] {
   --danger: #dc2626;
 
   --border: rgba(15, 23, 42, 0.11);
-  --border-strong: rgba(109, 40, 217, 0.26);
+  --border-strong: rgba(109, 40, 217, 0.24);
   --border-subtle: rgba(15, 23, 42, 0.08);
   --border-hover: rgba(109, 40, 217, 0.45);
+  --beam-glow: rgba(109, 40, 217, 0.48);
+  --beam-glow-2: rgba(8, 145, 178, 0.44);
 
   --avail-bg: rgba(16, 185, 129, 0.12);
   --avail-border: rgba(5, 150, 105, 0.34);
   --avail-text: #065f46;
 
-  --glow-1: rgba(139, 92, 246, 0.12);
-  --glow-2: rgba(14, 165, 233, 0.09);
-  --glow-3: rgba(236, 72, 153, 0.05);
-  --grid-a: rgba(109, 40, 217, 0.11);
-  --grid-b: rgba(8, 145, 178, 0.08);
+  --dot-dim: rgba(15, 23, 42, 0.09);
+  --dot-lit: rgba(109, 40, 217, 0.42);
+  --spot-a: rgba(139, 92, 246, 0.11);
+  --spot-b: rgba(14, 165, 233, 0.07);
+  --beam-line: rgba(15, 23, 42, 0.055);
+  --beam-pulse: rgba(109, 40, 217, 0.55);
+  --horizon-fill: rgba(139, 92, 246, 0.12);
+  --horizon-rim: rgba(109, 40, 217, 0.26);
+  --horizon-shadow-a: rgba(109, 40, 217, 0.14);
+  --horizon-shadow-b: rgba(8, 145, 178, 0.12);
 
   --shadow-sm: 0 6px 20px rgba(15, 23, 42, 0.06);
   --shadow-md: 0 14px 36px rgba(15, 23, 42, 0.09);
