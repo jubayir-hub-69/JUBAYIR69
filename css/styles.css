@@ -2261,16 +2261,22 @@ html[data-theme="light"] .text-gradient {
   color: var(--text-strong);
 }
 
+.req-mark {
+  color: var(--accent-2-bright);
+  margin-inline-start: 2px;
+}
+
 .field input,
 .field select,
 .field textarea {
   width: 100%;
   padding: 11px 14px;
+  min-height: 46px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border);
   background: var(--surface-input);
   color: var(--text-strong);
-  font-size: 0.92rem;
+  font-size: max(1rem, 0.94em);
   transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
@@ -2280,6 +2286,23 @@ html[data-theme="light"] .text-gradient {
   outline: none;
   border-color: var(--accent-2);
   box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.16);
+}
+
+.field :is(input, textarea):is(:user-invalid, [aria-invalid="true"]) {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.14);
+}
+
+.field-error {
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--danger);
+  line-height: 1.4;
+}
+
+.field :is(input, textarea):is(:user-invalid, [aria-invalid="true"]) + .field-error {
+  display: block;
 }
 
 .field textarea {
@@ -2300,6 +2323,44 @@ html[data-theme="light"] .text-gradient {
   font-family: var(--font-mono);
   font-size: 0.74rem;
   color: var(--text-muted);
+}
+
+.form-fallback {
+  margin-top: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--surface-pill);
+  border: 1px solid var(--border-strong);
+  display: grid;
+  gap: 10px;
+}
+
+.form-fallback[hidden] {
+  display: none;
+}
+
+.form-fallback-text {
+  font-size: 0.84rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.form-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
 }
 
 .channels-stack {

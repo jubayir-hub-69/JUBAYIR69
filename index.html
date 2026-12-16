@@ -664,17 +664,19 @@
       <div class="contact-layout">
         <!-- Quick Project Brief Form -->
         <div class="panel contact-form-card reveal">
-          <div class="card-label">Project Brief</div>
-          <form class="contact-form" id="contactForm" novalidate>
+          <div class="card-label" id="contactFormHeading">Project Brief</div>
+          <form class="contact-form" id="contactForm" action="/api/contact" method="POST" aria-labelledby="contactFormHeading" novalidate>
             <input type="text" id="cfHoney" name="_honey" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true" />
             <div class="form-row-2">
               <div class="field">
-                <label for="cfName">Your Name</label>
-                <input id="cfName" name="name" type="text" placeholder="Your name" required autocomplete="name" />
+                <label for="cfName">Your Name <span class="req-mark" aria-hidden="true">*</span></label>
+                <input id="cfName" name="name" type="text" placeholder="Your name" required autocomplete="name" enterkeyhint="next" aria-invalid="false" data-error="cfNameError" />
+                <span class="field-error" id="cfNameError">Please enter your name.</span>
               </div>
               <div class="field">
-                <label for="cfEmail">Email Address</label>
-                <input id="cfEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email" />
+                <label for="cfEmail">Email Address <span class="req-mark" aria-hidden="true">*</span></label>
+                <input id="cfEmail" name="email" type="email" placeholder="you@example.com" required autocomplete="email" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-invalid="false" data-error="cfEmailError" />
+                <span class="field-error" id="cfEmailError">Please enter a valid email address (e.g. you@example.com).</span>
               </div>
             </div>
 
@@ -700,16 +702,26 @@
             </div>
 
             <div class="field">
-              <label for="cfMessage">Short Brief</label>
-              <textarea id="cfMessage" name="message" placeholder="Share what you want to launch, key features, or role details..." required></textarea>
+              <label for="cfMessage">Short Brief <span class="req-mark" aria-hidden="true">*</span></label>
+              <textarea id="cfMessage" name="message" placeholder="Share what you want to launch, key features, or role details..." required aria-invalid="false" data-error="cfMessageError"></textarea>
+              <span class="field-error" id="cfMessageError">Please include a short project brief or message.</span>
             </div>
 
             <div class="form-footer">
-              <span class="form-note" id="formStatus">Sent directly to my Gmail inbox — I reply within 24 hours.</span>
+              <span class="form-note" id="formStatus" role="status" aria-live="polite">Direct brief to Jubayir — I reply within 24 hours.</span>
               <button class="btn btn-primary" type="submit" id="formSubmitBtn" data-magnetic>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
                 <span id="formSubmitLabel">Send brief</span>
               </button>
+            </div>
+
+            <div class="form-fallback" id="formFallbackBar" hidden>
+              <p class="form-fallback-text">Your brief is copied to the clipboard. Send it in one click:</p>
+              <div class="form-fallback-actions">
+                <a class="btn btn-sm btn-primary" id="formGmailLink" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=jubayirhaider56@gmail.com" target="_blank" rel="noopener noreferrer">Open in Gmail</a>
+                <a class="btn btn-sm" id="formMailtoLink" href="mailto:jubayirhaider56@gmail.com">Open Mail App</a>
+                <button class="btn btn-sm btn-ghost" type="button" id="formCopyAgainBtn">Copy Brief</button>
+              </div>
             </div>
           </form>
         </div>

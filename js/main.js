@@ -8,9 +8,11 @@
   "use strict";
 
   var CONTACT_CONFIG = {
-    ajaxEndpoint: "https://formsubmit.co/ajax/jubayirhaider56@gmail.com",
-    relayEndpoint: "/api/contact",
-    recipientEmail: "jubayirhaider56@gmail.com"
+    apiEndpoint: "/api/contact",
+    web3formsEndpoint: "https://api.web3forms.com/submit",
+    web3formsKey: "",
+    recipientEmail: "jubayirhaider56@gmail.com",
+    requestTimeoutMs: 10000
   };
 
   var projects = Array.isArray(window.PORTFOLIO_PROJECTS) ? window.PORTFOLIO_PROJECTS : [];
@@ -910,19 +912,154 @@
   });
 
   /* ------------------------------------------------------------------------
-     Automatic Direct-to-Gmail Contact Form (+ Optional Discord/Telegram Relay)
+     Timeout-Safe Contact Form (/api/contact + Optional Web3Forms + Gmail Fallback)
+     Includes Accessible Post-Interaction Validation & ARIA Synchronization
      ------------------------------------------------------------------------ */
   var contactForm = document.getElementById("contactForm");
   var formStatus = document.getElementById("formStatus");
   var formSubmitBtn = document.getElementById("formSubmitBtn");
   var formSubmitLabel = document.getElementById("formSubmitLabel");
+  var formFallbackBar = document.getElementById("formFallbackBar");
+  var formGmailLink = document.getElementById("formGmailLink");
+  var formMailtoLink = document.getElementById("formMailtoLink");
+  var formCopyAgainBtn = document.getElementById("formCopyAgainBtn");
   var lastSentAt = 0;
+  var lastFormattedBrief = "";
+
+  function fetchWithTimeout(url, options, timeoutMs) {
+    var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    var timer = null;
+    var opts = Object.assign({}, options);
+    if (controller) {
+      opts.signal = controller.signal;
+      timer = setTimeout(function () {
+        controller.abort();
+      }, timeoutMs || 10000);
+    }
+    return fetch(url, opts).finally(function () {
+      if (timer) clearTimeout(timer);
+    });
+  }
+
+  function isValidEmailAddress(val) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(val || "").trim());
+  }
 
   if (contactForm) {
+    var requiredFields = [
+      document.getElementById("cfName"),
+      document.getElementById("cfEmail"),
+      document.getElementById("cfMessage")
+    ].filter(Boolean);
+
+    var srAnnouncer = document.createElement("div");
+    srAnnouncer.setAttribute("aria-live", "polite");
+    srAnnouncer.className = "visually-hidden";
+    document.body.appendChild(srAnnouncer);
+    var srTimer = null;
+    var srLastField = null;
+    var announcedInvalid = typeof WeakSet !== "undefined" ? new WeakSet() : null;
+
+    function linkFieldError(field, isInvalid) {
+      var errorId = field.getAttribute("data-error");
+      if (!errorId) return;
+      var ids = (field.getAttribute("aria-describedby") || "")
+        .split(/\s+/)
+        .filter(function (id) {
+          return id && id !== errorId;
+        });
+      if (isInvalid) ids.push(errorId);
+      if (ids.length) field.setAttribute("aria-describedby", ids.join(" "));
+      else field.removeAttribute("aria-describedby");
+    }
+
+    function isFieldValid(field) {
+      var val = String(field.value || "").trim();
+      if (!val) return false;
+      if (field.type === "email") return isValidEmailAddress(val);
+      return true;
+    }
+
+    function announceFieldError(field) {
+      var errorId = field.getAttribute("data-error");
+      var errorEl = errorId ? document.getElementById(errorId) : null;
+      if (!errorEl) return;
+      var labelEl = field.labels && field.labels[0];
+      var labelPrefix = labelEl ? labelEl.textContent.replace(/\*/g, "").trim() + ": " : "";
+      clearTimeout(srTimer);
+      srAnnouncer.textContent = "";
+      srLastField = field;
+      srTimer = setTimeout(function () {
+        srAnnouncer.textContent = labelPrefix + errorEl.textContent.trim();
+      }, 450);
+    }
+
+    function setFieldValidityState(field, forceShow, shouldAnnounce) {
+      var valid = isFieldValid(field);
+      var hasNativeUserInvalid = false;
+      try {
+        hasNativeUserInvalid = field.matches(":user-invalid");
+      } catch (err) {}
+
+      if (!valid && (forceShow || hasNativeUserInvalid)) {
+        field.setAttribute("aria-invalid", "true");
+        linkFieldError(field, true);
+        if (shouldAnnounce && (!announcedInvalid || !announcedInvalid.has(field))) {
+          announceFieldError(field);
+          if (announcedInvalid) announcedInvalid.add(field);
+        }
+      } else if (valid) {
+        field.setAttribute("aria-invalid", "false");
+        linkFieldError(field, false);
+        if (announcedInvalid) announcedInvalid.delete(field);
+        if (srLastField === field) {
+          clearTimeout(srTimer);
+          srAnnouncer.textContent = "";
+        }
+      }
+      return valid;
+    }
+
+    requiredFields.forEach(function (field) {
+      field.setAttribute("aria-invalid", "false");
+      field.addEventListener("blur", function () {
+        if (String(field.value || "").length > 0) {
+          setFieldValidityState(field, true, true);
+        } else {
+          setFieldValidityState(field, false, true);
+        }
+      });
+      field.addEventListener("input", function () {
+        if (field.getAttribute("aria-invalid") === "true" && isFieldValid(field)) {
+          setFieldValidityState(field, false, false);
+        }
+      });
+    });
+
+    if (formCopyAgainBtn) {
+      formCopyAgainBtn.addEventListener("click", function () {
+        if (lastFormattedBrief) {
+          copyText(lastFormattedBrief, "Brief copied to clipboard");
+        }
+      });
+    }
+
     contactForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var honey = document.getElementById("cfHoney");
       if (honey && honey.value) return;
+
+      var firstInvalid = null;
+      requiredFields.forEach(function (field) {
+        var ok = setFieldValidityState(field, true, false);
+        if (!ok && !firstInvalid) firstInvalid = field;
+      });
+
+      if (firstInvalid) {
+        firstInvalid.focus();
+        showToast("Please complete the highlighted fields.");
+        return;
+      }
 
       var name = document.getElementById("cfName").value.trim();
       var email = document.getElementById("cfEmail").value.trim();
@@ -930,26 +1067,13 @@
       var timeline = document.getElementById("cfTimeline").value;
       var message = document.getElementById("cfMessage").value.trim();
 
-      if (!name || !email || !message) {
-        showToast("Please enter your name, email, and project brief.");
-        if (!name) document.getElementById("cfName").focus();
-        else if (!email) document.getElementById("cfEmail").focus();
-        else document.getElementById("cfMessage").focus();
-        return;
-      }
-
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        showToast("Please enter a valid email address.");
-        document.getElementById("cfEmail").focus();
-        return;
-      }
-
       var now = Date.now();
       if (now - lastSentAt < 15000) {
         showToast("Message already sent — please wait a moment.");
         return;
       }
 
+      var subjectText = "[" + type + "] Portfolio Brief from " + name;
       var formattedBrief =
         "Hi Jubayir,\n\n" +
         "Name: " + name + "\n" +
@@ -957,68 +1081,115 @@
         "Project Type: " + type + "\n" +
         "Timeline: " + timeline + "\n\n" +
         "Brief:\n" + message;
+      lastFormattedBrief = formattedBrief;
 
+      var gmailUrl =
+        "https://mail.google.com/mail/?view=cm&fs=1&to=" +
+        encodeURIComponent(CONTACT_CONFIG.recipientEmail) +
+        "&su=" +
+        encodeURIComponent(subjectText) +
+        "&body=" +
+        encodeURIComponent(formattedBrief);
+      var mailtoUrl =
+        "mailto:" +
+        CONTACT_CONFIG.recipientEmail +
+        "?subject=" +
+        encodeURIComponent(subjectText) +
+        "&body=" +
+        encodeURIComponent(formattedBrief);
+
+      if (formFallbackBar) formFallbackBar.hidden = true;
       formSubmitBtn.disabled = true;
       if (formSubmitLabel) formSubmitLabel.textContent = "Sending...";
-      formStatus.textContent = "Sending directly to Jubayir's inbox...";
+      formStatus.style.color = "";
+      formStatus.textContent = "Sending your brief...";
 
-      /* Optional server-side Discord / Telegram relay if Vercel env vars are set */
-      fetch(CONTACT_CONFIG.relayEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name: name, email: email, type: type, timeline: timeline, message: message })
-      }).catch(function () {});
+      var payload = {
+        name: name,
+        email: email,
+        type: type,
+        timeline: timeline,
+        message: message
+      };
 
-      /* Direct automatic Gmail delivery via FormSubmit AJAX */
-      fetch(CONTACT_CONFIG.ajaxEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          name: name,
-          email: email,
-          _replyto: email,
-          _subject: "[" + type + "] Portfolio Brief from " + name,
-          project_type: type,
-          timeline: timeline,
-          message: message,
-          _template: "table",
-          _captcha: "false"
-        })
-      })
-        .then(function (res) {
+      var sendPromise;
+      if (CONTACT_CONFIG.web3formsKey) {
+        /* Optional direct Web3Forms browser delivery + parallel /api/contact relay */
+        fetchWithTimeout(
+          CONTACT_CONFIG.apiEndpoint,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          },
+          CONTACT_CONFIG.requestTimeoutMs
+        ).catch(function () {});
+
+        sendPromise = fetchWithTimeout(
+          CONTACT_CONFIG.web3formsEndpoint,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: CONTACT_CONFIG.web3formsKey,
+              subject: subjectText,
+              from_name: name,
+              replyto: email,
+              name: name,
+              email: email,
+              project_type: type,
+              timeline: timeline,
+              message: message
+            })
+          },
+          CONTACT_CONFIG.requestTimeoutMs
+        ).then(function (res) {
           return res.json().then(function (data) {
-            return { ok: res.ok, data: data || {} };
+            return { delivered: Boolean(res.ok && data && data.success) };
           });
-        })
-        .then(function (result) {
-          var isSuccess = result.ok && (result.data.success === "true" || result.data.success === true);
-          var needsActivation =
-            result.data &&
-            typeof result.data.message === "string" &&
-            result.data.message.toLowerCase().indexOf("activation") !== -1;
+        });
+      } else {
+        sendPromise = fetchWithTimeout(
+          CONTACT_CONFIG.apiEndpoint,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify(payload)
+          },
+          CONTACT_CONFIG.requestTimeoutMs
+        ).then(function (res) {
+          return res.json().then(function (data) {
+            return {
+              delivered: Boolean(res.ok && data && data.ok && data.delivered)
+            };
+          });
+        });
+      }
 
-          if (isSuccess) {
+      sendPromise
+        .then(function (result) {
+          if (result && result.delivered) {
             lastSentAt = Date.now();
             contactForm.reset();
+            requiredFields.forEach(function (field) {
+              field.setAttribute("aria-invalid", "false");
+              linkFieldError(field, false);
+            });
+            if (formFallbackBar) formFallbackBar.hidden = true;
             formStatus.style.color = "var(--avail-text)";
             formStatus.textContent = "Message sent! I will reply to your email within 24 hours.";
-            showToast("Message sent to Jubayir's Gmail!");
-          } else if (needsActivation) {
-            lastSentAt = Date.now();
-            contactForm.reset();
-            formStatus.style.color = "var(--accent-2-bright)";
-            formStatus.textContent = "One-time activation email sent to inbox — confirm once to activate.";
-            showToast("Activation email sent to jubayirhaider56@gmail.com");
+            showToast("Message sent to Jubayir!");
           } else {
-            throw new Error("Submission failed");
+            throw new Error("FALLBACK_REQUIRED");
           }
         })
         .catch(function () {
-          copyText(formattedBrief, "Network blocked — message copied! Opening email app as backup.");
-          formStatus.textContent = "Message copied to clipboard as backup.";
-          var subject = encodeURIComponent("[" + type + "] Project Inquiry from " + name);
-          var body = encodeURIComponent(formattedBrief);
-          window.location.href = "mailto:" + CONTACT_CONFIG.recipientEmail + "?subject=" + subject + "&body=" + body;
+          if (formGmailLink) formGmailLink.href = gmailUrl;
+          if (formMailtoLink) formMailtoLink.href = mailtoUrl;
+          if (formFallbackBar) formFallbackBar.hidden = false;
+          copyText(formattedBrief, "Brief copied! Use 'Open in Gmail' below to send.");
+          formStatus.style.color = "var(--accent-2-bright)";
+          formStatus.textContent = "Brief copied! Click 'Open in Gmail' below to send in one click.";
         })
         .finally(function () {
           formSubmitBtn.disabled = false;
