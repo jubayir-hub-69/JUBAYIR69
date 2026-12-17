@@ -139,9 +139,7 @@
   <div class="ambient" id="ambientBg" aria-hidden="true">
     <div class="ambient-dots"></div>
     <div class="ambient-spot" id="ambientSpot"></div>
-    <div class="ambient-dots-lit" id="ambientDotsLit">
-      <div class="ambient-dots-lit-grid" id="ambientDotsLitGrid"></div>
-    </div>
+    <canvas class="ambient-dots-lit" id="ambientDotsLit" width="320" height="320"></canvas>
     <div class="ambient-beams">
       <span class="ambient-beam" style="left:12%;--bd:7.5s;--bdl:-1.2s"></span>
       <span class="ambient-beam" style="left:33%;--bd:9.2s;--bdl:-4.1s"></span>
@@ -149,8 +147,9 @@
       <span class="ambient-beam" style="left:86%;--bd:6.8s;--bdl:-5.0s"></span>
     </div>
     <div class="ambient-horizon"></div>
-    <span class="ambient-grain"></span>
+    <span class="ambient-grain" id="ambientGrain"></span>
   </div>
+  <div class="theme-veil" id="themeVeil" aria-hidden="true"></div>
 
   <!-- Floating Glass Navigation -->
   <header class="nav-shell" id="siteHeader">
@@ -249,7 +248,7 @@
             <span class="pulse-dot" aria-hidden="true"></span>
             Available for freelance work &amp; remote roles
           </div>
-          <h1 class="hero-stagger" style="--cd:110ms">I build <span class="text-gradient">Web3 apps</span>, websites, and automation tools.</h1>
+          <h1 class="hero-stagger" style="--cd:110ms">I build <span class="text-gradient" data-text="Web3 apps">Web3 apps</span>, websites, and automation tools.</h1>
           <p class="hero-lead hero-stagger" style="--cd:185ms">
             I'm Jubayir Haider, a developer in Dhaka. I build smart contract frontends, full-stack web apps in React and Next.js, and Python or Telegram bots that people can open and use.
           </p>

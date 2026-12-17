@@ -28,7 +28,6 @@ body {
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  transition: background-color 0.35s var(--ease-out), color 0.35s var(--ease-out);
 }
 
 img {
@@ -92,7 +91,7 @@ textarea {
   top: 16px;
 }
 
-/* Reading Progress Bar */
+/* Reading Progress Bar (Native Compositor Scroll-Driven Animation + JS Fallback) */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -109,6 +108,24 @@ textarea {
   transform: scaleX(0);
   transform-origin: left center;
   background: linear-gradient(90deg, var(--accent), var(--accent-2), var(--accent-3));
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes scrollProgressGrow {
+      from {
+        transform: scaleX(0);
+      }
+      to {
+        transform: scaleX(1);
+      }
+    }
+    .scroll-progress-bar {
+      animation: scrollProgressGrow auto linear;
+      animation-timeline: scroll(root block);
+    }
+  }
 }
 
 /* ==========================================================================
@@ -344,52 +361,49 @@ html.intro-active #heroAvatar {
   transform: translateZ(0);
 }
 
-/* Pre-rasterized 860x860 spotlight orb moved strictly via GPU transform */
+/* Pre-rasterized 220x220 soft radial orb GPU-scaled 3.9x (14x lower GPU fill bandwidth) */
 .ambient-spot {
   position: absolute;
   left: 0;
   top: 0;
-  width: 860px;
-  height: 860px;
-  margin-left: -430px;
-  margin-top: -430px;
+  width: 220px;
+  height: 220px;
+  margin-left: -110px;
+  margin-top: -110px;
   background:
-    radial-gradient(circle 430px at 50% 50%, var(--spot-a), transparent 72%),
-    radial-gradient(circle 260px at 50% 50%, var(--spot-b), transparent 64%);
-  transform: translate3d(55vw, 35vh, 0);
+    radial-gradient(circle 110px at 50% 50%, var(--spot-a), transparent 72%),
+    radial-gradient(circle 66px at 50% 50%, var(--spot-b), transparent 64%);
+  transform: translate3d(55vw, 35vh, 0) scale(3.9);
   will-change: transform;
   contain: strict;
 }
 
-/* Static radial mask window (384x384) + counter-shifted inner 24px dot texture:
-   visually pixel-identical to full-screen masked spotlight with 0 mask repaints */
+/* Lightweight 320x320 dot-lens canvas moved via GPU transform (zero CSS mask-image RenderSurface!) */
 .ambient-dots-lit {
   position: absolute;
   left: 0;
   top: 0;
-  width: 384px;
-  height: 384px;
-  margin-left: -192px;
-  margin-top: -192px;
-  border-radius: 50%;
-  overflow: hidden;
-  -webkit-mask-image: radial-gradient(circle 192px at 50% 50%, #000 0%, transparent 100%);
-  mask-image: radial-gradient(circle 192px at 50% 50%, #000 0%, transparent 100%);
+  width: 320px;
+  height: 320px;
+  margin-left: -160px;
+  margin-top: -160px;
   transform: translate3d(55vw, 35vh, 0);
   will-change: transform;
-  contain: strict;
+  pointer-events: none;
 }
 
-.ambient-dots-lit-grid {
-  position: absolute;
-  left: -24px;
-  top: -24px;
-  width: 432px;
-  height: 432px;
-  background-image: radial-gradient(var(--dot-lit) 1.15px, transparent 1.65px);
-  background-size: 24px 24px;
-  transform: translate3d(0, 0, 0);
-  will-change: transform;
+/* GPU-composited theme cross-dissolve veil (zero animation freeze, zero ViewTransition snap) */
+.theme-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.theme-veil.is-fading {
+  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .ambient-beams {
@@ -453,12 +467,13 @@ html.intro-active #heroAvatar {
   pointer-events: none;
 }
 
+/* Static raster noise tile injected once via canvas (eliminates live SVG feTurbulence raster stalls) */
 .ambient-grain {
   position: absolute;
   inset: 0;
-  opacity: 0.022;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='1' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  background-size: 160px 160px;
+  opacity: 0.024;
+  background-size: 96px 96px;
+  background-repeat: repeat;
   transform: translateZ(0);
 }
 
@@ -501,6 +516,7 @@ html.motion-paused .marquee-track,
 html.motion-paused .pulse-dot,
 html.motion-paused .orbit-pulse,
 html.motion-paused .text-gradient,
+html.motion-paused .text-gradient::after,
 html.motion-paused .ui-preview * {
   animation-play-state: paused !important;
 }
@@ -529,18 +545,21 @@ html.motion-paused .ui-preview * {
   gap: 12px;
   padding: 7px 9px 7px 10px;
   border-radius: var(--radius-pill);
-  background: var(--surface);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  background: rgba(9, 12, 24, 0.84);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--border);
   box-shadow: var(--shadow-sm);
-  transition: background-color 0.3s var(--ease), border-color 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  transition: background-color 0.24s var(--ease), border-color 0.24s var(--ease);
+}
+
+html[data-theme="light"] .top-nav {
+  background: rgba(255, 255, 255, 0.88);
 }
 
 .top-nav.scrolled {
   background: var(--surface-strong);
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-md);
 }
 
 .brand {
@@ -1007,8 +1026,8 @@ html[data-theme="light"] .theme-btn .icon-moon {
 
 .js-ready .reveal {
   opacity: 0;
-  transform: translate3d(0, 24px, 0);
-  transition: opacity 0.62s var(--ease-out), transform 0.62s var(--ease-out);
+  transform: translate3d(0, 12px, 0);
+  transition: opacity 0.48s var(--ease-out), transform 0.48s var(--ease-out);
 }
 .js-ready .reveal.is-visible {
   opacity: 1;
@@ -1131,32 +1150,55 @@ html[data-theme="light"] .hero {
   text-wrap: balance;
 }
 
+/* 100% GPU-Composited Dual-Gradient Text Shimmer (0 main-thread repaints!) */
 .text-gradient {
-  background: linear-gradient(100deg, var(--accent-bright) 0%, var(--accent-2) 48%, #a5b4fc 76%, var(--accent-bright) 100%);
-  background-size: 220% 220%;
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(100deg, var(--accent-bright) 8%, var(--accent-2) 94%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
+.text-gradient::after {
+  content: attr(data-text);
+  content: attr(data-text) / "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, var(--accent-2-bright) 4%, #a78bfa 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .text-gradient {
-    animation: gradShift 7.5s ease-in-out infinite;
+  .text-gradient::after {
+    animation: gradFade 6.5s ease-in-out infinite;
   }
 }
 
-@keyframes gradShift {
+@keyframes gradFade {
   0%, 100% {
-    background-position: 0% 50%;
+    opacity: 0;
   }
   50% {
-    background-position: 100% 50%;
+    opacity: 1;
   }
 }
 
 html[data-theme="light"] .text-gradient {
-  background: linear-gradient(100deg, #6d28d9 0%, #0284c7 50%, #7c3aed 100%);
-  background-size: 220% 220%;
+  background: linear-gradient(100deg, #6d28d9 8%, #0284c7 94%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+html[data-theme="light"] .text-gradient::after {
+  background: linear-gradient(100deg, #0284c7 6%, #7c3aed 94%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -1468,6 +1510,7 @@ html[data-theme="light"] .hero-orbit-stage {
 .marquee-track {
   display: flex;
   width: max-content;
+  will-change: transform;
   animation: marqueeSlide 34s linear infinite;
 }
 
@@ -1506,7 +1549,7 @@ html[data-theme="light"] .hero-orbit-stage {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: rotate(0.0001deg) translate3d(-50%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 

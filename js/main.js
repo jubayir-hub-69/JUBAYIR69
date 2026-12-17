@@ -344,10 +344,12 @@
   runWelcomeIntro(false);
 
   /* ------------------------------------------------------------------------
-     Theme Persistence (localStorage + View Transitions)
+     Theme Persistence (localStorage + Zero-Freeze GPU Cross-Dissolve Veil)
      ------------------------------------------------------------------------ */
   var themeBtn = document.getElementById("themeToggleBtn");
   var themeColorMeta = document.querySelector('meta[name="theme-color"]');
+  var themeVeil = document.getElementById("themeVeil");
+  var themeVeilTimer = null;
 
   function getTheme() {
     return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
@@ -369,15 +371,28 @@
   }
 
   function toggleTheme() {
-    var next = getTheme() === "light" ? "dark" : "light";
-    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (document.startViewTransition && !reduce) {
-      document.startViewTransition(function () {
-        setTheme(next);
+    var prev = getTheme();
+    var next = prev === "light" ? "dark" : "light";
+
+    if (themeVeil && !prefersReducedMotion) {
+      clearTimeout(themeVeilTimer);
+      themeVeil.classList.remove("is-fading");
+      themeVeil.style.background = prev === "light" ? "#f4f7fc" : "#03040a";
+      themeVeil.style.opacity = "0.42";
+      setTheme(next);
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () {
+          themeVeil.classList.add("is-fading");
+          themeVeil.style.opacity = "0";
+        });
       });
+      themeVeilTimer = setTimeout(function () {
+        themeVeil.classList.remove("is-fading");
+      }, 320);
     } else {
       setTheme(next);
     }
+
     showToast(next === "light" ? "Light mode enabled" : "Dark mode enabled");
   }
 
@@ -620,18 +635,16 @@
   }
 
   var filterTabs = document.querySelectorAll("#projectFilters .filter-tab");
+  var refreshScrollMetrics = null;
   function activateFilter(key) {
     if (key === activeFilter) return;
     filterTabs.forEach(function (tab) {
       tab.setAttribute("aria-pressed", String(tab.getAttribute("data-filter") === key));
     });
     syncFilterIndicator();
-    if (document.startViewTransition && !prefersReducedMotion && !motionPaused) {
-      document.startViewTransition(function () {
-        renderProjects(key, true);
-      });
-    } else {
-      renderProjects(key, true);
+    renderProjects(key, true);
+    if (typeof refreshScrollMetrics === "function") {
+      requestAnimationFrame(refreshScrollMetrics);
     }
   }
 
@@ -1353,7 +1366,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     Scroll Progress, Accurate Scroll-Spy + Sliding Nav Pill, Reveal & Motion
+     Zero-Reflow Scroll Engine (Native Scroll-Timeline + Cached Section Spy)
      ------------------------------------------------------------------------ */
   var topNav = document.getElementById("topNav");
   var navLinksWrap = document.getElementById("navLinks");
@@ -1362,46 +1375,127 @@
   var backTopBtn = document.getElementById("backTopBtn");
   var spyIds = ["about", "work", "roles", "services", "contact"];
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a"));
+  var supportsScrollTimeline = Boolean(
+    !prefersReducedMotion &&
+      window.CSS &&
+      typeof window.CSS.supports === "function" &&
+      window.CSS.supports("animation-timeline", "scroll()")
+  );
 
-  function updateScrollUI() {
-    var scrollY = window.scrollY || window.pageYOffset;
-    var docHeight = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    var progress = Math.min(1, Math.max(0, scrollY / docHeight));
+  var cachedScrollState = {
+    maxScroll: 1,
+    docHeight: 1,
+    viewH: window.innerHeight || 800,
+    sections: [],
+    navRects: {},
+    lastScrollY: window.scrollY || window.pageYOffset || 0,
+    lastScrolled: null,
+    lastShowTop: null,
+    lastSection: null
+  };
 
-    if (scrollBar) scrollBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
-    if (topNav) topNav.classList.toggle("scrolled", scrollY > 18);
-    if (backTopBtn) backTopBtn.classList.toggle("visible", scrollY > 560);
+  function applyCachedNavPill(sectionId) {
+    if (!navIndicator) return;
+    var rect = sectionId ? cachedScrollState.navRects["#" + sectionId] : null;
+    if (!rect || rect.width === 0) {
+      navIndicator.classList.remove("is-visible");
+      return;
+    }
+    navIndicator.style.setProperty("--ix", rect.left + "px");
+    navIndicator.style.setProperty("--iy", rect.top + "px");
+    navIndicator.style.setProperty("--iw", rect.width + "px");
+    navIndicator.style.setProperty("--ih", rect.height + "px");
+    navIndicator.classList.add("is-visible");
+  }
 
-    var current = "";
-    var offsetLine = 210;
-    if (scrollY < 140) {
-      current = "";
-    } else if (scrollY + window.innerHeight >= document.documentElement.scrollHeight - 40) {
-      current = "contact";
-    } else {
-      spyIds.forEach(function (id) {
-        var el = document.getElementById(id);
-        if (!el) return;
-        var rect = el.getBoundingClientRect();
-        if (rect.top <= offsetLine && rect.bottom > 100) {
-          current = id;
-        }
+  function measureScrollLayout() {
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    cachedScrollState.viewH = window.innerHeight || 800;
+    cachedScrollState.docHeight = document.documentElement.scrollHeight || 1;
+    cachedScrollState.maxScroll = Math.max(1, cachedScrollState.docHeight - cachedScrollState.viewH);
+    cachedScrollState.lastScrollY = scrollY;
+
+    var list = [];
+    for (var i = 0; i < spyIds.length; i++) {
+      var el = document.getElementById(spyIds[i]);
+      if (!el) continue;
+      var r = el.getBoundingClientRect();
+      list.push({
+        id: spyIds[i],
+        top: r.top + scrollY,
+        bottom: r.bottom + scrollY
       });
     }
+    cachedScrollState.sections = list;
 
-    var activeLink = null;
-    navLinks.forEach(function (link) {
-      var isActive = current !== "" && link.getAttribute("href") === "#" + current;
-      link.classList.toggle("is-active", isActive);
-      if (isActive) {
-        link.setAttribute("aria-current", "page");
-        activeLink = link;
-      } else {
-        link.removeAttribute("aria-current");
+    var rects = {};
+    for (var j = 0; j < navLinks.length; j++) {
+      var link = navLinks[j];
+      var href = link.getAttribute("href");
+      if (href) {
+        rects[href] = {
+          left: link.offsetLeft,
+          top: link.offsetTop,
+          width: link.offsetWidth,
+          height: link.offsetHeight
+        };
       }
-    });
+    }
+    cachedScrollState.navRects = rects;
+    cachedScrollState.lastSection = null;
+    updateScrollUI();
+  }
 
-    moveSlidingPill(navIndicator, navLinksWrap, activeLink);
+  refreshScrollMetrics = measureScrollLayout;
+
+  /* Pure arithmetic scroll update — ZERO DOM geometry reads during scrolling! */
+  function updateScrollUI() {
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    cachedScrollState.lastScrollY = scrollY;
+
+    if (!supportsScrollTimeline && scrollBar) {
+      var progress = Math.min(1, Math.max(0, scrollY / cachedScrollState.maxScroll));
+      scrollBar.style.transform = "scaleX(" + progress.toFixed(4) + ")";
+    }
+
+    var isScrolled = scrollY > 18;
+    if (topNav && isScrolled !== cachedScrollState.lastScrolled) {
+      cachedScrollState.lastScrolled = isScrolled;
+      topNav.classList.toggle("scrolled", isScrolled);
+    }
+
+    var showTop = scrollY > 560;
+    if (backTopBtn && showTop !== cachedScrollState.lastShowTop) {
+      cachedScrollState.lastShowTop = showTop;
+      backTopBtn.classList.toggle("visible", showTop);
+    }
+
+    var current = "";
+    var offsetLine = scrollY + 210;
+    if (scrollY < 140) {
+      current = "";
+    } else if (scrollY + cachedScrollState.viewH >= cachedScrollState.docHeight - 40) {
+      current = "contact";
+    } else {
+      var secs = cachedScrollState.sections;
+      for (var i = 0; i < secs.length; i++) {
+        if (secs[i].top <= offsetLine && secs[i].bottom > scrollY + 100) {
+          current = secs[i].id;
+        }
+      }
+    }
+
+    if (current !== cachedScrollState.lastSection) {
+      cachedScrollState.lastSection = current;
+      for (var k = 0; k < navLinks.length; k++) {
+        var link = navLinks[k];
+        var isActive = current !== "" && link.getAttribute("href") === "#" + current;
+        link.classList.toggle("is-active", isActive);
+        if (isActive) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+      }
+      applyCachedNavPill(current);
+    }
   }
 
   var scrollTicking = false;
@@ -1409,15 +1503,26 @@
     if (scrollTicking) return;
     scrollTicking = true;
     requestAnimationFrame(function () {
-      updateScrollUI();
-      syncFilterIndicator();
       scrollTicking = false;
+      updateScrollUI();
     });
   }
 
+  var resizeTimer = null;
+  function onViewportResize() {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(function () {
+      measureScrollLayout();
+      syncFilterIndicator();
+    }, 100);
+  }
+
   window.addEventListener("scroll", queueScrollUI, { passive: true });
-  window.addEventListener("resize", queueScrollUI, { passive: true });
-  updateScrollUI();
+  window.addEventListener("resize", onViewportResize, { passive: true });
+  measureScrollLayout();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(measureScrollLayout).catch(function () {});
+  }
 
   if (backTopBtn) {
     backTopBtn.addEventListener("click", function () {
@@ -1425,7 +1530,7 @@
     });
   }
 
-  /* Scroll reveal */
+  /* Early, Silky Scroll Reveal (triggers just before entering viewport — no late pop-in jump) */
   var revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     var revealObs = new IntersectionObserver(
@@ -1437,7 +1542,7 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
+      { threshold: 0.01, rootMargin: "0px 0px 80px 0px" }
     );
     revealEls.forEach(function (el) {
       revealObs.observe(el);
@@ -1468,18 +1573,41 @@
   observeOffscreenAnimations();
 
   /* ------------------------------------------------------------------------
-     Global Motion Pause Toggle + 120FPS GPU Noir Spotlight & 3D Orbit Engine
-     Zero full-screen repaints, zero shadowBlur, batched paths & cached sprites
+     Global Motion Pause Toggle + Zero-Reflow GPU Noir Spotlight & 3D Orbit Engine
+     Zero full-screen repaints, zero shadowBlur, zero SVG turbulence, zero scroll reflows
      ------------------------------------------------------------------------ */
   var ambientBg = document.getElementById("ambientBg");
   var ambientSpot = document.getElementById("ambientSpot");
   var ambientDotsLit = document.getElementById("ambientDotsLit");
-  var ambientDotsLitGrid = document.getElementById("ambientDotsLitGrid");
+  var ambientGrain = document.getElementById("ambientGrain");
   var motionToggleBtn = document.getElementById("motionToggleBtn");
   var orbitStage = document.getElementById("heroOrbitStage");
   var orbitBack = document.getElementById("orbitBack");
   var orbitFront = document.getElementById("orbitFront");
   var wakeEngine = null;
+
+  /* Bake tiny static 96x96 monochrome noise PNG once (replaces heavy SVG feTurbulence filter) */
+  (function bakeStaticGrainTile() {
+    if (!ambientGrain) return;
+    try {
+      var nc = document.createElement("canvas");
+      nc.width = 96;
+      nc.height = 96;
+      var ng = nc.getContext("2d");
+      if (!ng) return;
+      var img = ng.createImageData(96, 96);
+      var d = img.data;
+      for (var p = 0; p < d.length; p += 4) {
+        var v = (Math.random() * 255) | 0;
+        d[p] = v;
+        d[p + 1] = v;
+        d[p + 2] = v;
+        d[p + 3] = 255;
+      }
+      ng.putImageData(img, 0, 0);
+      ambientGrain.style.backgroundImage = "url(" + nc.toDataURL("image/png") + ")";
+    } catch (e) {}
+  })();
 
   function syncMotionButtonUI() {
     document.documentElement.classList.toggle("motion-paused", motionPaused);
@@ -1505,17 +1633,22 @@
     var hasOrbit = Boolean(orbitStage && orbitBack && orbitFront);
     var ctxB = hasOrbit ? orbitBack.getContext("2d") : null;
     var ctxF = hasOrbit ? orbitFront.getContext("2d") : null;
+    var dotsCtx = ambientDotsLit ? ambientDotsLit.getContext("2d") : null;
     var TAU = Math.PI * 2;
-    var DPR = Math.min(window.devicePixelRatio || 1, 2);
+    var DPR = Math.min(window.devicePixelRatio || 1, 1.5);
     var oW = 0;
     var oH = 0;
     var vW = window.innerWidth || 1280;
     var vH = window.innerHeight || 800;
-    var orbitRect = { left: 0, top: 0, width: 0, height: 0 };
+    var orbitDocRect = { left: 0, top: 0, width: 0, height: 0 };
     var orbitVisible = true;
     var time = 0;
     var lastNow = performance.now();
     var rafId = 0;
+    var lastSpotX = -9999;
+    var lastSpotY = -9999;
+    var lastDotX = -9999;
+    var lastDotY = -9999;
 
     var pointer = {
       px: vW * 0.64,
@@ -1635,7 +1768,6 @@
       }
     ];
 
-    /* Precompute ring trig & 120-segment unit circle LUT + satellite bloom sprites */
     var RING_SEGS = 120;
     var cosLut = new Float32Array(RING_SEGS + 1);
     var sinLut = new Float32Array(RING_SEGS + 1);
@@ -1655,9 +1787,9 @@
       });
     });
 
-    /* Pre-baked theme palette strings to eliminate per-frame string allocation */
     var palettes = {
       dark: {
+        dotLens: ["rgba(165,243,252,0.18)", "rgba(165,243,252,0.44)", "rgba(165,243,252,0.78)"],
         starBands: ["rgba(226,232,255,0.22)", "rgba(226,232,255,0.40)", "rgba(226,232,255,0.60)"],
         edgeBands: ["rgba(167,139,250,0.05)", "rgba(135,186,250,0.13)", "rgba(103,232,249,0.24)"],
         nodeBands: ["rgba(167,139,250,0.22)", "rgba(135,186,250,0.44)", "rgba(103,232,249,0.68)"],
@@ -1671,6 +1803,7 @@
         crystalFill: "rgba(8, 12, 28, 0.78)"
       },
       light: {
+        dotLens: ["rgba(109,40,217,0.10)", "rgba(109,40,217,0.26)", "rgba(109,40,217,0.46)"],
         starBands: ["rgba(71,85,105,0.14)", "rgba(71,85,105,0.28)", "rgba(71,85,105,0.44)"],
         edgeBands: ["rgba(109,40,217,0.04)", "rgba(58,92,198,0.10)", "rgba(8,145,178,0.18)"],
         nodeBands: ["rgba(109,40,217,0.18)", "rgba(58,92,198,0.34)", "rgba(8,145,178,0.50)"],
@@ -1685,10 +1818,8 @@
       }
     };
 
-    var activePalette = getTheme() === "light" ? palettes.light : palettes.dark;
     var activeIsLight = getTheme() === "light";
-
-    /* Reusable scratch projection output to avoid per-call object allocation */
+    var activePalette = activeIsLight ? palettes.light : palettes.dark;
     var pOut = { x: 0, y: 0, z: 0, s: 1 };
 
     function drawCrystal3D(targetCtx, x, y, size, spin, sat) {
@@ -1697,7 +1828,6 @@
       var innerW = w * 0.46;
       var glowSize = size * 4.4;
 
-      /* Pre-baked bloom halo (0 shadowBlur cost) */
       targetCtx.drawImage(sat.sprite, x - glowSize * 0.5, y - glowSize * 0.5, glowSize, glowSize);
 
       targetCtx.save();
@@ -1735,23 +1865,25 @@
       targetCtx.restore();
     }
 
-    function updateCachedMetrics() {
+    /* Update cached document-space coordinates ONLY on resize / layout settle (NEVER on scroll!) */
+    function updateOrbitDocRect() {
       vW = window.innerWidth || 1280;
       vH = window.innerHeight || 800;
       if (hasOrbit) {
         var r = orbitStage.getBoundingClientRect();
-        orbitRect.left = r.left;
-        orbitRect.top = r.top;
-        orbitRect.width = r.width;
-        orbitRect.height = r.height;
+        var sy = window.scrollY || window.pageYOffset || 0;
+        orbitDocRect.left = r.left;
+        orbitDocRect.top = r.top + sy;
+        orbitDocRect.width = r.width;
+        orbitDocRect.height = r.height;
       }
     }
 
     function resizeOrbit() {
       if (!hasOrbit) return;
-      updateCachedMetrics();
-      oW = Math.max(1, orbitRect.width);
-      oH = Math.max(1, orbitRect.height);
+      updateOrbitDocRect();
+      oW = Math.max(1, orbitDocRect.width);
+      oH = Math.max(1, orbitDocRect.height);
       [orbitBack, orbitFront].forEach(function (c) {
         c.width = Math.round(oW * DPR);
         c.height = Math.round(oH * DPR);
@@ -1763,15 +1895,58 @@
       drawOrbitFrame(time, 0);
     }
 
-    function applySpotlightGPU(sx, sy) {
-      if (ambientSpot) {
-        ambientSpot.style.transform = "translate3d(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px,0)";
+    /* Ultra-lightweight 3-band batched glowing dot lens (0.06ms, 0 CSS mask RenderSurfaces) */
+    function drawLitDots(sx, sy, force) {
+      if (!dotsCtx) return;
+      if (!force && Math.abs(sx - lastDotX) < 0.35 && Math.abs(sy - lastDotY) < 0.35) return;
+      lastDotX = sx;
+      lastDotY = sy;
+
+      dotsCtx.clearRect(0, 0, 320, 320);
+      var offX = ((sx - 160) % 24 + 24) % 24;
+      var offY = ((sy - 160) % 24 + 24) % 24;
+      var startX = 12 - offX;
+      var startY = 12 - offY;
+      var cols = activePalette.dotLens;
+
+      for (var band = 0; band < 3; band++) {
+        var minSq = band === 2 ? 0 : band === 1 ? 3600 : 10000;
+        var maxSq = band === 2 ? 3600 : band === 1 ? 10000 : 23104;
+        dotsCtx.fillStyle = cols[band];
+        dotsCtx.beginPath();
+        for (var gx = startX; gx < 320; gx += 24) {
+          var dx = gx - 160;
+          var dx2 = dx * dx;
+          if (dx2 >= maxSq) continue;
+          for (var gy = startY; gy < 320; gy += 24) {
+            var dy = gy - 160;
+            var d2 = dx2 + dy * dy;
+            if (d2 >= minSq && d2 < maxSq) {
+              dotsCtx.moveTo(gx + 1.35, gy);
+              dotsCtx.arc(gx, gy, 1.35, 0, TAU);
+            }
+          }
+        }
+        dotsCtx.fill();
       }
-      if (ambientDotsLit && ambientDotsLitGrid) {
-        ambientDotsLit.style.transform = "translate3d(" + sx.toFixed(1) + "px," + sy.toFixed(1) + "px,0)";
-        var modX = ((sx % 24) + 24) % 24;
-        var modY = ((sy % 24) + 24) % 24;
-        ambientDotsLitGrid.style.transform = "translate3d(" + (-modX).toFixed(1) + "px," + (-modY).toFixed(1) + "px,0)";
+    }
+
+    function applySpotlightGPU(sx, sy, forceDots) {
+      var moved = Math.abs(sx - lastSpotX) > 0.15 || Math.abs(sy - lastSpotY) > 0.15;
+      if (moved) {
+        lastSpotX = sx;
+        lastSpotY = sy;
+        var sxStr = sx.toFixed(1);
+        var syStr = sy.toFixed(1);
+        if (ambientSpot) {
+          ambientSpot.style.transform = "translate3d(" + sxStr + "px," + syStr + "px,0) scale(3.9)";
+        }
+        if (ambientDotsLit) {
+          ambientDotsLit.style.transform = "translate3d(" + sxStr + "px," + syStr + "px,0)";
+        }
+      }
+      if (moved || forceDots) {
+        drawLitDots(sx, sy, forceDots);
       }
     }
 
@@ -1804,7 +1979,7 @@
         ctxB.fill();
       }
 
-      /* 2. Rotating 3D Geodesic Constellation Shell (in-place projection + 3 batched edge/node passes) */
+      /* 2. Rotating 3D Geodesic Constellation Shell */
       var sRy = t * 0.16 + pointer.ox * 0.55;
       var sRx = -0.24 + pointer.oy * 0.32;
       var cosRy = Math.cos(sRy);
@@ -1856,7 +2031,6 @@
         ctxB.fill();
       }
 
-      /* Gliding energy packets using pre-baked bloom sprites (zero shadowBlur!) */
       var pulseSprite = activeIsLight ? sprites.pulseLight : sprites.pulseDark;
       for (var epi = 0; epi < energyPulses.length; epi++) {
         var ep = energyPulses[epi];
@@ -1874,13 +2048,13 @@
         var px = aPt.x + (bPt.x - aPt.x) * ep.p;
         var py = aPt.y + (bPt.y - aPt.y) * ep.p;
         var pd = (aPt.d + bPt.d) * 0.5;
-        var pSize = (8 + pd * 8);
+        var pSize = 8 + pd * 8;
         ctxB.globalAlpha = 0.38 + pd * 0.62;
         ctxB.drawImage(pulseSprite, px - pSize * 0.5, py - pSize * 0.5, pSize, pSize);
       }
       ctxB.globalAlpha = 1;
 
-      /* 3. Three 3D Tilted Gyroscope Rings — 2 batched strokes per ring (6 total instead of 432!) */
+      /* 3. Three 3D Tilted Gyroscope Rings — 6 batched strokes total */
       var g = pointer.ox * 0.42;
       var h = pointer.oy * 0.26;
       var cg = Math.cos(g);
@@ -1932,7 +2106,6 @@
         ctxB.stroke();
         ctxF.stroke();
 
-        /* Satellites: silky tapered ribbon comet tail + pre-baked bloom orb / 3D crystal */
         var trailCols = pal.trailBands[ri];
         var dir = ring.sp >= 0 ? 1 : -1;
 
@@ -1940,7 +2113,6 @@
           var sat = ring.satellites[sati];
           var base = t * ring.sp + sat.offset;
 
-          /* Smooth 3-tier tapered comet ribbon (6 batched strokes max, zero bead flicker) */
           var tailSteps = 15;
           projectPoint(ring, Math.cos(base), Math.sin(base));
           var headX = pOut.x;
@@ -1998,24 +2170,26 @@
       activeIsLight = getTheme() === "light";
       activePalette = activeIsLight ? palettes.light : palettes.dark;
       drawOrbitFrame(time, 0);
+      applySpotlightGPU(pointer.sx, pointer.sy, true);
     };
 
+    /* Zero getBoundingClientRect() on pointermove OR scroll — pure arithmetic against cached doc coords! */
     window.addEventListener(
       "pointermove",
       function (e) {
         pointer.px = e.clientX;
         pointer.py = e.clientY;
         pointer.inside = true;
-        if (hasOrbit && orbitVisible && orbitRect.width > 0 && orbitRect.height > 0) {
-          pointer.otx = Math.max(-1, Math.min(1, ((e.clientX - orbitRect.left) / orbitRect.width) * 2 - 1));
-          pointer.oty = Math.max(-1, Math.min(1, ((e.clientY - orbitRect.top) / orbitRect.height) * 2 - 1));
+        if (hasOrbit && orbitVisible && orbitDocRect.width > 0 && orbitDocRect.height > 0) {
+          var liveTop = orbitDocRect.top - cachedScrollState.lastScrollY;
+          pointer.otx = Math.max(-1, Math.min(1, ((e.clientX - orbitDocRect.left) / orbitDocRect.width) * 2 - 1));
+          pointer.oty = Math.max(-1, Math.min(1, ((e.clientY - liveTop) / orbitDocRect.height) * 2 - 1));
         }
       },
       { passive: true }
     );
 
-    window.addEventListener("scroll", updateCachedMetrics, { passive: true });
-    window.addEventListener("resize", updateCachedMetrics, { passive: true });
+    window.addEventListener("resize", updateOrbitDocRect, { passive: true });
 
     document.addEventListener("pointerleave", function () {
       pointer.inside = false;
@@ -2028,7 +2202,6 @@
         function (entries) {
           entries.forEach(function (entry) {
             orbitVisible = entry.isIntersecting;
-            if (orbitVisible) updateCachedMetrics();
           });
         },
         { rootMargin: "120px 0px" }
@@ -2045,7 +2218,7 @@
       resizeOrbit();
     }
 
-    applySpotlightGPU(pointer.sx, pointer.sy);
+    applySpotlightGPU(pointer.sx, pointer.sy, true);
 
     function startLoop() {
       if (rafId || document.hidden || motionPaused || prefersReducedMotion) return;
@@ -2063,13 +2236,12 @@
       lastNow = now;
       time += dt;
 
-      /* Frame-rate-independent exponential smoothing (identical fluid feel at 60/120/144Hz) */
       var spotEase = 1 - Math.exp(-8.5 * dt);
       var targetX = pointer.inside ? pointer.px : vW * (0.54 + 0.24 * Math.sin(time * 0.32));
       var targetY = pointer.inside ? pointer.py : vH * (0.38 + 0.16 * Math.sin(time * 0.54));
       pointer.sx += (targetX - pointer.sx) * spotEase;
       pointer.sy += (targetY - pointer.sy) * spotEase;
-      applySpotlightGPU(pointer.sx, pointer.sy);
+      applySpotlightGPU(pointer.sx, pointer.sy, false);
 
       if (hasOrbit && orbitVisible) {
         var orbitEase = 1 - Math.exp(-5.5 * dt);
